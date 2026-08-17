@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="../images/logo-pham-ba-tuan.png">
+  <title>Giới Thiệu | Phòng Chẩn Trị YHCT Phạm Bá Tuân</title>
+  <meta name="description" content="Lịch sử hình thành, sứ mệnh, tôn chỉ hoạt động và cơ sở vật chất chuẩn mực tại Phòng chẩn trị Y học cổ truyền Phạm Bá Tuân.">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <!-- Top Bar -->
+  <div class="top-bar">
+    <div class="container top-bar-inner">
+      <div class="top-bar-info">
+        <div class="top-bar-item">
+          <i class="fa-solid fa-phone-volume"></i>
+          <span>Hotline: <a href="tel:0865666261"><strong>0865.666.261</strong></a></span>
+        </div>
+        <div class="top-bar-item">
+          <i class="fa-solid fa-location-dot"></i>
+          <span>Địa chỉ: Xóm 3, Thôn Liên Hồng, xã Bách Thuận, Thái Bình</span>
+        </div>
+      </div>
+      <div class="top-bar-actions">
+        <span style="font-size: 0.8rem; color: #D1E5DE;"><i class="fa-regular fa-clock"></i> Khám chữa bệnh: 08:00 - 17:00 (Hàng ngày)</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="brand-logo">
+        <div class="logo-symbol">
+          <img src="../images/logo-pham-ba-tuan.png" alt="Logo Phòng chẩn trị YHCT Phạm Bá Tuân">
+        </div>
+        <span class="logo-clinic-name">
+          <span class="logo-clinic-name-top">Phòng Chẩn trị Y học cổ truyền</span>
+          <span class="logo-clinic-name-main">Phạm Bá Tuân</span>
+        </span>
+      </a>
+
+      <nav class="nav-menu">
+        <div class="nav-item"><a href="../index.html" class="nav-link">Trang Chủ</a></div>
+        <div class="nav-item">
+          <a href="gioi-thieu.html" class="nav-link active">
+            Giới Thiệu <i class="fa-solid fa-chevron-down"></i>
+          </a>
+          <div class="dropdown-menu">
+            <a href="gioi-thieu.html" class="dropdown-link"><i class="fa-solid fa-landmark"></i> Lịch Sử & Tôn Chỉ Y Đức</a>
+            <a href="gioi-thieu.html#co-so-vat-chat" class="dropdown-link"><i class="fa-solid fa-hospital"></i> Không Gian & Cơ Sở Vật Chất</a>
+            <a href="#doi-ngu-bac-si" class="dropdown-link"><i class="fa-solid fa-user-doctor"></i> Đội Ngũ Bác Sĩ</a>
+            <a href="duoc-lieu.html" class="dropdown-link"><i class="fa-solid fa-leaf"></i> Nguồn Dược Liệu YHCT</a>
+          </div>
+        </div>
+        <div class="nav-item">
+          <a href="dich-vu.html" class="nav-link">
+            Chuyên Khoa Điều Trị <i class="fa-solid fa-chevron-down"></i>
+          </a>
+          <div class="dropdown-menu">
+            <a href="dich-vu.html#suy-gian-tinh-mach" class="dropdown-link"><i class="fa-solid fa-heart-pulse"></i> Suy Giãn Tĩnh Mạch</a>
+            <a href="dich-vu.html#hiem-muon" class="dropdown-link"><i class="fa-solid fa-baby"></i> Hiếm Muộn Nữ Giới</a>
+            <a href="dich-vu.html#benh-ly-xuong-khop" class="dropdown-link"><i class="fa-solid fa-bone"></i> Bệnh Lý Xương Khớp</a>
+            <a href="dich-vu.html#ho-tro-benh-u" class="dropdown-link"><i class="fa-solid fa-shield-virus"></i> Hỗ Trợ Người Bệnh U</a>
+          </div>
+        </div>
+        <div class="nav-item"><a href="cam-nang.html" class="nav-link">Cẩm Nang Sức Khỏe</a></div>
+        <div class="nav-item"><a href="phan-hoi.html" class="nav-link">Phản Hồi Người Bệnh</a></div>
+        <div class="nav-item"><a href="tin-tuc.html" class="nav-link">Tin Tức & Bài Viết</a></div>
+        <div class="nav-item"><a href="lien-he.html" class="nav-link">Liên Hệ</a></div>
+      </nav>
+
+      <div class="header-actions">
+        <button class="search-toggle-btn" data-modal-target="searchModal" title="Tìm kiếm">
+          <i class="fa-solid fa-magnifying-glass"></i>
+        </button>
+        <button class="btn btn-gold btn-sm" data-modal-target="bookingModal">
+          <i class="fa-solid fa-calendar-check"></i>
+          <span>Đặt Lịch Khám</span>
+        </button>
+        <button class="mobile-menu-toggle" aria-label="Mở menu">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Page Banner -->
+  <section style="background: linear-gradient(135deg, #083427 0%, #0D4E3A 100%); padding: 60px 0; color: #FFF; text-align: center;">
+    <div class="container">
+      <span class="section-badge" style="background: rgba(198,154,57,0.2); color: var(--gold-light); border-color: var(--gold);">Lịch Sử & Tôn Chỉ</span>
+      <h1 style="color: #FFF; margin-top: 10px;">Về Phòng Chẩn Trị YHCT Phạm Bá Tuân</h1>
+      <p style="color: #D1E5DE; max-width: 650px; margin: 12px auto 0 auto;">
+        Hơn 4 thập kỷ gìn giữ và phát triển tinh hoa y học phương Đông, đặt chữ "Tâm" và chữ "Đức" làm kim chỉ nam trong từng thang thuốc, mũi châm.
+      </p>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <section class="section-padding" style="background: var(--bg-page);">
+    <div class="container">
+      <div class="about-grid" style="margin-bottom: 70px; align-items: center;">
+        <div>
+          <span class="section-badge">Hành Trình Y Đạo</span>
+          <h2 class="section-title title-left">40 Năm Kế Thừa & Đổi Mới Vì Sức Khỏe Cộng Đồng</h2>
+          <p style="color: #475569; line-height: 1.7; margin-bottom: 16px;">
+            Phòng chẩn trị Y học cổ truyền Phạm Bá Tuân khởi nguồn từ bài thuốc gia truyền nhiều đời của dòng họ Phạm Bá vùng Kinh Bắc. Trải qua hơn 40 năm cống hiến trong ngành y học dân tộc, <strong>Ông Phạm Bá Tuân</strong> – Giám đốc Phòng Chẩn trị đã dày công nghiên cứu, hệ thống hóa và chuẩn hóa các phương thang cổ thành quy trình điều trị khoa học.
+          </p>
+          <p style="color: #475569; line-height: 1.7; margin-bottom: 0;">
+            Không dừng lại ở kinh nghiệm dân gian, phòng khám tiên phong kết hợp y lý Đông phương với các phương pháp chẩn đoán hình ảnh hiện đại (X-quang, MRI, xét nghiệm sinh hóa) nhằm đưa ra chẩn đoán chính xác nhất, loại bỏ sự mơ hồ trong quá trình điều trị.
+          </p>
+        </div>
+        <div>
+          <img src="../images/toa-nha-pham-ba-tuan.jpg" alt="Tòa nhà Thảo Dược Phạm Bá Tuân" style="border-radius: var(--radius-lg); box-shadow: var(--shadow-xl); border: 2px solid var(--gold); width: 100%; max-height: 480px; object-fit: cover;">
+        </div>
+      </div>
+
+      <!-- Core Values -->
+      <div class="section-header" id="thanh-tuu">
+        <span class="section-badge badge-primary">Tôn Chỉ Hoạt Động</span>
+        <h2 class="section-title">4 Cam Kết Vàng Với Người Bệnh</h2>
+      </div>
+
+      <div class="workflow-grid" style="margin-bottom: 70px;">
+        <div class="workflow-card">
+          <div class="workflow-icon-box"><i class="fa-solid fa-heart-pulse"></i></div>
+          <h4>Trị Bệnh Tận Gốc</h4>
+          <p>Tìm đúng nguyên nhân sâu xa của tạng phủ suy tổn, không che giấu triệu chứng bằng thuốc giảm đau tức thời.</p>
+        </div>
+        <div class="workflow-card">
+          <div class="workflow-icon-box"><i class="fa-solid fa-seedling"></i></div>
+          <h4>Dược Liệu Thuần Khiết</h4>
+          <p>100% thảo dược nuôi trồng tự nhiên, đạt tiêu chuẩn GACP-WHO, được kiểm nghiệm không tồn dư hóa chất.</p>
+        </div>
+        <div class="workflow-card">
+          <div class="workflow-icon-box"><i class="fa-solid fa-user-shield"></i></div>
+          <h4>Bảo Tồn Tối Đa</h4>
+          <p>Hạn chế can thiệp phẫu thuật xâm lấn cho bệnh nhân cơ xương khớp khi còn khả năng điều trị bảo tồn.</p>
+        </div>
+        <div class="workflow-card">
+          <div class="workflow-icon-box"><i class="fa-solid fa-hand-holding-dollar"></i></div>
+          <h4>Minh Bạch Chi Phí</h4>
+          <p>Bảng giá niêm yết rõ ràng theo quy định của Sở Y Tế, tư vấn phác đồ tiết kiệm và hiệu quả nhất cho bệnh nhân.</p>
+        </div>
+      </div>
+
+      <!-- Facility Section -->
+      <div id="co-so-vat-chat">
+        <div class="section-header">
+          <span class="section-badge">Cơ Sở Vật Chất</span>
+          <h2 class="section-title">Không Gian Thăm Khám & Trị Liệu Chuẩn Mực</h2>
+          <p class="section-subtitle">Môi trường y tế vô khuẩn, thanh tịnh, kết hợp kiến trúc Á Đông tạo cảm giác thư thái cho người bệnh khi đến điều trị.</p>
+        </div>
+        <div class="pharmacy-gallery" style="grid-template-columns: repeat(3, 1fr); gap: 24px;">
+          <div class="pharmacy-gallery-img" style="height: 260px;">
+            <img src="../images/khu-vuc-cho-kham.png" alt="Khu vực sảnh chờ thăm khám khang trang">
+          </div>
+          <div class="pharmacy-gallery-img" style="height: 260px;">
+            <img src="../images/tham-kham-tu-van.png" alt="Thầy thuốc trực tiếp tư vấn và thăm khám">
+          </div>
+          <div class="pharmacy-gallery-img" style="height: 260px;">
+            <img src="../images/tham-kham-ghi-chep.png" alt="Bắt mạch và ghi chép bệnh án tỉ mỉ">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Đội ngũ bác sĩ & thầy thuốc -->
+  <section class="section-padding doctors-section" id="doi-ngu-bac-si" style="background: var(--bg-surface-alt);">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-badge badge-primary">Y Đức Vẹn Toàn</span>
+        <h2 class="section-title">Hội Đồng Y Khoa & Đội Ngũ Thầy Thuốc</h2>
+        <p class="section-subtitle">Đội ngũ thầy thuốc giàu kinh nghiệm, tận tâm thăm khám và đồng hành cùng người bệnh bằng các phương pháp Y học cổ truyền phù hợp.</p>
+      </div>
+      <div class="doctors-grid">
+        <div class="doctor-card">
+          <div class="doctor-img-box">
+            <img src="../images/ong-pham-ba-tuan-profile.png" alt="Ông Phạm Bá Tuân">
+            <span class="doctor-experience-tag">40+ Năm Kinh Nghiệm</span>
+          </div>
+          <div class="doctor-info">
+            <span class="doctor-role">Giám đốc Phòng Chẩn Trị YHCT</span>
+            <h4>Ông PHẠM BÁ TUÂN</h4>
+            <p class="doctor-desc">Kế thừa y đạo gia đình tại Bách Thuận, chuyên sâu về suy giãn tĩnh mạch, hiếm muộn nữ, bệnh lý xương khớp và hỗ trợ người bệnh U bằng phương pháp Y học cổ truyền.</p>
+            <div class="doctor-actions"><button class="btn btn-gold btn-sm" data-modal-target="bookingModal" data-doctor="Ông Phạm Bá Tuân"><i class="fa-solid fa-calendar-check"></i> Đặt Lịch Thăm Khám</button></div>
+          </div>
+        </div>
+        <div class="doctor-card">
+          <div class="doctor-img-box">
+            <img src="../images/luong-y-pham-ba-lin-profile.png" alt="Lương y Phạm Bá Lin">
+            <span class="doctor-experience-tag">Lương Y YHCT</span>
+          </div>
+          <div class="doctor-info">
+            <span class="doctor-role">Lương Y Y Học Cổ Truyền</span>
+            <h4>Lương y PHẠM BÁ LIN</h4>
+            <p class="doctor-desc">Thăm khám, tư vấn và đồng hành cùng người bệnh bằng các phương pháp Y học cổ truyền phù hợp với từng tình trạng.</p>
+            <div class="doctor-actions"><button class="btn btn-gold btn-sm" data-modal-target="bookingModal" data-doctor="Lương y Phạm Bá Lin"><i class="fa-solid fa-calendar-check"></i> Đặt Lịch Thăm Khám</button></div>
+          </div>
+        </div>
+        <div class="doctor-card">
+          <div class="doctor-img-box">
+            <img src="../images/luong-y-pham-ba-lich-profile.png" alt="Lương y Phạm Bá Lịch">
+            <span class="doctor-experience-tag">Lương Y YHCT</span>
+          </div>
+          <div class="doctor-info">
+            <span class="doctor-role">Lương Y Y Học Cổ Truyền</span>
+            <h4>Lương y PHẠM BÁ LỊCH</h4>
+            <p class="doctor-desc">Thăm khám, tư vấn và đồng hành cùng người bệnh bằng các phương pháp Y học cổ truyền phù hợp với từng tình trạng.</p>
+            <div class="doctor-actions"><button class="btn btn-gold btn-sm" data-modal-target="bookingModal" data-doctor="Lương y Phạm Bá Lịch"><i class="fa-solid fa-calendar-check"></i> Đặt Lịch Thăm Khám</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Consultation Banner -->
+  <section style="padding: 30px 0 60px 0; background: var(--bg-page);">
+    <div class="container">
+      <div class="cta-banner-section" style="margin: 0; background: linear-gradient(135deg, #0A3426 0%, #0D4E3A 100%);">
+        <div class="cta-banner-inner">
+          <div class="cta-banner-text">
+            <h3>Bạn Cần Thăm Khám Trực Tiếp Với Đội Ngũ Thầy Thuốc?</h3>
+            <p>Đăng ký lịch khám ưu tiên với Giám đốc Phòng Chẩn Trị — Ông Phạm Bá Tuân để được tư vấn tận tâm.</p>
+          </div>
+          <div class="cta-banner-actions">
+            <button class="btn btn-gold btn-lg" data-modal-target="bookingModal">
+              <i class="fa-solid fa-calendar-check"></i> Đặt Lịch Khám Ngay
+            </button>
+            <a href="tel:0865666261" class="btn btn-outline-white btn-lg">
+              <i class="fa-solid fa-phone"></i> Hotline 0865.666.261
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       SITE FOOTER (COMPREHENSIVE MEDICAL FOOTER)
+       ========================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <!-- Col 1 -->
+        <div class="footer-col footer-brand">
+          <div class="brand-logo" style="margin-bottom: 20px;">
+            <div class="logo-symbol" style="border-color: var(--gold);">
+              <img src="../images/logo-pham-ba-tuan.png" alt="Logo">
+            </div>
+            <span class="logo-clinic-name" style="color: #FFFFFF;">
+              <span class="logo-clinic-name-top" style="color: #D1E5DE;">Phòng Chẩn trị Y học cổ truyền</span>
+              <span class="logo-clinic-name-main" style="color: #FFFFFF;">Phạm Bá Tuân</span>
+            </span>
+          </div>
+          <p>
+            Phòng Chẩn Trị Y Học Cổ Truyền Phạm Bá Tuân là cơ sở khám chữa bệnh được Sở Y Tế cấp phép hoạt động chính thức. Nơi hội tụ các danh y đầu ngành, tận tâm gìn giữ và phát huy tinh hoa y học dân tộc vì sức khỏe cộng đồng.
+          </p>
+          <div class="footer-contact-list">
+            <div class="footer-contact-item">
+              <i class="fa-solid fa-location-dot"></i>
+              <span><strong>Địa chỉ:</strong> <a href="https://maps.app.goo.gl/NQ972fw6piEjjwFt5" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: underline;">Xóm 3, Thôn Liên Hồng, xã Bách Thuận, Thái Bình</a></span>
+            </div>
+            <div class="footer-contact-item">
+              <i class="fa-solid fa-phone-volume"></i>
+              <span><strong>Hotline 24/7:</strong> 0865.666.261</span>
+            </div>
+            <div class="footer-contact-item">
+              <i class="fa-solid fa-envelope"></i>
+              <span><strong>Email:</strong> dongyphambatuan@gmail.com</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Col 2 -->
+        <div class="footer-col">
+          <h4>4 Chuyên Khoa Điều Trị</h4>
+          <div class="footer-links">
+            <a href="dich-vu.html#suy-gian-tinh-mach"><i class="fa-solid fa-chevron-right"></i> Suy Giãn Tĩnh Mạch</a>
+            <a href="dich-vu.html#hiem-muon"><i class="fa-solid fa-chevron-right"></i> Hiếm Muộn Nữ Giới</a>
+            <a href="dich-vu.html#benh-ly-xuong-khop"><i class="fa-solid fa-chevron-right"></i> Bệnh Lý Xương Khớp & Cột Sống</a>
+            <a href="dich-vu.html#ho-tro-benh-u"><i class="fa-solid fa-chevron-right"></i> Hỗ Trợ Người Bệnh U</a>
+            <a href="duoc-lieu.html"><i class="fa-solid fa-chevron-right"></i> Sắc Thuốc Thang Đóng Túi Tiệt Trùng</a>
+          </div>
+        </div>
+
+        <!-- Col 3 -->
+        <div class="footer-col">
+          <h4>Thông Tin Hữu Ích</h4>
+          <div class="footer-links">
+            <a href="gioi-thieu.html"><i class="fa-solid fa-chevron-right"></i> Về Ông Phạm Bá Tuân</a>
+            <a href="../index.html#doi-ngu-bac-si"><i class="fa-solid fa-chevron-right"></i> Đội Ngũ Lương Y & Thầy Thuốc</a>
+            <a href="../index.html#quy-trinh"><i class="fa-solid fa-chevron-right"></i> Quy Trình Khám Tứ Chẩn</a>
+            <a href="../index.html#bang-gia"><i class="fa-solid fa-chevron-right"></i> Bảng Giá Dịch Vụ Niêm Yết</a>
+            <a href="duoc-lieu.html"><i class="fa-solid fa-chevron-right"></i> Vườn Thảo Dược GACP-WHO</a>
+            <a href="cam-nang.html"><i class="fa-solid fa-chevron-right"></i> Cẩm Nang Phòng Bệnh</a>
+          </div>
+        </div>
+
+        <!-- Col 4 -->
+        <div class="footer-col">
+          <h4>Đăng Ký Nhận Bản Tin</h4>
+          <p style="color: #A2B9B1; font-size: 0.88rem;">
+            Nhận các bài thuốc dưỡng sinh, kiến thức chăm sóc sức khỏe theo mùa từ các chuyên gia YHCT.
+          </p>
+          <form class="newsletter-form" onsubmit="event.preventDefault(); showToast('Đăng ký nhận bản tin thành công!', 'success'); this.reset();">
+            <div class="newsletter-input-group">
+              <input type="email" placeholder="Nhập địa chỉ email của bạn..." required>
+              <button type="submit">Gửi</button>
+            </div>
+          </form>
+          <div class="social-links">
+            <a href="#" class="social-btn" title="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" class="social-btn" title="Youtube"><i class="fa-brands fa-youtube"></i></a>
+            <a href="#" class="social-btn" title="Zalo Official"><i class="fa-solid fa-comment-dots"></i></a>
+            <a href="#" class="social-btn" title="TikTok Y Khoa"><i class="fa-brands fa-tiktok"></i></a>
+          </div>
+          <div style="margin-top: 24px; padding: 14px; background: rgba(255,255,255,0.05); border-radius: 8px; border: 1px solid rgba(255,255,255,0.1);">
+            <span style="font-size: 0.8rem; color: var(--gold-light); font-weight: 700; display: block; margin-bottom: 4px;">GIỜ LÀM VIỆC:</span>
+            <span style="font-size: 0.85rem; color: #FFFFFF;">Thứ Hai - Chủ Nhật: 08:00 - 17:00</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Bar -->
+      <div class="footer-bottom">
+        <div>
+          © 2026 <strong>Phòng Chẩn Trị YHCT Phạm Bá Tuân</strong>. Bản quyền thuộc về Hệ thống Y Học Cổ Truyền Phạm Bá Tuân.
+        </div>
+        <div class="footer-bottom-links">
+          <a href="../index.html">Trang chủ</a>
+          <a href="gioi-thieu.html">Giới thiệu</a>
+          <a href="dich-vu.html">Chuyên khoa</a>
+          <a href="cam-nang.html">Cẩm nang</a>
+          <a href="phan-hoi.html">Phản hồi</a>
+          <a href="tin-tuc.html">Tin tức</a>
+          <a href="lien-he.html">Liên hệ</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Booking Modal -->
+  <div class="modal-overlay" id="bookingModal">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-calendar-check" style="color: var(--gold);"></i> Đặt Lịch Khám</h3>
+        <button class="modal-close-btn" data-modal-close><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body">
+        <form class="modal-form-grid" id="modalBookingForm">
+          <div class="form-group">
+            <label>Họ và tên bệnh nhân *</label>
+            <input type="text" name="fullname" class="form-control" placeholder="Nguyễn Văn A" required>
+          </div>
+          <div class="form-group">
+            <label>Số điện thoại liên hệ *</label>
+            <input type="tel" name="phone" class="form-control" placeholder="0988xxxxxx" required>
+          </div>
+          <div class="form-group">
+            <label>Chọn chuyên khoa *</label>
+            <select name="service" class="form-control" required>
+              <option value="Suy Giãn Tĩnh Mạch">Suy Giãn Tĩnh Mạch</option>
+              <option value="Hiếm Muộn">Hiếm Muộn Nữ Giới</option>
+              <option value="Bệnh Lý Xương Khớp">Bệnh Lý Xương Khớp</option>
+              <option value="Hỗ Trợ Người Bệnh U">Hỗ Trợ Người Bệnh U</option>
+            </select>
+          </div>
+          <div class="form-group full-width">
+            <label>Mô tả triệu chứng hiện tại</label>
+            <textarea name="note" class="form-control" rows="3" placeholder="Ví dụ: Đau nhức khớp gối 2 năm, chân nổi gân xanh phù nề..."></textarea>
+          </div>
+          <div class="form-group full-width" style="margin-top: 10px;">
+            <button type="submit" class="btn btn-gold btn-lg" style="width: 100%;">
+              <i class="fa-solid fa-paper-plane"></i> Gửi Đăng Ký Khám Ngay
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+  <script src="../js/main.js"></script>
+</body>
+</html>

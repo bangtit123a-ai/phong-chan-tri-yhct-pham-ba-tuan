@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="../images/logo-pham-ba-tuan.png">
+  <title>Dược Liệu & Thuốc Nam | Phòng Chẩn Trị YHCT Phạm Bá Tuân</title>
+  <meta name="description" content="Khám phá nguồn gốc, quy trình tuyển chọn, sơ chế, phân loại và bảo quản dược liệu Y học cổ truyền tại Phòng Chẩn trị YHCT Phạm Bá Tuân.">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    /* Specific Page Styles for Dược Liệu */
+    .herb-hero {
+      background: linear-gradient(rgba(8, 52, 39, 0.88), rgba(13, 78, 58, 0.92)), url('../images/duoc-lieu-3.png') center/cover no-repeat;
+      padding: 85px 0 75px 0;
+      color: #FFFFFF;
+      text-align: center;
+      position: relative;
+    }
+
+    .herb-hero h1 {
+      color: #FFFFFF;
+      font-size: 2.5rem;
+      max-width: 850px;
+      margin: 16px auto 14px auto;
+      line-height: 1.3;
+    }
+
+    .herb-hero p {
+      color: #D1E5DE;
+      max-width: 760px;
+      margin: 0 auto;
+      font-size: 1.05rem;
+      line-height: 1.7;
+    }
+
+    /* 3 Horizontal Photos (Fresh -> Processed -> Dry) */
+    .stage-photos-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 36px;
+    }
+
+    .stage-photo-card {
+      background: #FFFFFF;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-sm);
+      transition: all var(--transition-normal);
+    }
+
+    .stage-photo-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--gold);
+    }
+
+    .stage-photo-img {
+      height: 220px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .stage-photo-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .stage-photo-card:hover .stage-photo-img img {
+      transform: scale(1.06);
+    }
+
+    .stage-photo-badge {
+      position: absolute;
+      bottom: 12px;
+      left: 12px;
+      background: rgba(8, 52, 39, 0.85);
+      backdrop-filter: blur(4px);
+      color: var(--gold-light);
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      border: 1px solid rgba(228, 189, 104, 0.3);
+    }
+
+    .stage-photo-body {
+      padding: 18px 20px;
+    }
+
+    .stage-photo-body h4 {
+      font-size: 1.08rem;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+    }
+
+    .stage-photo-body p {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    /* Timeline Process */
+    .herb-timeline {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 16px;
+      margin-top: 40px;
+      position: relative;
+    }
+
+    .herb-timeline-step {
+      background: #FFFFFF;
+      border-radius: var(--radius-lg);
+      padding: 24px 18px;
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-sm);
+      position: relative;
+      transition: all var(--transition-normal);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .herb-timeline-step:hover {
+      transform: translateY(-6px);
+      border-color: var(--gold);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .step-number {
+      font-family: var(--font-serif);
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--gold-dark);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .step-number i {
+      font-size: 1.1rem;
+      color: var(--primary);
+      background: var(--bg-surface-alt);
+      padding: 8px;
+      border-radius: 50%;
+    }
+
+    .herb-timeline-step h4 {
+      font-size: 1.02rem;
+      color: var(--primary-dark);
+      margin-bottom: 8px;
+      line-height: 1.4;
+    }
+
+    .herb-timeline-step p {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin: 0;
+      line-height: 1.55;
+      flex: 1;
+    }
+
+    /* Herbal Cards Grid */
+    .herbs-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 22px;
+      margin-top: 36px;
+    }
+
+    .herb-card {
+      background: #FFFFFF;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      transition: all var(--transition-normal);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .herb-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--gold);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .herb-card-img {
+      height: 170px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .herb-card-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .herb-card:hover .herb-card-img img {
+      transform: scale(1.08);
+    }
+
+    .herb-card-body {
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .herb-card-title {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 4px;
+    }
+
+    .herb-latin-name {
+      font-size: 0.8rem;
+      font-style: italic;
+      color: var(--gold-dark);
+      margin-bottom: 10px;
+    }
+
+    .herb-quick-info {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+      margin-bottom: 12px;
+      flex: 1;
+    }
+
+    .herb-click-hint {
+      font-size: 0.78rem;
+      color: var(--primary);
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border-color);
+    }
+
+    /* From Herb to Decoction Steps */
+    .flow-steps {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 30px;
+    }
+
+    .flow-step-box {
+      flex: 1;
+      min-width: 170px;
+      background: #FFFFFF;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 18px 14px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+      position: relative;
+    }
+
+    .flow-step-icon {
+      font-size: 1.8rem;
+      color: var(--gold-dark);
+      margin-bottom: 8px;
+    }
+
+    .flow-step-box h5 {
+      font-size: 0.95rem;
+      color: var(--primary-dark);
+      margin-bottom: 4px;
+    }
+
+    .flow-step-box p {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin: 0;
+      line-height: 1.4;
+    }
+
+    .flow-arrow {
+      color: var(--gold);
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    /* Responsive */
+    @media (max-width: 992px) {
+      .herb-timeline { grid-template-columns: repeat(3, 1fr); }
+      .herbs-grid { grid-template-columns: repeat(2, 1fr); }
+      .stage-photos-grid { grid-template-columns: 1fr; }
+      .flow-arrow { display: none; }
+    }
+
+    @media (max-width: 640px) {
+      .herb-timeline { grid-template-columns: 1fr; }
+      .herbs-grid { grid-template-columns: 1fr; }
+      .herb-hero h1 { font-size: 1.8rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Bar -->
+  <div class="top-bar">
+    <div class="container top-bar-inner">
+      <div class="top-bar-info">
+        <div class="top-bar-item">
+          <i class="fa-solid fa-phone-volume"></i>
+          <span>Hotline: <a href="tel:0865666261"><strong>0865.666.261</strong></a></span>
+        </div>
+        <div class="top-bar-item">
+          <i class="fa-solid fa-location-dot"></i>
+          <span>Địa chỉ: Xóm 3, Thôn Liên Hồng, xã Bách Thuận, Thái Bình</span>
+        </div>
+      </div>
+      <div class="top-bar-actions">
+        <span style="font-size: 0.8rem; color: #D1E5DE;"><i class="fa-regular fa-clock"></i> Khám chữa bệnh: 08:00 - 17:00 (Hàng ngày)</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="brand-logo">
+        <div class="logo-symbol">
+          <img src="../images/logo-pham-ba-tuan.png" alt="Logo Phòng chẩn trị YHCT Phạm Bá Tuân">
+        </div>
+        <span class="logo-clinic-name">
+          <span class="logo-clinic-name-top">Phòng Chẩn trị Y học cổ truyền</span>
+          <span class="logo-clinic-name-main">Phạm Bá Tuân</span>
+        </span>
+      </a>
+
+      <nav class="nav-menu">
+        <div class="nav-item"><a href="../index.html" class="nav-link">Trang Chủ</a></div>
+        <div class="nav-item">
+          <a href="gioi-thieu.html" class="nav-link">
+            Giới Thiệu <i class="fa-solid fa-chevron-down"></i>
+          </a>
+          <div class="dropdown-menu">
+            <a href="gioi-thieu.html" class="dropdown-link"><i class="fa-solid fa-landmark"></i> Lịch Sử & Tôn Chỉ Y Đức</a>
+            <a href="gioi-thieu.html#co-so-vat-chat" class="dropdown-link"><i class="fa-solid fa-hospital"></i> Không Gian & Cơ Sở Vật Chất</a>
+            <a href="gioi-thieu.html#doi-ngu-bac-si" class="dropdown-link"><i class="fa-solid fa-user-doctor"></i> Đội Ngũ Bác Sĩ</a>
+            <a href="duoc-lieu.html" class="dropdown-link"><i class="fa-solid fa-leaf"></i> Nguồn Dược Liệu YHCT</a>
+          </div>
+        </div>
+        <div class="nav-item">
+          <a href="dich-vu.html" class="nav-link">
+            Chuyên Khoa Điều Trị <i class="fa-solid fa-chevron-down"></i>
+          </a>
+          <div class="dropdown-menu">
+            <a href="dich-vu.html#suy-gian-tinh-mach" class="dropdown-link"><i class="fa-solid fa-heart-pulse"></i> Suy Giãn Tĩnh Mạch</a>
+            <a href="dich-vu.html#hiem-muon" class="dropdown-link"><i class="fa-solid fa-baby"></i> Hiếm Muộn Nữ Giới</a>
+            <a href="dich-vu.html#benh-ly-xuong-khop" class="dropdown-link"><i class="fa-solid fa-bone"></i> Bệnh Lý Xương Khớp</a>
+            <a href="dich-vu.html#ho-tro-benh-u" class="dropdown-link"><i class="fa-solid fa-shield-virus"></i> Hỗ Trợ Người Bệnh U</a>
+          </div>
+        </div>
+        <div class="nav-item"><a href="cam-nang.html" class="nav-link">Cẩm Nang Sức Khỏe</a></div>
+        <div class="nav-item"><a href="phan-hoi.html" class="nav-link">Phản Hồi Người Bệnh</a></div>
+        <div class="nav-item"><a href="tin-tuc.html" class="nav-link">Tin Tức & Bài Viết</a></div>
+        <div class="nav-item"><a href="lien-he.html" class="nav-link">Liên Hệ</a></div>
+      </nav>
+
+      <div class="header-actions">
+        <button class="search-toggle-btn" data-modal-target="searchModal" title="Tìm kiếm">
+          <i class="fa-solid fa-magnifying-glass"></i>
+        </button>
+        <button class="btn btn-gold btn-sm" data-modal-target="bookingModal">
+          <i class="fa-solid fa-calendar-check"></i>
+          <span>Đặt Lịch Khám</span>
+        </button>
+        <button class="mobile-menu-toggle" aria-label="Mở menu">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==========================================================================
+       1. HERO ĐẦU TRANG
+       ========================================================================== -->
+  <section class="herb-hero">
+    <div class="container">
+      <span class="section-badge" style="background: rgba(198,154,57,0.25); color: var(--gold-light); border-color: var(--gold);">
+        Tinh Hoa Thuốc Nam Dân Tộc
+      </span>
+      <h1>Dược Liệu Tại Phòng Chẩn Trị YHCT Phạm Bá Tuân</h1>
+      <p>
+        Chú trọng từ khâu lựa chọn, sơ chế đến bảo quản dược liệu, hướng đến việc sử dụng các vị thuốc phù hợp trong quá trình chăm sóc sức khỏe theo Y học cổ truyền.
+      </p>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       2. MỘT VỊ THUỐC TỐT BẮT ĐẦU TỪ DƯỢC LIỆU ĐƯỢC LỰA CHỌN KỸ
+       ========================================================================== -->
+  <section class="section-padding" style="background: var(--bg-page);">
+    <div class="container">
+      <div class="section-header" style="max-width: 820px; margin-bottom: 28px;">
+        <span class="section-badge">Cội Nguồn Trị Liệu</span>
+        <h2 class="section-title">Một Vị Thuốc Tốt Bắt Đầu Từ Dược Liệu Được Lựa Chọn Kỹ</h2>
+        <p class="section-subtitle" style="font-size: 1rem; color: #475569; line-height: 1.7;">
+          Trong Y học cổ truyền, mỗi vị thuốc có đặc tính và cách sử dụng khác nhau. Vì vậy, Phòng Chẩn trị YHCT Phạm Bá Tuân chú trọng việc lựa chọn dược liệu có nguồn gốc rõ ràng, nhận biết đặc điểm của từng vị thuốc và bảo quản phù hợp trước khi đưa vào sử dụng.
+        </p>
+      </div>
+
+      <!-- 3 ảnh ngang: Tươi -> Sơ chế -> Khô -->
+      <div class="stage-photos-grid">
+        <div class="stage-photo-card">
+          <div class="stage-photo-img">
+            <img src="../images/thao-duoc-tuoi.png" alt="Cây thuốc tươi ngoài vườn dược liệu">
+            <span class="stage-photo-badge"><i class="fa-solid fa-seedling"></i> Giai Đoạn 01</span>
+          </div>
+          <div class="stage-photo-body">
+            <h4>Dược Liệu Tươi</h4>
+            <p>Cây thuốc được thu hái đúng thời điểm thổ nhưỡng có hàm lượng hoạt chất tự nhiên đạt độ thuần thục cao nhất.</p>
+          </div>
+        </div>
+
+        <div class="stage-photo-card">
+          <div class="stage-photo-img">
+            <img src="../images/duoc-lieu-1.png" alt="Sơ chế và làm sạch dược liệu">
+            <span class="stage-photo-badge"><i class="fa-solid fa-hands-bubbles"></i> Giai Đoạn 02</span>
+          </div>
+          <div class="stage-photo-body">
+            <h4>Dược Liệu Sau Sơ Chế</h4>
+            <p>Được rửa sạch tạp chất tự nhiên, thái lát hoặc sao tẩm đúng quy cách cổ truyền để đánh thức dược tính.</p>
+          </div>
+        </div>
+
+        <div class="stage-photo-card">
+          <div class="stage-photo-img">
+            <img src="../images/duoc-lieu-2.png" alt="Dược liệu khô đạt độ ẩm chuẩn">
+            <span class="stage-photo-badge"><i class="fa-solid fa-box-archive"></i> Giai Đoạn 03</span>
+          </div>
+          <div class="stage-photo-body">
+            <h4>Dược Liệu Khô Đạt Chuẩn</h4>
+            <p>Sấy sạch, kiểm soát độ ẩm chặt chẽ, lưu giữ trọn vẹn mùi thơm tự nhiên và phẩm chất nguyên bản của thảo mộc.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       3. QUY TRÌNH DƯỢC LIỆU (TIMELINE 5 BƯỚC)
+       ========================================================================== -->
+  <section class="section-padding" style="background: #FFFFFF; border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color);">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-badge badge-primary">Quy Trình Chuẩn Mực</span>
+        <h2 class="section-title">5 Bước Quản Lý & Chuẩn Bị Dược Liệu</h2>
+        <p class="section-subtitle">Mỗi vị thuốc trước khi tới tay người bệnh đều trải qua quy trình kiểm soát tỉ mỉ và nghiêm ngặt.</p>
+      </div>
+
+      <div class="herb-timeline">
+        <div class="herb-timeline-step">
+          <div class="step-number">
+            <span>01</span>
+            <i class="fa-solid fa-magnifying-glass-chart"></i>
+          </div>
+          <h4>Lựa Chọn Dược Liệu</h4>
+          <p>Ưu tiên dược liệu có nguồn gốc rõ ràng, kiểm tra đặc điểm bên ngoài, màu sắc và mùi vị tự nhiên trước khi sử dụng.</p>
+        </div>
+
+        <div class="herb-timeline-step">
+          <div class="step-number">
+            <span>02</span>
+            <i class="fa-solid fa-mortar-pestle"></i>
+          </div>
+          <h4>Làm Sạch & Sơ Chế</h4>
+          <p>Dược liệu được xử lý phù hợp tùy theo đặc tính của từng vị thuốc (sao vàng, chích cam thảo, đồ hoặc sấy khô tự nhiên).</p>
+        </div>
+
+        <div class="herb-timeline-step">
+          <div class="step-number">
+            <span>03</span>
+            <i class="fa-solid fa-table-cells"></i>
+          </div>
+          <h4>Phân Loại Kho Thuốc</h4>
+          <p>Các vị thuốc được phân loại ngăn nắp theo tính vị, quy kinh để thuận tiện cho quá trình bảo quản và bốc thang.</p>
+        </div>
+
+        <div class="herb-timeline-step">
+          <div class="step-number">
+            <span>04</span>
+            <i class="fa-solid fa-temperature-low"></i>
+          </div>
+          <h4>Bảo Quản Phù Hợp</h4>
+          <p>Chú trọng điều kiện kho mát, độ ẩm lý tưởng nhằm hạn chế nấm mốc và những yếu tố có thể ảnh hưởng đến chất lượng.</p>
+        </div>
+
+        <div class="herb-timeline-step">
+          <div class="step-number">
+            <span>05</span>
+            <i class="fa-solid fa-stethoscope"></i>
+          </div>
+          <h4>Sử Dụng Theo Từng Trường Hợp</h4>
+          <p>Việc phối hợp các vị thuốc được cân nhắc kỹ lưỡng dựa trên thăm khám tứ chẩn và biện chứng YHCT của từng bệnh nhân.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       4. MỘT SỐ DƯỢC LIỆU THƯỜNG ĐƯỢC SỬ DỤNG (INTERACTIVE CARDS)
+       ========================================================================== -->
+  <section class="section-padding" style="background: var(--bg-page);">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-badge">Thảo Dược Điển Hình</span>
+        <h2 class="section-title">Một Số Dược Liệu Thường Được Sử Dụng</h2>
+        <p class="section-subtitle">
+          Tìm hiểu thông tin và vai trò của các vị thuốc quen thuộc trong kho tàng Y học cổ truyền. Nhấn vào từng thẻ để xem chi tiết bộ phận dùng và tính vị.
+        </p>
+      </div>
+
+      <div class="herbs-grid" id="herbsGrid">
+        
+        <!-- Herb 1: Đương quy -->
+        <div class="herb-card" onclick="openHerbModal(0)">
+          <div class="herb-card-img">
+            <img src="../images/duoc-lieu-duong-quy.png" alt="Đương quy">
+          </div>
+          <div class="herb-card-body">
+            <div class="herb-card-title">Đương Quy</div>
+            <div class="herb-latin-name">Radix Angelicae Sinensis</div>
+            <div class="herb-quick-info">Vị ngọt, cay, tính ấm. Quy vào các kinh Tâm, Can, Tỳ. Đóng vai trò quan trọng trong việc bổ huyết, hoạt huyết và điều hòa kinh mạch.</div>
+            <div class="herb-click-hint"><i class="fa-solid fa-circle-info"></i> Nhấn xem chi tiết vị thuốc</div>
+          </div>
+        </div>
+
+        <!-- Herb 2: Hoàng kỳ -->
+        <div class="herb-card" onclick="openHerbModal(1)">
+          <div class="herb-card-img">
+            <img src="../images/duoc-lieu-hoang-ky.png" alt="Hoàng kỳ">
+          </div>
+          <div class="herb-card-body">
+            <div class="herb-card-title">Hoàng Kỳ</div>
+            <div class="herb-latin-name">Radix Astragali</div>
+            <div class="herb-quick-info">Vị ngọt, tính ấm. Quy vào kinh Phế, Tỳ. Có vai trò bổ khí cố biểu, nâng đỡ chính khí và tăng cường thể trạng cho người suy nhược.</div>
+            <div class="herb-click-hint"><i class="fa-solid fa-circle-info"></i> Nhấn xem chi tiết vị thuốc</div>
+          </div>
+        </div>
+
+        <!-- Herb 3: Đan sâm -->
+        <div class="herb-card" onclick="openHerbModal(2)">
+          <div class="herb-card-img">
+            <img src="../images/duoc-lieu-dan-sam.png" alt="Đan sâm">
+          </div>
+          <div class="herb-card-body">
+            <div class="herb-card-title">Đan Sâm</div>
+            <div class="herb-latin-name">Radix Salviae Miltiorrhizae</div>
+            <div class="herb-quick-info">Vị đắng, tính hơi hàn. Quy kinh Tâm, Can. Đóng vai trò hoạt huyết hóa ứ, thông kinh chỉ thống và dưỡng tâm an thần trong YHCT.</div>
+            <div class="herb-click-hint"><i class="fa-solid fa-circle-info"></i> Nhấn xem chi tiết vị thuốc</div>
+          </div>
+        </div>
+
+        <!-- Herb 4: Ngưu tất -->
+        <div class="herb-card" onclick="openHerbModal(3)">
+          <div class="herb-card-img">
+            <img src="../images/duoc-lieu-nguu-tat.png" alt="Ngưu tất">
+          </div>
+          <div class="herb-card-body">
+            <div class="herb-card-title">Ngưu Tất</div>
+            <div class="herb-latin-name">Radix Achyranthis Bidentatae</div>
+            <div class="herb-quick-info">Vị đắng, chua, tính bình. Quy kinh Can, Thận. Có tác dụng bổ Can Thận, cường kiện gân cốt và dẫn huyết hỏa hạ hành.</div>
+            <div class="herb-click-hint"><i class="fa-solid fa-circle-info"></i> Nhấn xem chi tiết vị thuốc</div>
+          </div>
+        </div>
+
+        <!-- Herb 5: Ích mẫu -->
+        <div class="herb-card" onclick="openHerbModal(4)">
+          <div class="herb-card-img">
+            <img src="../images/duoc-lieu-ich-mau.png" alt="Ích mẫu">
+          </div>
+          <div class="herb-card-body">
+            <div class="herb-card-title">Ích Mẫu</div>
+            <div class="herb-latin-name">Herba Leonuri</div>
+            <div class="herb-quick-info">Vị cay, đắng, tính hơi hàn. Quy kinh Can, Tâm bào. Thường được sử dụng với vai trò hoạt huyết, khứ ứ, điều kinh và tiêu thũng.</div>
+            <div class="herb-click-hint"><i class="fa-solid fa-circle-info"></i> Nhấn xem chi tiết vị thuốc</div>
+          </div>
+        </div>
+
+        <!-- Herb 6: Thục địa -->
+        <div class="herb-card" onclick="openHerbModal(5)">
+          <div class="herb-card-img">
+            <img src="../images/duoc-lieu-thuc-dia.png" alt="Thục địa">
+          </div>
+          <div class="herb-card-body">
+            <div class="herb-card-title">Thục Địa</div>
+            <div class="herb-latin-name">Radix Rehmanniae Praeparata</div>
+            <div class="herb-quick-info">Vị ngọt, tính ấm. Quy kinh Can, Thận, Tâm. Là vị thuốc bổ huyết tư âm, ích tinh điền tủy nền tảng trong nhiều cổ phương danh tiếng.</div>
+            <div class="herb-click-hint"><i class="fa-solid fa-circle-info"></i> Nhấn xem chi tiết vị thuốc</div>
+          </div>
+        </div>
+
+        <!-- Herb 7: Bạch thược -->
+        <div class="herb-card" onclick="openHerbModal(6)">
+          <div class="herb-card-img">
+            <img src="../images/duoc-lieu-bach-thuoc.png" alt="Bạch thược">
+          </div>
+          <div class="herb-card-body">
+            <div class="herb-card-title">Bạch Thược</div>
+            <div class="herb-latin-name">Radix Paeoniae Lactiflorae</div>
+            <div class="herb-quick-info">Vị đắng, chua, tính hơi hàn. Quy kinh Can, Tỳ. Có vai trò dưỡng huyết, liễm âm, nhu can chỉ thống và bình can dương.</div>
+            <div class="herb-click-hint"><i class="fa-solid fa-circle-info"></i> Nhấn xem chi tiết vị thuốc</div>
+          </div>
+        </div>
+
+        <!-- Herb 8: Cam thảo -->
+        <div class="herb-card" onclick="openHerbModal(7)">
+          <div class="herb-card-img">
+            <img src="../images/duoc-lieu-cam-thao.png" alt="Cam thảo">
+          </div>
+          <div class="herb-card-body">
+            <div class="herb-card-title">Cam Thảo</div>
+            <div class="herb-latin-name">Radix Glycyrrhizae</div>
+            <div class="herb-quick-info">Vị ngọt, tính bình. Quy vào 12 kinh mạch. Đóng vai trò kiện tỳ ích khí, nhuận phế, giải độc và đặc biệt là điều hòa các vị thuốc.</div>
+            <div class="herb-click-hint"><i class="fa-solid fa-circle-info"></i> Nhấn xem chi tiết vị thuốc</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       5. TỪ DƯỢC LIỆU ĐẾN THANG THUỐC
+       ========================================================================== -->
+  <section class="section-padding" style="background: #FFFFFF; border-top: 1px solid var(--border-color);">
+    <div class="container">
+      <div class="about-grid" style="align-items: center;">
+        <div>
+          <span class="section-badge">Nghệ Thuật Phối Ngũ</span>
+          <h2 class="section-title title-left">Từ Dược Liệu Đến Thang Thuốc Hoàn Chỉnh</h2>
+          <p style="color: #475569; font-size: 0.95rem; line-height: 1.7; margin-bottom: 20px;">
+            Mỗi thang thuốc Đông Y là một chỉnh thể phối ngũ hài hòa theo nguyên tắc <em>Quân — Thần — Tá — Sứ</em>. Tại Phòng Chẩn Trị YHCT Phạm Bá Tuân, quá trình bốc thuốc được thực hiện bằng sự tập trung cao độ, tuân thủ đúng liều lượng chỉ định của thầy thuốc.
+          </p>
+          
+          <div class="flow-steps">
+            <div class="flow-step-box">
+              <div class="flow-step-icon"><i class="fa-solid fa-leaf"></i></div>
+              <h5>1. Dược Liệu</h5>
+              <p>Thảo mộc sạch thuần tự nhiên</p>
+            </div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step-box">
+              <div class="flow-step-icon"><i class="fa-solid fa-hand-holding-hand"></i></div>
+              <h5>2. Lựa Chọn</h5>
+              <p>Tuyển lựa vị thuốc thích hợp</p>
+            </div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step-box">
+              <div class="flow-step-icon"><i class="fa-solid fa-scale-balanced"></i></div>
+              <h5>3. Cân Thuốc</h5>
+              <p>Chính xác từng gam liều lượng</p>
+            </div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step-box">
+              <div class="flow-step-icon"><i class="fa-solid fa-bowl-food"></i></div>
+              <h5>4. Phối Hợp Bài</h5>
+              <p>Hài hòa theo biện chứng</p>
+            </div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step-box">
+              <div class="flow-step-icon"><i class="fa-solid fa-file-medical"></i></div>
+              <h5>5. Hướng Dẫn</h5>
+              <p>Dặn dò cách sắc & thời gian uống</p>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div style="border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-xl); border: 2px solid var(--gold);">
+            <img src="../images/duoc-lieu-3.png" alt="Quá trình bốc thuốc thang tại Phòng Chẩn trị YHCT Phạm Bá Tuân" style="width: 100%; display: block;">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       6. CTA CUỐI TRANG
+       ========================================================================== -->
+  <section style="padding: 40px 0 60px 0; background: var(--bg-page);">
+    <div class="container">
+      <div class="cta-banner-section" style="margin: 0; background: linear-gradient(135deg, #0A3426 0%, #0D4E3A 100%);">
+        <div class="cta-banner-inner">
+          <div class="cta-banner-text" style="max-width: 650px;">
+            <span class="section-badge" style="background: rgba(198,154,57,0.25); color: var(--gold-light); border-color: var(--gold); margin-bottom: 12px;">
+              Lời Khuyên Y Khoa
+            </span>
+            <h3 style="color: #FFFFFF; font-size: 1.8rem; margin-bottom: 12px;">Dược Liệu Chỉ Là Một Phần Của Bài Thuốc</h3>
+            <p style="color: #D1E5DE; font-size: 0.95rem; line-height: 1.7; margin: 0;">
+              Trong Y học cổ truyền, việc sử dụng dược liệu cần dựa trên tình trạng và thể trạng của từng người. Không nên tự ý sử dụng hoặc phối hợp nhiều vị thuốc khi chưa được tư vấn phù hợp từ thầy thuốc chuyên môn.
+            </p>
+          </div>
+          <div class="cta-banner-actions">
+            <button class="btn btn-gold btn-lg" data-modal-target="bookingModal">
+              <i class="fa-solid fa-calendar-check"></i> Đặt Lịch Thăm Khám
+            </button>
+            <a href="lien-he.html" class="btn btn-outline-white btn-lg">
+              <i class="fa-solid fa-phone"></i> Liên Hệ Phòng Chẩn Trị
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       SITE FOOTER (COMPREHENSIVE MEDICAL FOOTER)
+       ========================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <!-- Col 1 -->
+        <div class="footer-col footer-brand">
+          <div class="brand-logo" style="margin-bottom: 20px;">
+            <div class="logo-symbol" style="border-color: var(--gold);">
+              <img src="../images/logo-pham-ba-tuan.png" alt="Logo">
+            </div>
+            <span class="logo-clinic-name" style="color: #FFFFFF;">
+              <span class="logo-clinic-name-top" style="color: #D1E5DE;">Phòng Chẩn trị Y học cổ truyền</span>
+              <span class="logo-clinic-name-main" style="color: #FFFFFF;">Phạm Bá Tuân</span>
+            </span>
+          </div>
+          <p>
+            Phòng Chẩn Trị Y Học Cổ Truyền Phạm Bá Tuân là cơ sở khám chữa bệnh được Sở Y Tế cấp phép hoạt động chính thức. Nơi hội tụ các danh y đầu ngành, tận tâm gìn giữ và phát huy tinh hoa y học dân tộc vì sức khỏe cộng đồng.
+          </p>
+          <div class="footer-contact-list">
+            <div class="footer-contact-item">
+              <i class="fa-solid fa-location-dot"></i>
+              <span><strong>Địa chỉ:</strong> <a href="https://maps.app.goo.gl/NQ972fw6piEjjwFt5" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: underline;">Xóm 3, Thôn Liên Hồng, xã Bách Thuận, Thái Bình</a></span>
+            </div>
+            <div class="footer-contact-item">
+              <i class="fa-solid fa-phone-volume"></i>
+              <span><strong>Hotline 24/7:</strong> 0865.666.261</span>
+            </div>
+            <div class="footer-contact-item">
+              <i class="fa-solid fa-envelope"></i>
+              <span><strong>Email:</strong> dongyphambatuan@gmail.com</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Col 2 -->
+        <div class="footer-col">
+          <h4>4 Chuyên Khoa Điều Trị</h4>
+          <div class="footer-links">
+            <a href="dich-vu.html#suy-gian-tinh-mach"><i class="fa-solid fa-chevron-right"></i> Suy Giãn Tĩnh Mạch</a>
+            <a href="dich-vu.html#hiem-muon"><i class="fa-solid fa-chevron-right"></i> Hiếm Muộn Nữ Giới</a>
+            <a href="dich-vu.html#benh-ly-xuong-khop"><i class="fa-solid fa-chevron-right"></i> Bệnh Lý Xương Khớp & Cột Sống</a>
+            <a href="dich-vu.html#ho-tro-benh-u"><i class="fa-solid fa-chevron-right"></i> Hỗ Trợ Người Bệnh U</a>
+            <a href="duoc-lieu.html"><i class="fa-solid fa-chevron-right"></i> Sắc Thuốc Thang Đóng Túi Tiệt Trùng</a>
+          </div>
+        </div>
+
+        <!-- Col 3 -->
+        <div class="footer-col">
+          <h4>Thông Tin Hữu Ích</h4>
+          <div class="footer-links">
+            <a href="gioi-thieu.html"><i class="fa-solid fa-chevron-right"></i> Về Ông Phạm Bá Tuân</a>
+            <a href="../index.html#doi-ngu-bac-si"><i class="fa-solid fa-chevron-right"></i> Đội Ngũ Lương Y & Thầy Thuốc</a>
+            <a href="../index.html#quy-trinh"><i class="fa-solid fa-chevron-right"></i> Quy Trình Khám Tứ Chẩn</a>
+            <a href="../index.html#bang-gia"><i class="fa-solid fa-chevron-right"></i> Bảng Giá Dịch Vụ Niêm Yết</a>
+            <a href="duoc-lieu.html"><i class="fa-solid fa-chevron-right"></i> Vườn Thảo Dược GACP-WHO</a>
+            <a href="cam-nang.html"><i class="fa-solid fa-chevron-right"></i> Cẩm Nang Phòng Bệnh</a>
+          </div>
+        </div>
+
+        <!-- Col 4 -->
+        <div class="footer-col">
+          <h4>Đăng Ký Nhận Bản Tin</h4>
+          <p style="color: #A2B9B1; font-size: 0.88rem;">
+            Nhận các bài thuốc dưỡng sinh, kiến thức chăm sóc sức khỏe theo mùa từ các chuyên gia YHCT.
+          </p>
+          <form class="newsletter-form" onsubmit="event.preventDefault(); showToast('Đăng ký nhận bản tin thành công!', 'success'); this.reset();">
+            <div class="newsletter-input-group">
+              <input type="email" placeholder="Nhập địa chỉ email của bạn..." required>
+              <button type="submit">Gửi</button>
+            </div>
+          </form>
+          <div class="social-links">
+            <a href="#" class="social-btn" title="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" class="social-btn" title="Youtube"><i class="fa-brands fa-youtube"></i></a>
+            <a href="#" class="social-btn" title="Zalo Official"><i class="fa-solid fa-comment-dots"></i></a>
+            <a href="#" class="social-btn" title="TikTok Y Khoa"><i class="fa-brands fa-tiktok"></i></a>
+          </div>
+          <div style="margin-top: 24px; padding: 14px; background: rgba(255,255,255,0.05); border-radius: 8px; border: 1px solid rgba(255,255,255,0.1);">
+            <span style="font-size: 0.8rem; color: var(--gold-light); font-weight: 700; display: block; margin-bottom: 4px;">GIỜ LÀM VIỆC:</span>
+            <span style="font-size: 0.85rem; color: #FFFFFF;">Thứ Hai - Chủ Nhật: 08:00 - 17:00</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Bar -->
+      <div class="footer-bottom">
+        <div>
+          © 2026 <strong>Phòng Chẩn Trị YHCT Phạm Bá Tuân</strong>. Bản quyền thuộc về Hệ thống Y Học Cổ Truyền Phạm Bá Tuân.
+        </div>
+        <div class="footer-bottom-links">
+          <a href="../index.html">Trang chủ</a>
+          <a href="gioi-thieu.html">Giới thiệu</a>
+          <a href="dich-vu.html">Chuyên khoa</a>
+          <a href="cam-nang.html">Cẩm nang</a>
+          <a href="phan-hoi.html">Phản hồi</a>
+          <a href="tin-tuc.html">Tin tức</a>
+          <a href="lien-he.html">Liên hệ</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal Chi Tiết Vị Thuốc -->
+  <div class="modal-overlay" id="herbDetailModal">
+    <div class="modal-dialog" style="max-width: 620px;">
+      <div class="modal-header">
+        <h3 id="modalHerbTitle"><i class="fa-solid fa-leaf" style="color: var(--gold);"></i> Chi Tiết Vị Thuốc</h3>
+        <button class="modal-close-btn" data-modal-close><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body" id="modalHerbBody" style="padding: 24px 28px; line-height: 1.7; font-size: 0.95rem; color: #334155;">
+        <!-- Filled dynamically by JavaScript -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Booking Modal -->
+  <div class="modal-overlay" id="bookingModal">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-calendar-check" style="color: var(--gold);"></i> Đặt Lịch Khám</h3>
+        <button class="modal-close-btn" data-modal-close><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body">
+        <form class="modal-form-grid" id="modalBookingForm">
+          <div class="form-group">
+            <label>Họ và tên bệnh nhân *</label>
+            <input type="text" name="fullname" class="form-control" placeholder="Nguyễn Văn A" required>
+          </div>
+          <div class="form-group">
+            <label>Số điện thoại liên hệ *</label>
+            <input type="tel" name="phone" class="form-control" placeholder="0988xxxxxx" required>
+          </div>
+          <div class="form-group">
+            <label>Chọn chuyên khoa *</label>
+            <select name="service" class="form-control" required>
+              <option value="Suy Giãn Tĩnh Mạch">Suy Giãn Tĩnh Mạch</option>
+              <option value="Hiếm Muộn">Hiếm Muộn Nữ Giới</option>
+              <option value="Bệnh Lý Xương Khớp">Bệnh Lý Xương Khớp</option>
+              <option value="Hỗ Trợ Người Bệnh U">Hỗ Trợ Người Bệnh U</option>
+            </select>
+          </div>
+          <div class="form-group full-width">
+            <label>Mô tả triệu chứng hiện tại</label>
+            <textarea name="note" class="form-control" rows="3" placeholder="Ví dụ: Đau nhức khớp gối 2 năm, chân nổi gân xanh phù nề..."></textarea>
+          </div>
+          <div class="form-group full-width" style="margin-top: 10px;">
+            <button type="submit" class="btn btn-gold btn-lg" style="width: 100%;">
+              <i class="fa-solid fa-paper-plane"></i> Gửi Đăng Ký Khám Ngay
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+  <script src="../js/main.js"></script>
+  <script>
+    // Dữ liệu chi tiết 8 vị thuốc thường dùng
+    const HERBS_DATA = [
+      {
+        name: "Đương Quy",
+        latin: "Radix Angelicae Sinensis",
+        part: "Rễ củ phơi hoặc sấy khô",
+        char: "Vị ngọt, cay, tính ấm. Quy vào 3 kinh Tâm, Can, Tỳ. Có mùi thơm nồng đặc trưng.",
+        usage: "Trong Y học cổ truyền, Đương quy là đầu vị trong các bài thuốc bổ huyết và hoạt huyết. Vị thuốc giúp tăng cường lưu thông khí huyết, điều hòa kinh mạch và giảm đau do huyết ứ. Việc phối ngũ cụ thể (quy đầu, quy thân hay quy vĩ) sẽ được thầy thuốc gia giảm tùy thể trạng và tình trạng cụ thể của người bệnh."
+      },
+      {
+        name: "Hoàng Kỳ",
+        latin: "Radix Astragali",
+        part: "Rễ đã phơi hoặc sấy khô của cây Hoàng kỳ",
+        char: "Vị ngọt, tính ấm. Quy vào kinh Phế và Tỳ. Thớ gỗ vàng nhạt, vị ngọt thanh.",
+        usage: "Được mệnh danh là 'Anh cả của các vị bổ khí' trong Đông Y. Hoàng kỳ có tác dụng bổ khí thăng dương, cố biểu liễm hãn, hỗ trợ nâng cao chính khí và tăng sức đề kháng tự nhiên. Thường được phối ngũ cho các trường hợp tỳ khí hư nhược, cơ thể mệt mỏi, hụt hơi hoặc sau ốm dậy."
+      },
+      {
+        name: "Đan Sâm",
+        latin: "Radix Salviae Miltiorrhizae",
+        part: "Rễ và thân rễ phơi khô",
+        char: "Vị đắng, tính hơi hàn. Quy vào kinh Tâm và Can. Vỏ ngoài rễ màu đỏ tía đặc trưng.",
+        usage: "Đông Y có câu 'Nhất vị Đan sâm ẩm, công đồng Tứ vật thang' (Một vị Đan sâm có công dụng quý như cả bài Tứ vật thang). Đan sâm có vai trò hoạt huyết hóa ứ, thông kinh chỉ thống, thanh tâm trừ phiền và dưỡng tâm an thần. Thường phối hợp trong các bài thuốc giúp lưu thông lòng mạch và trừ huyết ứ trệ."
+      },
+      {
+        name: "Ngưu Tất",
+        latin: "Radix Achyranthis Bidentatae",
+        part: "Rễ cây Ngưu tất đã chế biến",
+        char: "Vị đắng, chua, tính bình. Quy kinh Can và Thận. Rễ hình trụ dài, dẻo dai.",
+        usage: "Vị thuốc có đặc tính độc đáo là dẫn thuốc và khí huyết đi xuống phần dưới cơ thể (hạ hành). Trong YHCT, Ngưu tất có vai trò bổ Can Thận, mạnh gân cốt, thông kinh hoạt lạc và giải trừ ứ trệ vùng chi dưới. Việc dùng sống hay sao tẩm với rượu sẽ mang lại hướng quy kinh khác nhau."
+      },
+      {
+        name: "Ích Mẫu",
+        latin: "Herba Leonuri",
+        part: "Toàn bộ phần trên mặt đất thu hái lúc cây chớm nở hoa",
+        char: "Vị cay, đắng, tính hơi hàn. Quy vào kinh Can và Tâm bào.",
+        usage: "Ích mẫu là thảo dược truyền thống giữ vai trò hoạt huyết khứ ứ, điều kinh tiêu thũng và sinh huyết mới. Vị thuốc giúp thông suốt mạch lạc, tiêu ứ mà không làm tổn thương huyết. Tùy theo biện chứng của từng trường hợp mà thầy thuốc kết hợp với các vị thuốc ôn ấm hoặc bổ khí huyết."
+      },
+      {
+        name: "Thục Địa",
+        latin: "Radix Rehmanniae Glutinosae Praeparata",
+        part: "Củ Sinh địa qua quá trình cửu sái cửu chưng (9 lần đồ 9 lần phơi)",
+        char: "Vị ngọt, tính ấm. Quy vào 3 kinh Can, Thận và Tâm. Màu đen nhánh, dẻo mềm.",
+        usage: "Thục địa là vị thuốc bổ huyết tư âm, ích tinh điền tủy hàng đầu trong Đông y. Đóng vai trò làm nòng cốt trong các bài thuốc bổ thận thủy, dưỡng huyết cho người có thể trạng âm hư, huyết hư, sắc mặt nhợt nhạt hoặc can thận bất túc."
+      },
+      {
+        name: "Bạch Thược",
+        latin: "Radix Paeoniae Lactiflorae",
+        part: "Rễ đã gọt vỏ, luộc chín rồi phơi khô của cây Thược dược",
+        char: "Vị đắng, chua, tính hơi hàn. Quy vào kinh Can và Tỳ.",
+        usage: "Có vai trò dưỡng huyết, liễm âm, nhu can chỉ thống và bình can dương. Vị thuốc giúp làm dịu những co thắt cơ, thư giãn kinh lạc và hòa hoãn tạng can. Thường được phối ngũ cùng Cam thảo hoặc Đương quy để gia tăng hiệu quả thư cân giảm đau."
+      },
+      {
+        name: "Cam Thảo",
+        latin: "Radix Glycyrrhizae",
+        part: "Rễ và thân rễ phơi hoặc sấy khô",
+        char: "Vị ngọt thanh, tính bình (Cam thảo sống) hoặc tính ấm (Chích cam thảo). Quy 12 kinh.",
+        usage: "Được mệnh danh là 'Sứ giả' hòa giải trong các thang thuốc Đông y. Cam thảo có vai trò kiện tỳ ích khí, nhuận phế chỉ khái, giải độc và đặc biệt là điều hòa tính năng mãnh liệt hoặc tương phản của các vị thuốc khác trong cùng một phương thuốc."
+      }
+    ];
+
+    function openHerbModal(index) {
+      const herb = HERBS_DATA[index];
+      if (!herb) return;
+
+      document.getElementById('modalHerbTitle').innerHTML = `<i class="fa-solid fa-leaf" style="color: var(--gold);"></i> Vị Thuốc: <strong>${herb.name}</strong>`;
+      
+      document.getElementById('modalHerbBody').innerHTML = `
+        <div style="margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px solid var(--border-color);">
+          <div style="font-size: 1.15rem; font-weight: 700; color: var(--primary-dark);">${herb.name}</div>
+          <div style="font-size: 0.88rem; font-style: italic; color: var(--gold-dark);">${herb.latin}</div>
+        </div>
+        
+        <div style="margin-bottom: 12px;">
+          <strong style="color: var(--primary);"><i class="fa-solid fa-circle-dot" style="font-size: 0.7rem;"></i> Bộ phận sử dụng:</strong>
+          <span style="color: #1E293B;"> ${herb.part}</span>
+        </div>
+
+        <div style="margin-bottom: 12px;">
+          <strong style="color: var(--primary);"><i class="fa-solid fa-circle-dot" style="font-size: 0.7rem;"></i> Tính vị & Quy kinh:</strong>
+          <span style="color: #1E293B;"> ${herb.char}</span>
+        </div>
+
+        <div style="background: var(--bg-page); padding: 16px; border-radius: 8px; border-left: 3px solid var(--gold); margin-top: 16px;">
+          <strong style="color: var(--primary-dark); display: block; margin-bottom: 6px;"><i class="fa-solid fa-book-medical"></i> Vai trò trong Y học cổ truyền:</strong>
+          <p style="margin: 0; font-size: 0.92rem; color: #334155; line-height: 1.65;">${herb.usage}</p>
+        </div>
+
+        <div style="margin-top: 18px; font-size: 0.82rem; color: var(--text-muted); font-style: italic;">
+          * Lưu ý: Trong Y học cổ truyền, việc phối ngũ và liều lượng sử dụng vị thuốc luôn cần dựa trên kết quả thăm khám và biện chứng của thầy thuốc cho từng thể trạng riêng biệt.
+        </div>
+      `;
+
+      const modal = document.getElementById('herbDetailModal');
+      if (modal) {
+        modal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+      }
+    }
+  </script>
+</body>
+</html>

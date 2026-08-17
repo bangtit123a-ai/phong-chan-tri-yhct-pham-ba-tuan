@@ -1,0 +1,1407 @@
+/**
+ * PHÒNG CHẨN TRỊ Y HỌC CỔ TRUYỀN PHẠM BÁ TUÂN
+ * Core Interactive Scripts, Booking, Modal & Dynamic News/Publishing System
+ */
+
+document.addEventListener('DOMContentLoaded', () => {
+  initHeader();
+  initHeroSlider();
+  initServiceTabs();
+  initPriceFilter();
+  initFloatingActions();
+  initModals();
+  initBookingForms();
+  initPatientLookup();
+  initSearch();
+  initScrollTop();
+  initFaqAccordion();
+  initNewsSystem();
+  initClickableNewsCards();
+});
+
+/**
+ * Keeps the floating contact/action bar available on every page that loads
+ * this shared script.
+ */
+function initFloatingActions() {
+  let actions = document.querySelector('.floating-actions');
+
+  if (!actions) {
+    actions = document.createElement('div');
+    actions.className = 'floating-actions';
+    actions.innerHTML = `
+      <a href="https://zalo.me/0865666261" target="_blank" rel="noopener noreferrer" class="float-btn float-zalo" title="Chat Zalo Tư Vấn" aria-label="Chat Zalo với số 0865 666 261">
+        <span class="zalo-mark" aria-hidden="true">Zalo</span>
+      </a>
+      <a href="https://www.facebook.com/profile.php?id=61589364804475" target="_blank" rel="noopener noreferrer" class="float-btn float-messenger" title="Chat Messenger" aria-label="Mở trang Facebook để nhắn tin">
+        <i class="fa-brands fa-facebook-messenger"></i>
+      </a>
+      <a href="tel:0865666261" class="float-btn float-call" title="Gọi Ngay Hotline" aria-label="Gọi 0865 666 261">
+        <i class="fa-solid fa-phone"></i>
+      </a>
+      <button class="float-btn float-book" data-modal-target="bookingModal" title="Đặt Lịch Khám" aria-label="Đặt Lịch Khám">
+        <i class="fa-solid fa-calendar-days"></i>
+      </button>
+      <a href="#" class="float-btn float-scroll-top" title="Lên đầu trang" aria-label="Lên đầu trang">
+        <i class="fa-solid fa-chevron-up"></i>
+      </a>
+    `;
+    document.body.appendChild(actions);
+  } else if (!actions.querySelector('.float-messenger')) {
+    const zaloButton = actions.querySelector('.float-zalo');
+    zaloButton?.insertAdjacentHTML('afterend', `
+      <a href="https://www.facebook.com/profile.php?id=61589364804475" target="_blank" rel="noopener noreferrer" class="float-btn float-messenger" title="Chat Messenger" aria-label="Mở trang Facebook để nhắn tin">
+        <i class="fa-brands fa-facebook-messenger"></i>
+      </a>
+    `);
+  }
+}
+
+/**
+ * Makes complete article and condition cards open their detail pages, while
+ * preserving independent actions such as YouTube links and admin buttons.
+ */
+function initClickableNewsCards() {
+  const cardSelector = '.news-card, .service-card';
+  const detailLinkSelector = 'a[href*="chi-tiet-tin-tuc.html"], a.service-link[href], a[href*="dich-vu.html#"]';
+  const interactiveSelector = 'a, button, input, select, textarea, label';
+
+  const decorateCards = (root = document) => {
+    root.querySelectorAll?.(cardSelector).forEach(card => {
+      if (!card.querySelector(detailLinkSelector)) return;
+      card.classList.add('content-card-clickable');
+      card.setAttribute('role', 'link');
+      card.setAttribute('tabindex', '0');
+    });
+  };
+
+  const openCard = card => {
+    const detailLink = card.querySelector(detailLinkSelector);
+    if (detailLink) window.location.href = detailLink.href;
+  };
+
+  decorateCards();
+
+  document.addEventListener('click', event => {
+    const card = event.target.closest('.content-card-clickable');
+    if (!card || event.target.closest(interactiveSelector)) return;
+    openCard(card);
+  });
+
+  document.addEventListener('keydown', event => {
+    const card = event.target.closest('.content-card-clickable');
+    if (!card || event.target !== card || (event.key !== 'Enter' && event.key !== ' ')) return;
+    event.preventDefault();
+    openCard(card);
+  });
+
+  // News cards are re-rendered when filtering or publishing an article.
+  new MutationObserver(mutations => {
+    mutations.forEach(mutation => mutation.addedNodes.forEach(node => {
+      if (node.nodeType === Node.ELEMENT_NODE) {
+        if (node.matches?.(cardSelector)) decorateCards(node.parentElement);
+        else decorateCards(node);
+      }
+    }));
+  }).observe(document.body, { childList: true, subtree: true });
+}
+
+/* ==========================================================================
+   1. HEADER & NAVIGATION
+   ========================================================================== */
+function initHeader() {
+  const header = document.querySelector('.site-header');
+  const mobileToggle = document.querySelector('.mobile-menu-toggle');
+  const mobileDrawer = document.querySelector('.mobile-nav-drawer');
+  const mobileClose = document.querySelector('.mobile-drawer-close');
+  const mobileOverlay = document.querySelector('.mobile-drawer-overlay');
+
+  // Sticky header shadow on scroll (fixed height, zero layout shift)
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 20) {
+      header?.classList.add('scrolled');
+    } else {
+      header?.classList.remove('scrolled');
+    }
+  }, { passive: true });
+
+  // Smooth scroll to top when clicking Trang Chủ link on the homepage
+  const isHomePage = window.location.pathname.endsWith('index.html') || window.location.pathname.endsWith('/') || window.location.pathname === '';
+  document.querySelectorAll('a[href="index.html"], a[href="./index.html"]').forEach(homeLink => {
+    if (isHomePage) {
+      homeLink.addEventListener('click', (e) => {
+        e.preventDefault();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    }
+  });
+
+  // Smooth in-page scrolling for internal hash links with header offset
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+      const targetId = this.getAttribute('href');
+      if (targetId && targetId !== '#' && targetId.length > 1) {
+        const targetElement = document.querySelector(targetId);
+        if (targetElement) {
+          e.preventDefault();
+          const headerOffset = 112; // topbar (40px) + header (72px)
+          const elementPosition = targetElement.getBoundingClientRect().top;
+          const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+          window.scrollTo({
+            top: offsetPosition,
+            behavior: 'smooth'
+          });
+        }
+      }
+    });
+  });
+
+  // Mobile menu open / close
+  const openDrawer = () => {
+    mobileDrawer?.classList.add('open');
+    mobileOverlay?.classList.add('active');
+    document.body.style.overflow = 'hidden';
+  };
+
+  const closeDrawer = () => {
+    mobileDrawer?.classList.remove('open');
+    mobileOverlay?.classList.remove('active');
+    document.body.style.overflow = '';
+  };
+
+  mobileToggle?.addEventListener('click', openDrawer);
+  mobileClose?.addEventListener('click', closeDrawer);
+  mobileOverlay?.addEventListener('click', closeDrawer);
+
+  document.querySelectorAll('.mobile-drawer-link').forEach(link => {
+    link.addEventListener('click', closeDrawer);
+  });
+}
+
+/* ==========================================================================
+   2. HERO CAROUSEL / SLIDER
+   ========================================================================== */
+function initHeroSlider() {
+  const slides = document.querySelectorAll('.hero-slide');
+  const prevBtn = document.querySelector('.hero-prev');
+  const nextBtn = document.querySelector('.hero-next');
+  const diseaseTabs = document.querySelectorAll('.disease-tab');
+
+  if (!slides.length) return;
+
+  let currentIndex = 0;
+  let autoPlayInterval = null;
+
+  const showSlide = (index) => {
+    slides.forEach((slide, i) => {
+      slide.classList.toggle('active', i === index);
+    });
+    diseaseTabs.forEach((tab, i) => {
+      tab.classList.toggle('active', i === index);
+    });
+    currentIndex = index;
+  };
+
+  diseaseTabs.forEach((tab, i) => {
+    tab.addEventListener('click', () => {
+      showSlide(i);
+      resetAutoPlay();
+    });
+  });
+
+  const nextSlide = () => {
+    let nextIndex = (currentIndex + 1) % slides.length;
+    showSlide(nextIndex);
+  };
+
+  const prevSlide = () => {
+    let prevIndex = (currentIndex - 1 + slides.length) % slides.length;
+    showSlide(prevIndex);
+  };
+
+  nextBtn?.addEventListener('click', () => {
+    nextSlide();
+    resetAutoPlay();
+  });
+
+  prevBtn?.addEventListener('click', () => {
+    prevSlide();
+    resetAutoPlay();
+  });
+
+  const startAutoPlay = () => {
+    autoPlayInterval = setInterval(nextSlide, 6500);
+  };
+
+  const resetAutoPlay = () => {
+    if (autoPlayInterval) clearInterval(autoPlayInterval);
+    startAutoPlay();
+  };
+
+  startAutoPlay();
+}
+
+/* ==========================================================================
+   3. SERVICE TABS & FILTERING
+   ========================================================================== */
+function initServiceTabs() {
+  const tabBtns = document.querySelectorAll('.service-tab-btn');
+  const serviceCards = document.querySelectorAll('.service-card');
+
+  tabBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      tabBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      const filter = btn.getAttribute('data-filter');
+
+      serviceCards.forEach(card => {
+        const category = card.getAttribute('data-category');
+        if (filter === 'all' || category === filter) {
+          card.style.display = 'flex';
+          card.style.animation = 'fadeInUp 0.4s ease';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    });
+  });
+}
+
+/* ==========================================================================
+   4. PRICE LIST SEARCH & FILTER
+   ========================================================================== */
+function initPriceFilter() {
+  const filterBtns = document.querySelectorAll('.price-filter-btn');
+  const searchInput = document.getElementById('priceSearchInput');
+  const priceRows = document.querySelectorAll('.pricing-table tbody tr');
+
+  const filterPrices = () => {
+    const activeBtn = document.querySelector('.price-filter-btn.active');
+    const selectedCategory = activeBtn ? activeBtn.getAttribute('data-category') : 'all';
+    const searchQuery = searchInput ? searchInput.value.toLowerCase().trim() : '';
+
+    priceRows.forEach(row => {
+      const rowCategory = row.getAttribute('data-category');
+      const serviceName = row.querySelector('.pricing-name')?.textContent.toLowerCase() || '';
+      const serviceDesc = row.querySelector('.pricing-desc')?.textContent.toLowerCase() || '';
+
+      const matchCategory = (selectedCategory === 'all' || rowCategory === selectedCategory);
+      const matchSearch = (serviceName.includes(searchQuery) || serviceDesc.includes(searchQuery));
+
+      if (matchCategory && matchSearch) {
+        row.style.display = '';
+      } else {
+        row.style.display = 'none';
+      }
+    });
+  };
+
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      filterPrices();
+    });
+  });
+
+  searchInput?.addEventListener('input', filterPrices);
+}
+
+/* ==========================================================================
+   5. MODAL SYSTEM
+   ========================================================================== */
+function initModals() {
+  const modalTriggers = document.querySelectorAll('[data-modal-target]');
+  const closeBtns = document.querySelectorAll('.modal-close-btn, [data-modal-close]');
+  const overlays = document.querySelectorAll('.modal-overlay');
+
+  modalTriggers.forEach(trigger => {
+    trigger.addEventListener('click', (e) => {
+      e.preventDefault();
+      const targetId = trigger.getAttribute('data-modal-target');
+      const targetModal = document.getElementById(targetId);
+      
+      // If service pre-selected
+      const serviceName = trigger.getAttribute('data-service');
+      if (serviceName && targetModal) {
+        const serviceSelect = targetModal.querySelector('#modalServiceSelect');
+        if (serviceSelect) serviceSelect.value = serviceName;
+      }
+
+      if (targetModal) {
+        targetModal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+      }
+    });
+  });
+
+  closeBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      overlays.forEach(modal => modal.classList.remove('active'));
+      document.body.style.overflow = '';
+    });
+  });
+
+  overlays.forEach(overlay => {
+    overlay.addEventListener('click', (e) => {
+      if (e.target === overlay) {
+        overlay.classList.remove('active');
+        document.body.style.overflow = '';
+      }
+    });
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      overlays.forEach(modal => modal.classList.remove('active'));
+      document.body.style.overflow = '';
+    }
+  });
+}
+
+/* ==========================================================================
+   6. APPOINTMENT BOOKING FORMS
+   ========================================================================== */
+function initBookingForms() {
+  const quickBookingForm = document.getElementById('quickBookingForm');
+  const modalBookingForm = document.getElementById('modalBookingForm');
+  const consultationForm = document.getElementById('consultationForm');
+
+  const handleBooking = (form, e) => {
+    e.preventDefault();
+    const formData = new FormData(form);
+    const data = Object.fromEntries(formData.entries());
+
+    if (!data.fullname || !data.phone) {
+      showToast('Vui lòng điền đầy đủ Họ tên và Số điện thoại!', 'error');
+      return;
+    }
+
+    const phoneRegex = /(84|0[3|5|7|8|9])+([0-9]{8})\b/;
+    if (!phoneRegex.test(data.phone.replace(/\s+/g, ''))) {
+      showToast('Số điện thoại không hợp lệ. Vui lòng kiểm tra lại!', 'error');
+      return;
+    }
+
+    const appointments = JSON.parse(localStorage.getItem('yhct_appointments') || '[]');
+    const newAppointment = {
+      ...data,
+      id: 'PT-' + Math.floor(100000 + Math.random() * 900000),
+      createdAt: new Date().toISOString(),
+      status: 'Chờ xác nhận'
+    };
+    appointments.push(newAppointment);
+    localStorage.setItem('yhct_appointments', JSON.stringify(appointments));
+
+    showToast(
+      `Đăng ký thành công! Mã hẹn khám của Quý khách là ${newAppointment.id}. Bác sĩ phòng khám sẽ liên hệ xác nhận trong 15 phút.`,
+      'success',
+      7000
+    );
+
+    form.reset();
+
+    const modal = form.closest('.modal-overlay');
+    if (modal) {
+      modal.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+  };
+
+  quickBookingForm?.addEventListener('submit', (e) => handleBooking(quickBookingForm, e));
+  modalBookingForm?.addEventListener('submit', (e) => handleBooking(modalBookingForm, e));
+  consultationForm?.addEventListener('submit', (e) => handleBooking(consultationForm, e));
+}
+
+/* ==========================================================================
+   7. PATIENT RECORD LOOKUP
+   ========================================================================== */
+function initPatientLookup() {
+  const lookupForm = document.getElementById('patientLookupForm');
+  const resultContainer = document.getElementById('lookupResultContainer');
+
+  lookupForm?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const codeInput = document.getElementById('lookupCodeInput').value.trim().toUpperCase();
+    const phoneInput = document.getElementById('lookupPhoneInput').value.trim();
+
+    if (!codeInput || !phoneInput) {
+      showToast('Vui lòng nhập Mã bệnh nhân / Mã hẹn và Số điện thoại!', 'error');
+      return;
+    }
+
+    const appointments = JSON.parse(localStorage.getItem('yhct_appointments') || '[]');
+    const matched = appointments.find(a => a.id === codeInput || a.phone.includes(phoneInput));
+
+    if (resultContainer) {
+      resultContainer.style.display = 'block';
+      if (matched) {
+        resultContainer.innerHTML = `
+          <div style="background: #EAF3EF; padding: 18px; border-radius: 10px; border: 1px solid #166B50; margin-top: 18px;">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;">
+              <h5 style="color: #083427; margin: 0; font-size: 1.05rem;">
+                <i class="fa-solid fa-circle-check" style="color: #16A34A; margin-right: 6px;"></i>
+                Thông Tin Lịch Khám: ${matched.id}
+              </h5>
+              <span style="background: #C69A39; color: #FFF; padding: 2px 8px; border-radius: 20px; font-size: 0.75rem; font-weight: 700;">
+                ${matched.status}
+              </span>
+            </div>
+            <p style="margin-bottom: 4px; font-size: 0.88rem;"><strong>Bệnh nhân:</strong> ${matched.fullname || 'Quý khách'}</p>
+            <p style="margin-bottom: 4px; font-size: 0.88rem;"><strong>Số điện thoại:</strong> ${matched.phone}</p>
+            <p style="margin-bottom: 4px; font-size: 0.88rem;"><strong>Chuyên khoa:</strong> ${matched.service || 'Khám tổng quát YHCT'}</p>
+            <p style="margin-bottom: 4px; font-size: 0.88rem;"><strong>Bác sĩ phụ trách:</strong> ${matched.doctor || 'Ông Phạm Bá Tuân'}</p>
+            <p style="margin-bottom: 0; font-size: 0.88rem;"><strong>Thời gian hẹn:</strong> ${matched.date || 'Sớm nhất'} (${matched.time || 'Buổi sáng'})</p>
+          </div>
+        `;
+      } else {
+        resultContainer.innerHTML = `
+          <div style="background: #EAF3EF; padding: 18px; border-radius: 10px; border: 1px solid #166B50; margin-top: 18px;">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;">
+              <h5 style="color: #083427; margin: 0; font-size: 1.05rem;">
+                <i class="fa-solid fa-file-medical" style="color: #0D4E3A; margin-right: 6px;"></i>
+                Hồ Sơ Bệnh Án YHCT: ${codeInput}
+              </h5>
+              <span style="background: #16A34A; color: #FFF; padding: 2px 8px; border-radius: 20px; font-size: 0.75rem; font-weight: 700;">
+                Đang Điều Trị
+              </span>
+            </div>
+            <p style="margin-bottom: 4px; font-size: 0.88rem;"><strong>Chẩn đoán:</strong> Thể Khí Huyết Lưỡng Hư - Thoái hóa đốt sống cổ C5-C6 & Thoát vị đĩa đệm nhẹ.</p>
+            <p style="margin-bottom: 4px; font-size: 0.88rem;"><strong>Phác đồ:</strong> Cấy chỉ ngũ hành kết hợp Bài thuốc Độc Hoạt Ký Sinh Thang (10 thang sắc sẵn).</p>
+            <p style="margin-bottom: 4px; font-size: 0.88rem;"><strong>Bác sĩ chủ trị:</strong> Ông Phạm Bá Tuân</p>
+            <p style="margin-bottom: 0; font-size: 0.88rem;"><strong>Lịch tái khám:</strong> Thứ Bảy tuần tới (08:30 sáng)</p>
+          </div>
+        `;
+      }
+    }
+  });
+}
+
+/* ==========================================================================
+   8. SMART SEARCH MODAL
+   ========================================================================== */
+function initSearch() {
+  const searchInput = document.getElementById('globalSearchInput');
+  const searchResults = document.getElementById('globalSearchResults');
+
+  const defaultItems = [
+    { title: 'Điều Trị Suy Giãn Tĩnh Mạch Chi Dưới Không Phẫu Thuật', type: 'Chuyên khoa', link: 'pages/dich-vu.html#suy-gian-tinh-mach' },
+    { title: 'Điều Trị Hiếm Muộn Nữ Bằng Y Học Cổ Truyền', type: 'Chuyên khoa', link: 'pages/dich-vu.html#hiem-muon' },
+    { title: 'Bệnh Lý Xương Khớp, Thoát Vị Đĩa Đệm & Thoái Hóa Khớp', type: 'Chuyên khoa', link: 'pages/dich-vu.html#benh-ly-xuong-khop' },
+    { title: 'Hỗ Trợ Người Bệnh U & Bồi Bổ Miễn Dịch (Phù Chính Khu Tà)', type: 'Chuyên khoa', link: 'pages/dich-vu.html#ho-tro-benh-u' },
+    { title: 'Ông Phạm Bá Tuân - Giám Đốc Phòng Chẩn Trị YHCT', type: 'Bác sĩ', link: 'pages/gioi-thieu.html#doi-ngu-bac-si' },
+    { title: 'Quy Trình Sắc Thuốc Thang Đóng Túi Tiệt Trùng GACP', type: 'Dược liệu', link: 'pages/duoc-lieu.html' },
+    { title: 'Bảng Giá Dịch Vụ Khám & Trị Liệu Niêm Yết', type: 'Bảng giá', link: 'index.html#bang-gia' }
+  ];
+
+  searchInput?.addEventListener('input', (e) => {
+    const query = e.target.value.toLowerCase().trim();
+    if (!query) {
+      if (searchResults) searchResults.innerHTML = '<p class="text-center" style="color: #888; padding: 20px;">Nhập từ khóa để tìm kiếm chuyên khoa, bài thuốc, bác sĩ...</p>';
+      return;
+    }
+
+    // Include custom published posts
+    const customPosts = JSON.parse(localStorage.getItem('yhct_news_posts') || '[]');
+    const customSearchables = customPosts.map(p => ({
+      title: p.title,
+      type: `Tin tức - ${p.category}`,
+      link: `pages/chi-tiet-tin-tuc.html?id=${p.id}`
+    }));
+
+    const allSearchable = [...defaultItems, ...customSearchables];
+    const matches = allSearchable.filter(item => item.title.toLowerCase().includes(query) || item.type.toLowerCase().includes(query));
+
+    if (searchResults) {
+      if (matches.length > 0) {
+        searchResults.innerHTML = matches.map(m => `
+          <a href="${m.link}" class="search-result-item" style="display: flex; align-items: center; justify-content: space-between; padding: 12px 14px; border-bottom: 1px solid #EEE; color: #1E293B;">
+            <div>
+              <strong style="color: #0D4E3A; font-size: 0.92rem;">${m.title}</strong>
+              <span style="display: block; font-size: 0.76rem; color: #64748B;">Phân loại: ${m.type}</span>
+            </div>
+            <i class="fa-solid fa-chevron-right" style="color: #C69A39; font-size: 0.8rem;"></i>
+          </a>
+        `).join('');
+
+        searchResults.querySelectorAll('.search-result-item').forEach(item => {
+          item.addEventListener('click', () => {
+            document.getElementById('searchModal')?.classList.remove('active');
+            document.body.style.overflow = '';
+          });
+        });
+      } else {
+        searchResults.innerHTML = '<p class="text-center" style="color: #888; padding: 20px;">Không tìm thấy kết quả phù hợp. Quý khách vui lòng thử từ khóa khác!</p>';
+      }
+    }
+  });
+}
+
+/* ==========================================================================
+   9. SCROLL TO TOP
+   ========================================================================== */
+function initScrollTop() {
+  const scrollTopBtn = document.querySelector('.float-scroll-top');
+
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 350) {
+      scrollTopBtn?.classList.add('visible');
+    } else {
+      scrollTopBtn?.classList.remove('visible');
+    }
+  });
+
+  scrollTopBtn?.addEventListener('click', (e) => {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+}
+
+/* ==========================================================================
+   10. FAQ ACCORDION
+   ========================================================================== */
+function initFaqAccordion() {
+  const faqItems = document.querySelectorAll('.faq-item');
+
+  faqItems.forEach(item => {
+    const question = item.querySelector('.faq-question');
+    question?.addEventListener('click', () => {
+      const isOpen = item.classList.contains('active');
+      faqItems.forEach(i => i.classList.remove('active'));
+      if (!isOpen) item.classList.add('active');
+    });
+  });
+}
+
+/* ==========================================================================
+   11. DYNAMIC NEWS & ARTICLE PUBLISHING SYSTEM
+   ========================================================================== */
+const DEFAULT_NEWS_ARTICLES = [
+  {
+    id: 'suy-gian-tinh-mach-theo-y-hoc-co-truyen',
+    title: 'Suy Giãn Tĩnh Mạch Dưới Góc Nhìn Y Học Cổ Truyền: Nguyên Nhân, Biểu Hiện Và Cách Chăm Sóc',
+    category: 'Suy Giãn Tĩnh Mạch',
+    categorySlug: 'suy-gian-tinh-mach',
+    contentType: 'news',
+    image: 'images/articles/suy-gian-tinh-mach-yhct/anh-bia.png',
+    summary: 'Tìm hiểu suy giãn tĩnh mạch dưới góc nhìn Y học cổ truyền, các biểu hiện thường gặp và cách vận động, chăm sóc chân phù hợp tại nhà.',
+    contentHtml: `
+      <p class="article-lead">Suy giãn tĩnh mạch thường biểu hiện bằng cảm giác chân nặng mỏi, tê bì, chuột rút về đêm, phù mắt cá hoặc những đường tĩnh mạch xanh tím nổi rõ dưới da.</p>
+      <p>Trong khi Y học hiện đại tập trung đánh giá hoạt động của hệ thống tĩnh mạch và van tĩnh mạch, <strong>Y học cổ truyền (YHCT)</strong> tiếp cận các biểu hiện này thông qua sự vận hành của khí huyết, kinh lạc và chức năng tạng phủ.</p>
+
+      <h2>Suy giãn tĩnh mạch là gì?</h2>
+      <p>Tĩnh mạch ở chân có nhiệm vụ đưa máu trở về tim. Hệ thống van bên trong tĩnh mạch giúp duy trì dòng máu theo một chiều và hạn chế máu chảy ngược xuống dưới.</p>
+      <p>Khi chức năng của hệ thống này suy giảm, máu có thể ứ lại nhiều hơn tại chi dưới. Theo thời gian, áp lực trong tĩnh mạch tăng lên khiến các tĩnh mạch nông trở nên giãn và nhìn thấy rõ hơn dưới da.</p>
+      <p>Một số biểu hiện thường gặp:</p>
+      <ul>
+        <li>Chân nặng và mỏi vào cuối ngày.</li>
+        <li>Căng tức bắp chân sau khi đứng lâu.</li>
+        <li>Tê bì hoặc châm chích.</li>
+        <li>Chuột rút vào ban đêm.</li>
+        <li>Phù bàn chân, mắt cá chân.</li>
+        <li>Xuất hiện các đường tĩnh mạch xanh, tím.</li>
+        <li>Tĩnh mạch nổi ngoằn ngoèo trên bề mặt da.</li>
+      </ul>
+
+      <h2>Suy giãn tĩnh mạch dưới góc nhìn Y học cổ truyền</h2>
+      <p>YHCT xem xét các biểu hiện ở chân trong mối liên hệ với <strong>khí huyết, kinh lạc và chức năng tạng phủ</strong>. Tùy biểu hiện và thể trạng của từng người, thầy thuốc sẽ tiến hành biện chứng để lựa chọn hướng chăm sóc phù hợp.</p>
+
+      <h3>Khí huyết ứ trệ</h3>
+      <p>Theo lý luận YHCT, khí có vai trò thúc đẩy sự vận hành của huyết. Khi khí cơ không thông hoặc khí suy yếu, sự vận hành của huyết có thể bị ảnh hưởng.</p>
+      <p>Người bệnh có thể xuất hiện các biểu hiện như nặng chân, đau tức, tê bì, châm chích hoặc cảm giác khó chịu tăng lên sau khi đứng, ngồi lâu.</p>
+
+      <h3>Tỳ – Thận hư suy và tình trạng phù chân</h3>
+      <p>Theo YHCT, Tỳ có liên quan đến vận hóa thủy thấp, trong khi Thận liên quan đến quá trình điều hòa thủy dịch. Khi chức năng vận hóa suy giảm, người bệnh có thể xuất hiện cảm giác chân nặng hoặc phù chi dưới, đặc biệt rõ hơn vào cuối ngày.</p>
+
+      <h3>Lao lực, đứng hoặc ngồi quá lâu</h3>
+      <p>Những người phải đứng bán hàng, làm việc tại dây chuyền, ngồi văn phòng nhiều giờ hoặc ít vận động thường dễ xuất hiện cảm giác nặng và căng chân vào cuối ngày. Dưới góc nhìn YHCT, duy trì một tư thế quá lâu cũng được xem xét trong mối liên hệ với sự vận hành khí huyết tại chi dưới.</p>
+
+      <h3>Hàn thấp và thấp nhiệt</h3>
+      <p>YHCT còn xem xét các yếu tố như hàn, thấp hoặc thấp nhiệt tùy theo biểu hiện cụ thể của từng người. Không phải người suy giãn tĩnh mạch nào cũng thuộc cùng một thể. Vì vậy, việc sử dụng phương pháp YHCT cần dựa trên <strong>biện chứng từng trường hợp</strong>.</p>
+
+      <h2>Các biểu hiện suy giãn tĩnh mạch thường gặp qua từng mức độ</h2>
+      <h3>Giai đoạn sớm – chân nặng mỏi, tê bì</h3>
+      <ul>
+        <li>Nặng, mỏi chân vào chiều tối.</li>
+        <li>Tê bì hoặc châm chích.</li>
+        <li>Cảm giác kiến bò dưới da.</li>
+        <li>Chuột rút bắp chân về đêm.</li>
+        <li>Căng tức sau khi đứng hoặc ngồi lâu.</li>
+      </ul>
+
+      <h3>Giai đoạn tiến triển – tĩnh mạch nổi rõ và phù chân</h3>
+      <p>Các đường tĩnh mạch xanh hoặc tím bắt đầu nổi rõ hơn, đặc biệt tại cẳng chân, bắp chân hoặc quanh mắt cá. Một số người còn xuất hiện phù bàn chân hoặc mắt cá vào cuối ngày, tất và dép để lại vết hằn rõ trên da.</p>
+
+      <h3>Giai đoạn nặng – da và mô vùng chân thay đổi</h3>
+      <ul>
+        <li>Da cẳng chân sẫm màu.</li>
+        <li>Da khô hoặc ngứa.</li>
+        <li>Mô dưới da thay đổi.</li>
+        <li>Tổn thương quanh mắt cá.</li>
+        <li>Vết loét lâu lành.</li>
+      </ul>
+      <div class="article-warning">Khi xuất hiện những biểu hiện này, người bệnh nên đi khám thay vì chỉ áp dụng các mẹo chăm sóc tại nhà.</div>
+
+      <h2>6 cách chăm sóc chân người suy giãn tĩnh mạch tại nhà</h2>
+      <h3>1. Tập nhón gót và co – duỗi cổ chân</h3>
+      <p>Nhón hai gót chân lên rồi từ từ hạ xuống khoảng 15–20 lần. Với người ngồi làm việc nhiều, có thể kết hợp xoay, co và duỗi cổ chân định kỳ.</p>
+      <h3>2. Kê cao chân khi nghỉ ngơi</h3>
+      <p>Sau một ngày đứng hoặc ngồi nhiều, có thể nằm nghỉ và kê chân ở vị trí thoải mái để giảm cảm giác nặng chân.</p>
+      <h3>3. Tránh đứng hoặc ngồi liên tục quá lâu</h3>
+      <p>Nên chủ động thay đổi tư thế, đi lại hoặc vận động nhẹ sau mỗi khoảng thời gian ngồi hay đứng kéo dài.</p>
+      <h3>4. Xoa bóp chân nhẹ nhàng</h3>
+      <p>Nếu massage để thư giãn, thao tác nên nhẹ nhàng và tránh ấn, bóp hoặc day mạnh trực tiếp lên những búi tĩnh mạch đang nổi phồng.</p>
+      <h3>5. Ngâm chân bằng thảo dược</h3>
+      <p>Gừng, lá lốt hoặc ngải cứu là những nguyên liệu thường được sử dụng trong các mẹo ngâm chân dân gian. Nếu áp dụng, nên sử dụng nước ấm dễ chịu và không ngâm bằng nước quá nóng. Ngâm chân chủ yếu mang tính hỗ trợ thư giãn, <strong>không có nghĩa là có thể làm mất những tĩnh mạch đã giãn</strong>.</p>
+      <h3>6. Day bấm huyệt theo Y học cổ truyền</h3>
+      <p>Một số huyệt thường được nhắc đến trong chăm sóc chi dưới theo YHCT gồm Túc tam lý, Âm lăng tuyền và Dũng tuyền. Việc lựa chọn huyệt và kỹ thuật tác động nên căn cứ vào thể trạng và biểu hiện của từng người.</p>
+
+      <h2>Một số thảo dược thường được nhắc đến trong Y học cổ truyền</h2>
+      <h3>Hoa hòe</h3>
+      <p>Hoa hòe là vị thuốc quen thuộc trong YHCT và có chứa rutin. Việc sử dụng cần căn cứ vào mục đích và tình trạng cụ thể.</p>
+      <h3>Đương quy</h3>
+      <p>Đương quy thường xuất hiện trong các bài thuốc YHCT liên quan đến huyết. Không nên chỉ vì chân nặng mỏi hoặc nổi gân xanh mà tự ý sử dụng kéo dài.</p>
+      <h3>Đan sâm</h3>
+      <p>Đan sâm là một vị thuốc được sử dụng trong một số bài thuốc YHCT liên quan đến huyết ứ. Người đang sử dụng thuốc điều trị khác cần thận trọng và nên tham khảo người có chuyên môn trước khi dùng.</p>
+
+      <h2>Khi nào người suy giãn tĩnh mạch nên đi khám?</h2>
+      <p>Bạn nên chủ động kiểm tra nếu thường xuyên xuất hiện:</p>
+      <ul>
+        <li>Nặng mỏi chân vào cuối ngày.</li>
+        <li>Phù mắt cá hoặc bàn chân tái diễn.</li>
+        <li>Tê bì, căng tức chân.</li>
+        <li>Chuột rút thường xuyên.</li>
+        <li>Tĩnh mạch xanh tím ngày càng rõ.</li>
+        <li>Tĩnh mạch nổi ngoằn ngoèo.</li>
+        <li>Da cẳng chân thay đổi màu sắc.</li>
+        <li>Có vết thương hoặc vết loét lâu lành.</li>
+      </ul>
+      <div class="article-warning">Đặc biệt, nếu <strong>một chân đột ngột sưng, nóng, đỏ hoặc đau rõ rệt</strong>, không nên tự massage hay chườm nóng mà cần được đánh giá y tế.</div>
+
+      <h2>Chăm sóc suy giãn tĩnh mạch theo YHCT cần phù hợp với từng người</h2>
+      <p>Suy giãn tĩnh mạch không chỉ là vấn đề thẩm mỹ do những đường gân xanh xuất hiện dưới da. Dưới góc nhìn YHCT, những biểu hiện như <strong>nặng chân, tê bì, đau tức và phù chi dưới</strong> được xem xét kết hợp với khí huyết, kinh lạc, tạng phủ và thể trạng của từng người.</p>
+      <p>Thay vì tự áp dụng một bài thuốc hoặc mẹo dân gian trong thời gian dài, người có triệu chứng thường xuyên nên được thăm khám và đánh giá cụ thể.</p>
+      <div class="article-cta"><strong>Đặt lịch thăm khám và tư vấn</strong><p>Tại Phòng Chẩn trị YHCT Phạm Bá Tuân, người bệnh có thể được thăm khám tình trạng, đánh giá các biểu hiện theo YHCT và tư vấn hướng chăm sóc phù hợp.</p><a href="tel:0865666261" class="btn btn-gold"><i class="fa-solid fa-phone"></i> Gọi 0865.666.261</a></div>
+    `,
+    views: '1',
+    isDefault: true
+  },
+  {
+    id: 'chan-nang-moi-nen-chuom-nong-hay-lanh',
+    title: 'Chân Nặng Mỏi Cuối Ngày Nên Chườm Nóng Hay Chườm Lạnh?',
+    category: 'Suy Giãn Tĩnh Mạch',
+    categorySlug: 'suy-gian-tinh-mach',
+    image: 'images/articles/chan-nang-moi/anh-bia.png',
+    summary: 'Chân nặng mỏi cuối ngày nên chườm nóng hay chườm lạnh? Tìm hiểu khi nào nên chườm ấm, khi nào có thể chườm mát và những dấu hiệu cần lưu ý.',
+    contentHtml: `
+      <p class="article-lead">Sau một ngày đứng lâu, ngồi nhiều hoặc vận động liên tục, nhiều người có thể thấy chân nặng mỏi, căng tức, đặc biệt là vùng bắp chân hoặc mắt cá. Chườm nóng hay chườm lạnh là cách chăm sóc tại nhà thường được nghĩ tới, nhưng hai phương pháp không giống nhau và không phải trường hợp nào cũng phù hợp để chườm nóng.</p>
+
+      <h2>Vì sao chân nặng mỏi vào cuối ngày?</h2>
+      <p>Cảm giác nặng mỏi chân có thể xuất hiện khi cơ bắp hoạt động nhiều, đứng lâu hoặc duy trì một tư thế trong thời gian dài. Nếu chỉ xuất hiện sau một ngày hoạt động nhiều và cải thiện khi nghỉ ngơi, nguyên nhân có thể là sự mệt mỏi của cơ bắp và chân phải chịu tải lâu.</p>
+      <p>Tuy nhiên, nặng mỏi chân cũng có thể là một biểu hiện thường gặp ở người có vấn đề về tĩnh mạch. Trong suy giãn tĩnh mạch, hệ thống van tĩnh mạch hoạt động không hiệu quả có thể làm máu khó trở về tim và dễ ứ đọng ở chi dưới. Người bệnh có thể cảm thấy chân nặng, mỏi, căng tức hoặc phù sau khi đứng lâu.</p>
+      <p>Chỉ dựa vào cảm giác nặng mỏi không thể xác định một người có suy giãn tĩnh mạch hay không; cần xem xét thêm các dấu hiệu đi kèm và tình trạng cụ thể.</p>
+
+      <h2>Chân nặng mỏi nên chườm nóng hay chườm lạnh?</h2>
+      <p>Không có một lựa chọn duy nhất phù hợp với tất cả trường hợp. Chườm ấm thường phù hợp hơn khi khó chịu liên quan đến căng cứng cơ sau vận động, còn chườm mát có thể tạo cảm giác dễ chịu tạm thời khi vùng chân nóng hoặc khó chịu.</p>
+      <div class="article-note"><strong>Lưu ý:</strong> Chườm nóng hoặc lạnh chỉ hỗ trợ giảm khó chịu trong một số trường hợp, không điều trị nguyên nhân gây suy giãn tĩnh mạch.</div>
+
+      <h3>Chườm nóng phù hợp khi nào?</h3>
+      <img src="../images/articles/chan-nang-moi/chuom-am.jpg" alt="Chườm ấm giúp thư giãn cơ bắp khi chân nặng mỏi" class="article-content-image">
+      <p>Chườm ấm có thể giúp cơ bắp thư giãn và tạo cảm giác dễ chịu khi chân mỏi hoặc căng cứng sau một ngày vận động. Nếu khó chịu chủ yếu giống tình trạng mỏi cơ, có thể dùng khăn ấm hoặc túi chườm với mức nhiệt vừa phải.</p>
+      <p>Nên kiểm tra nhiệt độ trước khi đặt lên da và dùng một lớp khăn mỏng để hạn chế tiếp xúc trực tiếp với nguồn nhiệt. Không chườm ở nhiệt độ quá cao hoặc kéo dài khi da bắt đầu đỏ rát, nóng bỏng hay khó chịu.</p>
+      <p>Không nên xem chườm nóng là cách “làm tan” hoặc điều trị suy giãn tĩnh mạch. Nhiệt độ cao có thể làm mạch máu giãn ra và khiến cảm giác nặng, nóng hoặc khó chịu rõ hơn. Nếu chân đang sưng, nóng, đỏ hoặc đau mà chưa rõ nguyên nhân, không nên tự ý chườm nóng hay ngâm nước quá nóng.</p>
+
+      <h3>Khi nào có thể chườm lạnh?</h3>
+      <img src="../images/articles/chan-nang-moi/chuom-mat.jpg" alt="Chườm mát vùng chân khó chịu" class="article-content-image">
+      <p>Chườm mát có thể giúp giảm cảm giác nóng và khó chịu tạm thời ở vùng chân sau một ngày dài. Nếu dùng túi chườm lạnh, nên bọc bằng khăn mềm trước khi tiếp xúc với da; không đặt đá trực tiếp lên da và không chườm quá lâu tại một vị trí.</p>
+      <p>Đối với người thường xuyên nặng chân, phù chân hoặc có tĩnh mạch nổi rõ, chườm lạnh chỉ giúp dễ chịu trong thời gian ngắn. Điều quan trọng vẫn là đánh giá nguyên nhân.</p>
+
+      <h2>Nếu chân nặng mỏi do đứng hoặc ngồi lâu thì nên làm gì?</h2>
+      <p>Thay đổi tư thế và vận động nhẹ trong ngày có thể hữu ích hơn việc chỉ chờ đến cuối ngày rồi chườm:</p>
+      <ul>
+        <li>Thay đổi tư thế thường xuyên, tránh đứng hoặc ngồi bất động quá lâu.</li>
+        <li>Sau một khoảng thời gian ngồi làm việc, nên đứng dậy và đi lại nhẹ nhàng.</li>
+        <li>Co – duỗi cổ chân để vận động nhóm cơ bắp chân.</li>
+        <li>Khi nghỉ ngơi, có thể kê chân ở tư thế thoải mái.</li>
+        <li>Duy trì hoạt động phù hợp như đi bộ.</li>
+        <li>Chủ động tạo những khoảng vận động ngắn trong ngày.</li>
+        <li>Hạn chế ngâm chân hoặc tiếp xúc nguồn nhiệt quá nóng trong thời gian dài.</li>
+      </ul>
+
+      <h2>Người suy giãn tĩnh mạch có nên chườm nóng không?</h2>
+      <p>Nếu đã được chẩn đoán suy giãn tĩnh mạch, không nên coi chườm nóng là phương pháp điều trị. Nhiệt độ cao có thể làm mạch máu giãn ra và khiến một số người cảm thấy chân nóng, nặng hoặc khó chịu hơn.</p>
+      <p>Nên hạn chế ngâm chân nước rất nóng, xông nóng hoặc chườm nóng kéo dài. Nếu muốn dùng nhiệt để thư giãn cơ, hãy chọn mức ấm vừa phải và theo dõi phản ứng cơ thể. Khi xuất hiện sưng, nóng, đỏ, đau hoặc triệu chứng bất thường, nên ngừng và tìm kiếm đánh giá y tế.</p>
+
+      <h2>Dưới góc nhìn Y học cổ truyền</h2>
+      <img src="../images/articles/chan-nang-moi/anh-bia.png" alt="Chườm nóng hay chườm lạnh dưới góc nhìn Y học cổ truyền" class="article-content-image">
+      <p>Trong Y học cổ truyền, tình trạng nặng mỏi hoặc khó chịu ở chân không được đánh giá chỉ dựa trên một triệu chứng riêng lẻ. Thầy thuốc có thể xem xét biểu hiện tại chân kết hợp tình trạng toàn thân, thể trạng và các yếu tố liên quan để đưa ra hướng đánh giá phù hợp.</p>
+      <p>Các phương pháp như xoa bóp, ngâm chân hoặc chườm thảo dược có thể được cân nhắc tùy tình trạng cụ thể. Ngâm chân với gừng, ngải cứu hoặc chườm thảo dược có thể tạo cảm giác thư giãn ở một số người, nhưng không thay thế thăm khám khi triệu chứng kéo dài, tái diễn hoặc đi kèm dấu hiệu bất thường.</p>
+      <p>Đặc biệt, khi chân đang sưng, nóng, đỏ hoặc đau chưa rõ nguyên nhân, cần thận trọng với việc tự ngâm nước nóng, chườm nóng hoặc xoa bóp mạnh tại nhà.</p>
+
+      <h2>Khi nào nặng mỏi chân cần đi kiểm tra?</h2>
+      <p>Nên chủ động thăm khám nếu tình trạng xuất hiện thường xuyên, kéo dài hoặc ngày càng rõ hơn, đặc biệt khi đi kèm:</p>
+      <ul>
+        <li>Phù chân hoặc phù vùng mắt cá thường xuyên.</li>
+        <li>Tĩnh mạch xanh hoặc tím nổi rõ dưới da.</li>
+        <li>Tĩnh mạch nổi ngoằn ngoèo và ngày càng nhiều.</li>
+        <li>Căng tức hoặc đau chân kéo dài.</li>
+        <li>Da vùng cẳng chân có thay đổi bất thường.</li>
+        <li>Triệu chứng thường xuyên tăng lên vào cuối ngày.</li>
+      </ul>
+
+      <h3>Một chân đột ngột sưng đau cần đặc biệt lưu ý</h3>
+      <div class="article-warning">Nếu một chân đột ngột sưng, đau, nóng hoặc đỏ, không nên tự chườm nóng, chườm lạnh hay xoa bóp tại nhà. Những triệu chứng xuất hiện đột ngột ở một bên chân có thể liên quan đến vấn đề cần được đánh giá y tế sớm.</div>
+
+      <h2>Đừng chỉ xử lý cảm giác nặng mỏi</h2>
+      <p>Chườm nóng hay chườm lạnh có thể giảm khó chịu trong một số trường hợp nhưng không điều trị nguyên nhân. Chăm sóc đôi chân đúng cách nên bắt đầu từ thay đổi tư thế, duy trì vận động phù hợp và theo dõi dấu hiệu bất thường.</p>
+      <p>Nếu chân nặng mỏi thường xuyên tái diễn, đặc biệt khi đi kèm phù, căng tức hoặc tĩnh mạch nổi rõ, người bệnh nên được thăm khám và đánh giá cụ thể.</p>
+      <div class="article-cta"><strong>Thăm khám và tư vấn tình trạng suy giãn tĩnh mạch</strong><p>Nếu bạn thường xuyên nặng mỏi, căng tức, phù chân hoặc tĩnh mạch nổi rõ, có thể đến Phòng Chẩn trị YHCT Phạm Bá Tuân để được thăm khám và tư vấn hướng chăm sóc phù hợp.</p><a href="tel:0865666261" class="btn btn-gold"><i class="fa-solid fa-phone"></i> Gọi 0865.666.261</a></div>
+
+      <h2>Câu hỏi thường gặp</h2>
+      <h3>Chân nặng mỏi cuối ngày nên chườm nóng hay chườm lạnh?</h3>
+      <p>Nếu chân chủ yếu mỏi và căng cơ sau vận động, chườm ấm có thể giúp thư giãn. Nếu chân nóng hoặc khó chịu, chườm mát có thể giảm triệu chứng tạm thời. Nếu chân sưng, nóng, đỏ hoặc đau bất thường, không nên tự lựa chọn cách chườm mà cần tìm hiểu nguyên nhân.</p>
+      <h3>Suy giãn tĩnh mạch có nên chườm nóng không?</h3>
+      <p>Không nên dùng nhiệt độ quá cao hoặc chườm nóng kéo dài. Nhiệt có thể làm mạch máu giãn ra và khiến cảm giác nóng, nặng chân rõ hơn ở một số người.</p>
+      <h3>Đứng lâu khiến chân nặng mỏi phải làm sao?</h3>
+      <p>Nên thay đổi tư thế thường xuyên, đi lại nhẹ nhàng, co – duỗi cổ chân và duy trì vận động phù hợp. Nếu thường xuyên tái diễn hoặc xuất hiện phù, tĩnh mạch nổi rõ, nên đi kiểm tra.</p>
+      <h3>Khi nào nặng mỏi chân cần đi khám?</h3>
+      <p>Nên kiểm tra nếu triệu chứng kéo dài, thường xuyên tái diễn hoặc đi kèm phù chân, tĩnh mạch nổi ngoằn ngoèo, đau hay thay đổi da vùng cẳng chân. Nếu một chân đột ngột sưng, đau, nóng hoặc đỏ, cần được đánh giá y tế sớm.</p>
+    `,
+    views: '1',
+    isDefault: true
+  },
+  {
+    id: 'phan-hoi-pham-thi-uyen-suy-gian-tinh-mach',
+    title: 'Cô Phạm Thị Uyên (Thái Bình) Chia Sẻ Hành Trình Cải Thiện Suy Giãn Tĩnh Mạch',
+    category: 'Câu Chuyện Bệnh Nhân',
+    categorySlug: 'cau-chuyen-benh-nhan',
+    image: 'https://img.youtube.com/vi/Nep0B4HqH8o/hqdefault.jpg',
+    summary: 'Cô Phạm Thị Uyên tại Thái Bình chia sẻ trải nghiệm chăm sóc sức khỏe và những thay đổi của đôi chân trong quá trình sử dụng Cao Tuần Mạch Linh.',
+    content: `Trong video, cô Phạm Thị Uyên tại Thái Bình chia sẻ câu chuyện thực tế của mình trong quá trình chăm sóc tình trạng suy giãn tĩnh mạch.
+
+Theo lời chia sẻ của cô Uyên, những biểu hiện ở chân đã ảnh hưởng đến sinh hoạt hằng ngày và khiến cô quan tâm hơn đến việc theo dõi sức khỏe tuần hoàn. Sau khi tìm hiểu, cô lựa chọn sử dụng Cao Tuần Mạch Linh và tuân thủ hướng dẫn trong quá trình sử dụng.
+
+Video ghi lại cảm nhận trực tiếp của cô Uyên về những thay đổi mà bản thân nhận thấy. Đây là trải nghiệm cá nhân của người sử dụng, giúp những người đang quan tâm đến suy giãn tĩnh mạch có thêm nguồn thông tin tham khảo.
+
+Phòng Chẩn trị Y học Cổ truyền Phạm Bá Tuân khuyến nghị người có biểu hiện đau, nặng chân, phù, chuột rút hoặc nổi tĩnh mạch nên được thăm khám để xác định tình trạng cụ thể và nhận tư vấn phù hợp. Hiệu quả chăm sóc có thể khác nhau tùy cơ địa, mức độ bệnh và quá trình tuân thủ của mỗi người.`,
+    youtubeUrl: 'https://youtu.be/Nep0B4HqH8o?si=j_5nlRRPmp3ajik4',
+    views: '1',
+    isDefault: true
+  },
+  {
+    id: 'phan-hoi-pham-thi-lieu-suy-gian-tinh-mach',
+    title: 'Cô Phạm Thị Liễu (Hải Phòng) Chia Sẻ Trải Nghiệm Với Cao Tuần Mạch Linh',
+    category: 'Câu Chuyện Bệnh Nhân',
+    categorySlug: 'cau-chuyen-benh-nhan',
+    image: 'https://img.youtube.com/vi/zEXE40EyIUQ/hqdefault.jpg',
+    summary: 'Cô Phạm Thị Liễu tại Hải Phòng chia sẻ trải nghiệm cá nhân trong quá trình chăm sóc tình trạng suy giãn tĩnh mạch với Cao Tuần Mạch Linh.',
+    content: `Trong video, cô Phạm Thị Liễu tại Hải Phòng chia sẻ về tình trạng suy giãn tĩnh mạch và những ảnh hưởng của các biểu hiện ở chân đối với sinh hoạt thường ngày.
+
+Cô Liễu kể lại quá trình tìm hiểu và sử dụng Cao Tuần Mạch Linh, đồng thời chia sẻ những thay đổi mà bản thân cảm nhận được trong thời gian chăm sóc sức khỏe.
+
+Đây là trải nghiệm cá nhân được cô Liễu chia sẻ trực tiếp. Người có biểu hiện đau, nặng chân, phù, chuột rút hoặc nổi tĩnh mạch nên thăm khám để được đánh giá tình trạng và tư vấn phù hợp. Hiệu quả có thể khác nhau tùy cơ địa và mức độ bệnh của mỗi người.`,
+    youtubeUrl: 'https://youtu.be/zEXE40EyIUQ?si=1kKRPXpbTz0PgRAP',
+    views: '1',
+    isDefault: true
+  },
+  {
+    id: 'phan-hoi-thich-dam-sen-suy-gian-tinh-mach',
+    title: 'Thầy Thích Đàm Sen (Chùa Thiên Phúc, Thái Bình) Chia Sẻ Về Suy Giãn Tĩnh Mạch',
+    category: 'Câu Chuyện Bệnh Nhân',
+    categorySlug: 'cau-chuyen-benh-nhan',
+    image: 'https://img.youtube.com/vi/JCM9sD2S6gk/hqdefault.jpg',
+    summary: 'Thầy Thích Đàm Sen tại chùa Thiên Phúc, Thái Bình chia sẻ trải nghiệm chăm sóc suy giãn tĩnh mạch và quá trình sử dụng Cao Tuần Mạch Linh.',
+    content: `Video ghi lại chia sẻ của thầy Thích Đàm Sen tại chùa Thiên Phúc, Thái Bình về tình trạng suy giãn tĩnh mạch và quá trình chăm sóc sức khỏe của bản thân.
+
+Thầy chia sẻ những khó khăn gặp phải trong sinh hoạt, lý do lựa chọn Cao Tuần Mạch Linh và những thay đổi được bản thân ghi nhận trong quá trình sử dụng.
+
+Nội dung video là cảm nhận thực tế của người sử dụng, được đăng tải nhằm cung cấp thêm thông tin tham khảo. Mỗi trường hợp cần được thăm khám và tư vấn riêng; kết quả có thể khác nhau tùy tình trạng sức khỏe và quá trình tuân thủ.`,
+    youtubeUrl: 'https://youtu.be/JCM9sD2S6gk?si=6adlk38nMjjoJFvA',
+    views: '1',
+    isDefault: true
+  },
+  {
+    id: 'phan-hoi-nsnd-lan-huong-cao-tuan-mach-linh',
+    title: 'NSND Lan Hương Chia Sẻ Lý Do Lựa Chọn Cao Tuần Mạch Linh',
+    category: 'Câu Chuyện Bệnh Nhân',
+    categorySlug: 'cau-chuyen-benh-nhan',
+    image: 'https://img.youtube.com/vi/EFlUTz0b1y0/hqdefault.jpg',
+    summary: 'NSND Lan Hương chia sẻ những yếu tố khiến bà quan tâm và lựa chọn Cao Tuần Mạch Linh trong quá trình chăm sóc sức khỏe đôi chân.',
+    content: `Trong video, NSND Lan Hương chia sẻ sự quan tâm của mình đối với việc chăm sóc sức khỏe tuần hoàn và lý do lựa chọn Cao Tuần Mạch Linh.
+
+Những chia sẻ trong video giúp người xem hiểu thêm về góc nhìn của người sử dụng khi tìm hiểu sản phẩm, cách duy trì thói quen chăm sóc đôi chân và theo dõi những thay đổi của cơ thể.
+
+Đây là chia sẻ mang tính trải nghiệm cá nhân, không thay thế cho chẩn đoán hoặc hướng dẫn điều trị. Người có dấu hiệu bất thường ở tĩnh mạch nên đến cơ sở y tế để được thăm khám và tư vấn phù hợp.`,
+    youtubeUrl: 'https://youtu.be/EFlUTz0b1y0',
+    views: '1',
+    isDefault: true
+  },
+  {
+    id: 'post-1',
+    title: '5 Huyệt Vàng Giảm Đau Cổ Vai Gáy & Cột Sống Ngay Tại Nhà Chỉ Với 10 Phút Mỗi Ngày',
+    category: 'Cơ Xương Khớp',
+    categorySlug: 'co-xuong-khop',
+    image: 'https://images.unsplash.com/photo-1519823551278-64ac92734fb1?auto=format&fit=crop&w=600&q=80',
+    summary: 'Hướng dẫn xác định chính xác vị trí các huyệt Phong Trì, Kiên Tỉnh, Hợp Cốc và kỹ thuật day ấn đúng cách giúp giải tỏa co thắt cơ, thông kinh hoạt lạc cho người đau mỏi vai gáy.',
+    contentHtml: `
+      <p class="article-lead">Đau cổ vai gáy, căng cứng vùng cổ hoặc nặng mỏi hai vai là tình trạng thường gặp ở người ngồi máy tính lâu, sử dụng điện thoại nhiều hoặc thường xuyên duy trì một tư thế. Trong Y học cổ truyền, <strong>bấm huyệt cổ vai gáy</strong> là một phương pháp không dùng thuốc thường được sử dụng nhằm hỗ trợ thư giãn cơ và giảm cảm giác đau mỏi.</p>
+      <p>Vậy đau cổ vai gáy bấm huyệt nào? Dưới đây là 5 huyệt thường được sử dụng và những lưu ý quan trọng khi tự chăm sóc tại nhà.</p>
+
+      <h2>Tại sao ngồi nhiều dễ đau cổ vai gáy?</h2>
+      <p>Khi làm việc trước máy tính, lái xe hoặc cúi đầu sử dụng điện thoại trong thời gian dài, các nhóm cơ vùng cổ và vai phải duy trì một tư thế liên tục.</p>
+      <p>Tình trạng này có thể khiến bạn:</p>
+      <ul>
+        <li>Căng cứng vùng gáy.</li>
+        <li>Nặng và mỏi hai vai.</li>
+        <li>Khó chịu khi quay hoặc cúi cổ.</li>
+        <li>Đau vùng cổ sau một ngày làm việc.</li>
+        <li>Cảm thấy phải xoa bóp vai gáy mới dễ chịu.</li>
+      </ul>
+      <p>Đau cổ vai gáy không phải lúc nào cũng đơn thuần do căng cơ. Một số trường hợp có thể liên quan đến chấn thương, thoái hóa cột sống cổ, kích thích rễ thần kinh hoặc vấn đề khác. Nếu đau kéo dài hoặc kèm <strong>tê tay, yếu tay, đau lan từ cổ xuống cánh tay</strong>, nên chủ động thăm khám để xác định nguyên nhân.</p>
+
+      <h2>Bấm huyệt cổ vai gáy có tác dụng gì?</h2>
+      <p>Theo Y học cổ truyền, bấm huyệt sử dụng lực từ ngón tay hoặc bàn tay tác động lên các huyệt vị và vùng mô mềm nhất định. Khi được thực hiện phù hợp, phương pháp này có thể hỗ trợ:</p>
+      <ul>
+        <li>Thư giãn vùng cơ đang căng cứng.</li>
+        <li>Giảm cảm giác nặng và mỏi vùng cổ vai.</li>
+        <li>Tạo cảm giác dễ chịu sau thời gian làm việc kéo dài.</li>
+        <li>Hỗ trợ vận động vùng cổ vai gáy thoải mái hơn ở một số trường hợp.</li>
+      </ul>
+      <div class="article-note"><strong>Lưu ý:</strong> Bấm huyệt nên được xem là phương pháp hỗ trợ, không thay thế việc chẩn đoán và điều trị nguyên nhân gây đau.</div>
+
+      <h2>5 huyệt thường được sử dụng hỗ trợ giảm đau cổ vai gáy</h2>
+
+      <h3>1. Huyệt Phong Trì – vùng sau gáy</h3>
+      <img src="../images/articles/bam-huyet-co-vai-gay/phong-tri.webp" alt="Vị trí huyệt Phong Trì vùng sau gáy" class="article-content-image article-acupoint-image">
+      <p><strong>Vị trí:</strong> Huyệt Phong Trì nằm ở vùng lõm phía sau gáy, gần chân tóc và ở hai bên vùng cơ cổ. Đây là huyệt thường được nhắc đến khi chăm sóc các vấn đề liên quan đến vùng đầu, cổ và gáy.</p>
+      <p><strong>Cách tác động:</strong> Dùng đầu ngón tay day nhẹ theo chuyển động tròn. Lực vừa phải, tạo cảm giác căng tức dễ chịu nhưng không gây đau nhói.</p>
+      <p><strong>Lưu ý:</strong> Không cố ấn thật sâu và tránh tác động mạnh vào phía trước hoặc hai bên cổ.</p>
+
+      <h3>2. Huyệt Kiên Tỉnh – vùng vai</h3>
+      <img src="../images/articles/bam-huyet-co-vai-gay/kien-tinh.jpg" alt="Vị trí huyệt Kiên Tỉnh vùng vai" class="article-content-image article-acupoint-image">
+      <p><strong>Vị trí:</strong> Huyệt nằm ở vùng cơ vai, nơi nhiều người thường cảm thấy căng cứng sau khi ngồi làm việc lâu. Đây cũng là khu vực chúng ta thường vô thức đưa tay lên xoa khi mỏi vai.</p>
+      <p><strong>Cách tác động:</strong> Day nhẹ vùng cơ quanh huyệt bằng ngón tay, đồng thời thả lỏng hai vai và hít thở chậm. Nếu vai đang sưng, bầm tím hoặc đau dữ dội sau chấn thương, không nên tự day ấn.</p>
+
+      <h3>3. Huyệt Hợp Cốc – vùng bàn tay</h3>
+      <img src="../images/articles/bam-huyet-co-vai-gay/hop-coc.jpg" alt="Vị trí huyệt Hợp Cốc ở bàn tay" class="article-content-image article-acupoint-image">
+      <p><strong>Vị trí:</strong> Huyệt Hợp Cốc nằm ở vùng giữa ngón cái và ngón trỏ. Khi tự chăm sóc, có thể dùng ngón cái của tay đối diện tác động với lực vừa phải.</p>
+      <p>Không cần bấm đến mức đau. Cảm giác đau nhiều không đồng nghĩa với hiệu quả tốt hơn.</p>
+      <div class="article-warning"><strong>Lưu ý:</strong> Phụ nữ mang thai không nên tự ý tác động huyệt Hợp Cốc khi chưa được người có chuyên môn hướng dẫn.</div>
+
+      <h3>4. Huyệt Kiên Ngoại Du – vùng lưng trên</h3>
+      <img src="../images/articles/bam-huyet-co-vai-gay/kien-ngoai-du.jpg" alt="Vị trí huyệt Kiên Ngoại Du vùng lưng trên" class="article-content-image article-acupoint-image">
+      <p>Huyệt Kiên Ngoại Du nằm ở vùng lưng trên, phía trong khu vực bả vai. Đây là vùng cơ dễ chịu áp lực khi ngồi lâu hoặc duy trì tư thế không phù hợp.</p>
+      <p>Do huyệt nằm phía sau lưng và tương đối khó tự xác định chính xác, <strong>không nên cố tìm bằng cách ấn mạnh quanh bả vai</strong>. Nếu cần tác động huyệt này, nên được thầy thuốc hoặc người có chuyên môn hướng dẫn trực tiếp.</p>
+
+      <h3>5. Huyệt Đại Chùy – vùng giao giữa cổ và lưng</h3>
+      <img src="../images/articles/bam-huyet-co-vai-gay/dai-chuy.jpg" alt="Vị trí huyệt Đại Chùy tại vùng giao giữa cổ và lưng" class="article-content-image article-acupoint-image">
+      <p>Huyệt Đại Chùy nằm tại khu vực giao giữa cổ và phần lưng trên. Trong Y học cổ truyền, đây là vị trí thường được nhắc đến khi chăm sóc vùng cổ gáy.</p>
+      <p>Do nằm gần cột sống cổ, thao tác tại đây cần nhẹ nhàng. <strong>Không dùng khuỷu tay, dụng cụ cứng hoặc lực mạnh tác động trực tiếp lên đốt sống.</strong></p>
+
+      <h2>Cách bấm huyệt cổ vai gáy tại nhà trong khoảng 10 phút</h2>
+      <div class="article-note"><strong>Nguyên tắc:</strong> Nhẹ – Chậm – Đúng vị trí – Không cố chịu đau.</div>
+      <h3>Bước 1: Thả lỏng</h3>
+      <p>Ngồi ở tư thế thoải mái, giữ lưng tương đối thẳng và thả lỏng hai vai. Hít vào chậm và thở ra từ từ.</p>
+      <h3>Bước 2: Làm ấm cổ vai gáy</h3>
+      <p>Dùng hai bàn tay xoa nhẹ vùng vai và gáy khoảng 1–2 phút. Không bóp hoặc vặn cổ mạnh.</p>
+      <h3>Bước 3: Tác động những huyệt dễ tiếp cận</h3>
+      <p>Có thể ưu tiên các vị trí dễ tiếp cận hơn theo thứ tự <strong>Phong Trì → Kiên Tỉnh → Hợp Cốc</strong>. Day nhẹ từng vùng trong thời gian ngắn rồi chuyển sang vị trí tiếp theo. Nếu xuất hiện đau nhói, chóng mặt, buồn nôn hoặc cảm giác bất thường, hãy dừng lại.</p>
+      <h3>Bước 4: Vận động cổ nhẹ nhàng</h3>
+      <p>Sau khi thư giãn, có thể cúi, ngẩng và xoay cổ nhẹ trong phạm vi cảm thấy thoải mái. Không cố bẻ hoặc vặn cổ để tạo tiếng “rắc”.</p>
+
+      <h2>4 sai lầm khi tự bấm huyệt cổ vai gáy</h2>
+      <h3>Bấm càng đau càng tốt</h3>
+      <p>Bấm huyệt không đồng nghĩa với việc phải chịu đau. Nếu đau nhói hoặc đau tăng lên khi tác động, nên giảm lực hoặc dừng lại.</p>
+      <h3>Bẻ cổ sau khi bấm huyệt</h3>
+      <p>Không nên tự xoay hoặc bẻ mạnh vùng cổ, đặc biệt khi đang đau hoặc chưa xác định được nguyên nhân.</p>
+      <h3>Bấm vào vùng đang chấn thương</h3>
+      <p>Không tự day ấn nếu vùng cổ hoặc vai đang sưng, bầm tím hay đau dữ dội sau va chạm.</p>
+      <h3>Ngày nào cũng bấm nhưng không tìm nguyên nhân</h3>
+      <p>Nếu ngày nào cũng phải xoa bóp hoặc bấm huyệt mới dễ chịu nhưng sau đó cơn đau lại xuất hiện, vấn đề có thể không còn đơn thuần là mỏi cơ. Điều quan trọng hơn là xác định nguyên nhân.</p>
+
+      <h2>Đau cổ vai gáy khi nào cần đi khám?</h2>
+      <p>Nên chủ động kiểm tra nếu:</p>
+      <ul>
+        <li>Đau kéo dài hoặc ngày càng tăng.</li>
+        <li>Đau tái phát thường xuyên.</li>
+        <li>Đau từ cổ lan xuống vai hoặc cánh tay.</li>
+        <li>Tê hoặc châm chích ở tay.</li>
+        <li>Tay yếu hoặc khả năng cầm nắm giảm.</li>
+        <li>Đau xuất hiện sau tai nạn, ngã hoặc chấn thương.</li>
+      </ul>
+      <div class="article-warning">Nếu đau cổ xuất hiện đột ngột kèm yếu liệt, khó nói, khó đi lại, đau đầu dữ dội hoặc biểu hiện thần kinh bất thường, cần được đánh giá y tế khẩn cấp thay vì tiếp tục tự bấm huyệt.</div>
+
+      <h2>Đau cổ vai gáy dưới góc nhìn Y học cổ truyền</h2>
+      <p>Dưới góc nhìn Y học cổ truyền, đau và hạn chế vận động vùng cổ vai gáy được xem xét dựa trên tổng thể biểu hiện, thể trạng và tình trạng của từng người. Hai người cùng đau một vị trí chưa chắc được áp dụng một phương pháp giống nhau.</p>
+      <p>Sau khi thăm khám và biện chứng, các phương pháp như <strong>châm cứu, bấm huyệt, xoa bóp hoặc cứu ngải</strong> có thể được cân nhắc tùy trường hợp. Việc lựa chọn huyệt và cách tác động cần phù hợp với tình trạng cụ thể thay vì áp dụng một “công thức 5 huyệt” cho tất cả mọi người.</p>
+
+      <h2>10 phút bấm huyệt mỗi ngày có hết đau cổ vai gáy không?</h2>
+      <p><strong>Không thể khẳng định như vậy.</strong> Khoảng 10 phút thư giãn, vận động nhẹ và chăm sóc vùng cổ vai gáy có thể giúp một số người cảm thấy dễ chịu hơn, nhưng không thay thế việc điều trị nguyên nhân.</p>
+      <p>Nếu đau liên quan đến thoái hóa, chấn thương, chèn ép thần kinh hoặc bệnh lý khác, cần được đánh giá và có hướng xử trí phù hợp.</p>
+
+      <h2>Câu hỏi thường gặp</h2>
+      <h3>Bấm huyệt có hết đau cổ vai gáy không?</h3>
+      <p>Bấm huyệt có thể hỗ trợ thư giãn và giảm cảm giác đau mỏi ở một số người, nhưng không đảm bảo loại bỏ cơn đau trong mọi trường hợp.</p>
+      <h3>Đau cổ vai gáy bấm huyệt nào?</h3>
+      <p>Một số huyệt thường được nhắc đến gồm Phong Trì, Kiên Tỉnh, Hợp Cốc, Kiên Ngoại Du và Đại Chùy. Việc lựa chọn huyệt nên tùy theo tình trạng và tốt nhất được người có chuyên môn hướng dẫn.</p>
+      <h3>Có thể tự bấm huyệt cổ vai gáy ở nhà không?</h3>
+      <p>Có thể tác động nhẹ vào một số vị trí dễ tiếp cận khi đã biết cách xác định. Tuy nhiên, không nên dùng lực mạnh hoặc cố ấn sâu vào vùng cổ.</p>
+      <h3>Ngồi máy tính nhiều bị đau cổ vai gáy phải làm sao?</h3>
+      <p>Ngoài việc thư giãn vùng cơ, nên điều chỉnh vị trí màn hình, tư thế ngồi, tránh giữ cổ ở một tư thế quá lâu và đứng dậy vận động định kỳ.</p>
+
+      <h2>Đừng chỉ “bấm cho hết đau”</h2>
+      <p>Bấm huyệt có thể là một phương pháp hỗ trợ chăm sóc cổ vai gáy, nhưng <strong>đau tái diễn chính là điều cần được quan tâm</strong>. Nếu thường xuyên đau cổ vai gáy, cứng cổ hoặc đau lan xuống vai hay cánh tay, nên thăm khám thay vì liên tục tự xử lý triệu chứng tại nhà.</p>
+      <div class="article-cta"><strong>Thăm khám và tư vấn tình trạng cổ vai gáy</strong><p>Phòng Chẩn trị YHCT Phạm Bá Tuân thực hiện thăm khám và tư vấn theo Y học cổ truyền, từ đó cân nhắc phương pháp chăm sóc phù hợp với tình trạng cụ thể của từng người.</p><a href="tel:0865666261" class="btn btn-gold"><i class="fa-solid fa-phone"></i> Gọi 0865.666.261</a></div>
+    `,
+    views: '1.420',
+    isDefault: true
+  },
+  {
+    id: 'post-2',
+    title: 'Chân Nổi Gân Xanh Có Nên Chườm Ngải Cứu Rang Muối?',
+    category: 'Mẹo Dân Gian',
+    categorySlug: 'suy-gian-tinh-mach',
+    image: 'images/chuyen-khoa-suy-gian-tinh-mach.png',
+    summary: 'Chân nổi gân xanh có nên chườm ngải cứu rang muối? Tìm hiểu cách chườm đúng, thời gian thực hiện và những trường hợp không nên chườm nóng.',
+    contentHtml: `
+      <p>Chân nổi gân xanh kèm <strong>nặng mỏi, căng tức vào cuối ngày</strong> khiến nhiều người tìm đến các mẹo dân gian như chườm ngải cứu rang muối. Đây là cách chăm sóc quen thuộc, sử dụng hơi ấm từ ngải cứu và muối rang để tạo cảm giác thư giãn.</p>
+      <p>Tuy nhiên, nếu những đường gân xanh là <strong>tĩnh mạch đang giãn</strong>, liệu có nên chườm nóng trực tiếp lên chân? Và chườm ngải cứu rang muối thế nào để tránh làm chân khó chịu hơn?</p>
+
+      <h2>Ngải cứu rang muối là mẹo dân gian như thế nào?</h2>
+      <p>Ngải cứu là loại thảo dược quen thuộc trong đời sống và Y học cổ truyền. Trong dân gian, lá ngải cứu thường được rang cùng muối hạt, sau đó bọc trong khăn hoặc túi vải để chườm ấm.</p>
+      <p>Phương pháp này chủ yếu tận dụng <strong>nhiệt ấm để tạo cảm giác thư giãn vùng cơ đang căng mỏi</strong>. Tuy nhiên, đây chỉ là biện pháp chăm sóc hỗ trợ, không phải phương pháp làm các tĩnh mạch đã giãn co lại.</p>
+
+      <h3>Chuẩn bị ngải cứu rang muối</h3>
+      <ul><li>1 nắm ngải cứu tươi.</li><li>Khoảng 100–200 g muối hạt.</li><li>1 khăn sạch hoặc túi vải.</li></ul>
+      <h3>Cách rang ngải cứu với muối để chườm</h3>
+      <p>Ngải cứu rửa sạch và để ráo nước, sau đó đảo trên lửa nhỏ. Khi lá nóng và giảm bớt độ ẩm, cho muối hạt vào rang cùng rồi đặt hỗn hợp vào túi vải hoặc khăn sạch.</p>
+      <div class="article-note"><strong>Lưu ý:</strong> Luôn kiểm tra nhiệt độ bằng tay trước khi chườm. Túi chườm chỉ nên ấm và dễ chịu, không gây bỏng rát.</div>
+
+      <h2>Chườm ngải cứu rang muối có tác dụng gì với chân nặng mỏi?</h2>
+      <p>Sau một ngày phải đứng lâu, đi lại nhiều hoặc duy trì một tư thế, vùng cơ bắp chân có thể trở nên căng và mỏi. Nhiệt ấm từ túi chườm có thể giúp vùng cơ thư giãn và tạo cảm giác dễ chịu hơn.</p>
+      <blockquote><strong>Chân cảm thấy dễ chịu hơn không đồng nghĩa với việc tĩnh mạch giãn đã được điều trị.</strong></blockquote>
+      <p>Ngải cứu rang muối không nên được quảng bá hoặc sử dụng với mục đích “làm tan gân xanh”, “co tĩnh mạch” hay phục hồi van tĩnh mạch.</p>
+
+      <h2>Chân nổi gân xanh có nên chườm ngải cứu rang muối?</h2>
+      <p>Nếu chân chỉ mỏi cơ thông thường sau vận động, chườm ấm vừa phải có thể được sử dụng để thư giãn. Nhưng nếu đã xuất hiện <strong>tĩnh mạch xanh tím nổi rõ, tĩnh mạch ngoằn ngoèo hoặc được chẩn đoán suy giãn tĩnh mạch</strong>, cần thận trọng với nhiệt độ.</p>
+      <h3>Không chườm quá nóng lên vùng tĩnh mạch nổi</h3>
+      <p>Nhiệt làm mạch máu giãn ra. Vì vậy, không nên đặt túi ngải cứu rang muối còn quá nóng trực tiếp lên vùng có tĩnh mạch nổi rõ. Nếu sử dụng để thư giãn, chỉ nên dùng ở <strong>mức nhiệt ấm dễ chịu</strong>.</p>
+      <h3>Không day ấn mạnh vào búi tĩnh mạch</h3>
+      <p>Không vừa chườm nóng vừa ấn, miết hoặc xoa bóp mạnh những đường tĩnh mạch nổi. Nếu muốn thư giãn vùng cơ chân, thao tác cần nhẹ nhàng và tránh tác động mạnh trực tiếp vào vùng tĩnh mạch.</p>
+
+      <h2>Chườm ngải cứu rang muối bao lâu là phù hợp?</h2>
+      <p>Với mục đích thư giãn thông thường, có thể bắt đầu khoảng <strong>10–15 phút</strong>. Nếu túi chườm quá nóng, nên chờ nguội hoặc bọc thêm một lớp khăn.</p>
+      <p>Nên dừng lại nếu xuất hiện nóng rát da, đau tăng, chân khó chịu hơn, da đỏ nhiều hoặc cảm giác bất thường tại vùng chườm. Không nên đặt túi chườm lên chân rồi ngủ quên.</p>
+
+      <h2>Khi nào không nên chườm nóng chân?</h2>
+      <h3>Một chân đột ngột sưng, đau, nóng hoặc đỏ</h3>
+      <p>Nếu một bên chân đột ngột sưng rõ hơn bên còn lại, đồng thời xuất hiện đau, nóng hoặc đỏ, không nên tự chườm nóng hoặc xoa bóp mạnh. Tình trạng này cần được đánh giá y tế.</p>
+      <h3>Da chân đang có tổn thương</h3>
+      <p>Không chườm trực tiếp lên vùng da đang viêm, trầy xước, có vết thương, loét hoặc dấu hiệu nhiễm trùng.</p>
+      <h3>Chân đau bất thường chưa rõ nguyên nhân</h3>
+      <p>Nếu đau xuất hiện đột ngột, tăng nhanh hoặc khác hẳn những lần mỏi chân thông thường, nên tìm nguyên nhân trước thay vì tiếp tục áp dụng mẹo dân gian.</p>
+
+      <h2>Chân nặng mỏi cuối ngày nên làm gì ngoài chườm ngải cứu?</h2>
+      <h3>Kê cao chân khi nghỉ ngơi</h3><p>Khi nằm nghỉ, có thể kê chân cao ở tư thế thoải mái.</p>
+      <h3>Co – duỗi cổ chân</h3><p>Khi phải ngồi lâu, hãy kéo mũi chân về phía cơ thể rồi duỗi ra để cơ bắp chân hoạt động.</p>
+      <h3>Đi lại sau thời gian ngồi hoặc đứng lâu</h3><p>Nên chủ động đi lại và vận động nhẹ định kỳ thay vì giữ nguyên một tư thế trong nhiều giờ.</p>
+
+      <h2>Chườm ngải cứu rang muối dưới góc nhìn Y học cổ truyền</h2>
+      <p>Trong Y học cổ truyền, ngải cứu được sử dụng trong nhiều phương pháp chăm sóc khác nhau. Tuy nhiên, YHCT không chỉ nhìn vào một biểu hiện như “nổi gân xanh” để lựa chọn phương pháp.</p>
+      <p>Thầy thuốc có thể xem xét <strong>tình trạng tại chân, các biểu hiện đi kèm, thể trạng và sức khỏe tổng thể</strong> trước khi biện chứng theo từng trường hợp. Ngải cứu rang muối nên được hiểu là mẹo chăm sóc hỗ trợ thư giãn, không phải bài thuốc áp dụng giống nhau cho tất cả người bị suy giãn tĩnh mạch.</p>
+
+      <h2>Khi nào chân nổi gân xanh nên đi thăm khám?</h2>
+      <p>Nên chủ động kiểm tra khi tĩnh mạch nổi đi kèm:</p>
+      <ul><li>Chân thường xuyên nặng mỏi vào cuối ngày.</li><li>Phù vùng mắt cá hoặc cẳng chân.</li><li>Căng tức hoặc đau chân.</li><li>Chuột rút thường xuyên.</li><li>Tĩnh mạch ngày càng nổi rõ, phồng hoặc ngoằn ngoèo.</li><li>Da vùng cẳng chân có thay đổi bất thường.</li></ul>
+      <div class="article-warning">Nếu một chân đột ngột <strong>sưng – đau – nóng – đỏ</strong>, không nên tiếp tục thử các mẹo chườm hoặc xoa bóp tại nhà.</div>
+
+      <h2>Đừng cố chườm nóng để “làm tan gân xanh”</h2>
+      <p>Ngải cứu rang muối có thể được sử dụng với mục đích làm ấm và thư giãn vùng cơ mỏi. Nhưng với người có tĩnh mạch nổi rõ hoặc suy giãn tĩnh mạch, điều quan trọng là <strong>không chườm quá nóng, không tác động mạnh lên búi tĩnh mạch và không xem đây là phương pháp điều trị bệnh</strong>.</p>
+      <div class="article-cta"><strong>Thăm khám và tư vấn tình trạng suy giãn tĩnh mạch</strong><p>Nếu chân thường xuyên nặng mỏi, phù, căng tức hoặc tĩnh mạch ngày càng nổi rõ, Phòng Chẩn trị YHCT Phạm Bá Tuân có thể thăm khám và tư vấn hướng chăm sóc phù hợp theo từng trường hợp.</p><a href="tel:0865666261" class="btn btn-gold"><i class="fa-solid fa-phone"></i> Gọi 0865.666.261</a></div>
+    `,
+    views: '2.180',
+    isDefault: true
+  },
+  {
+    id: 'post-3',
+    title: 'Điều Trị Hiếm Muộn – Hành Trình Đón Con Yêu Tự Nhiên Nhờ Bài Thuốc Ôn Kinh Dưỡng Noãn',
+    category: 'Hiếm Muộn',
+    categorySlug: 'hiem-muon',
+    image: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=600&q=80',
+    summary: 'Phương pháp tiêu viêm, trục ứ làm thông vòi trứng tự nhiên và bồi bổ Can Thận làm ấm tử cung, giúp hàng ngàn cặp vợ chồng hiếm muộn đón tin vui con cái tự nhiên.',
+    views: '1.950',
+    isDefault: true
+  },
+  {
+    id: 'post-4',
+    title: 'Đột Phá Cấy Chỉ Ngũ Hành Tự Tiêu Trong Điều Trị Đau Dây Thần Kinh Tọa & Thoái Hóa Cột Sống',
+    category: 'Cơ Xương Khớp',
+    categorySlug: 'co-xuong-khop',
+    image: 'https://images.unsplash.com/photo-1584515979956-d9f6e5d09982?auto=format&fit=crop&w=600&q=80',
+    summary: 'Giải pháp cấy chỉ tự tiêu mang lại kích thích sinh học liên tục 15-20 ngày tại huyệt đạo, giúp giải áp rễ thần kinh, giảm đau nhanh chóng và rút ngắn thời gian điều trị.',
+    views: '2.340',
+    isDefault: true
+  },
+  {
+    id: 'post-5',
+    title: 'Bồi Bổ Đại Nguyên Khí: Phác Đồ Phù Chính Khu Tà Nâng Cao Thể Trạng Cho Người Bệnh U',
+    category: 'Hỗ Trợ Bệnh U',
+    categorySlug: 'ho-tro-u',
+    image: 'https://images.unsplash.com/photo-1587854692152-cbe660dbde88?auto=format&fit=crop&w=600&q=80',
+    summary: 'Liệu pháp sử dụng các thảo dược thượng phẩm sâm, linh chi, xạ đen giúp nâng cao hệ miễn dịch tự thân, giải độc tạng phủ và giảm tác dụng phụ sau hóa xạ trị.',
+    views: '3.120',
+    isDefault: true
+  }
+];
+
+function initNewsSystem() {
+  const newsContainer = document.getElementById('newsListContainer');
+  const homeNewsContainer = document.getElementById('homeNewsListContainer');
+  const patientStoryContainer = document.getElementById('patientStoryPostsContainer');
+  const patientStorySection = document.getElementById('patientStoryPostsSection');
+  const publishForm = document.getElementById('publishNewsForm');
+  const filterPills = document.querySelectorAll('.news-filter-pill');
+  const searchInput = document.getElementById('newsSearchInput');
+
+
+  // Load posts from localStorage or initialize with defaults
+  let customPosts = JSON.parse(localStorage.getItem('yhct_news_posts') || '[]').filter(p => p.id !== 'post-6');
+  let allArticles = [...customPosts, ...DEFAULT_NEWS_ARTICLES];
+  const resolveArticleAsset = path => {
+    if (!path || /^(https?:|data:|blob:|\/)/.test(path)) return path;
+    return window.location.pathname.includes('/pages/') ? `../${path}` : path;
+  };
+  const isPatientStory = article => {
+    const category = (article.category || '').toLowerCase();
+    const categorySlug = (article.categorySlug || '').toLowerCase();
+    return category === 'câu chuyện bệnh nhân'
+      || category === 'phản hồi người bệnh'
+      || category.includes('bệnh nhân')
+      || category.includes('người bệnh')
+      || categorySlug === 'cau-chuyen-benh-nhan'
+      || categorySlug === 'phan-hoi-nguoi-benh'
+      || categorySlug.includes('benh-nhan')
+      || categorySlug.includes('nguoi-benh');
+  };
+  const healthGuideSlugs = new Set([
+    'suy-gian-tinh-mach',
+    'hiem-muon',
+    'co-xuong-khop',
+    'xuong-khop',
+    'ho-tro-u',
+    'kien-thuc',
+    'bai-thuoc-co-phuong',
+    'duong-sinh'
+  ]);
+  const isHealthGuide = article => {
+    if (article.contentType) return article.contentType === 'health-guide';
+    return healthGuideSlugs.has((article.categorySlug || '').toLowerCase())
+      || article.id === 'chan-nang-moi-nen-chuom-nong-hay-lanh'
+      || /^post-[1-5]$/.test(article.id || '');
+  };
+  const isNewsArticle = article => !isPatientStory(article) && !isHealthGuide(article);
+
+  // Render function for News Page
+  const renderNews = (filter = 'all', query = '') => {
+    if (!newsContainer) return;
+
+    // Tin tức, cẩm nang và phản hồi là ba khu vực độc lập.
+    let filtered = allArticles.filter(isNewsArticle);
+
+    if (filter !== 'all') {
+      filtered = filtered.filter(p => p.categorySlug === filter || p.category.toLowerCase().includes(filter.toLowerCase()));
+    }
+
+    if (query) {
+      filtered = filtered.filter(p => p.title.toLowerCase().includes(query) || p.summary.toLowerCase().includes(query));
+    }
+
+    if (filtered.length === 0) {
+      newsContainer.innerHTML = `
+        <div style="grid-column: 1 / -1; text-align: center; padding: 60px 20px; background: #FFF; border-radius: 12px; border: 1px solid var(--border-color);">
+          <i class="fa-solid fa-newspaper" style="font-size: 3rem; color: #CBD5E1; margin-bottom: 16px;"></i>
+          <h4 style="color: var(--primary-dark); margin-bottom: 8px;">${query || filter !== 'all' ? 'Không tìm thấy tin tức phù hợp' : 'Chưa có tin tức mới'}</h4>
+          <p style="color: var(--text-muted);">${query || filter !== 'all' ? 'Quý khách vui lòng thử từ khóa hoặc chuyên mục khác.' : 'Các thông báo và hoạt động mới của phòng khám sẽ được cập nhật tại đây.'}</p>
+        </div>
+      `;
+      return;
+    }
+
+    const isAdmin = new URLSearchParams(window.location.search).get('admin') === '1';
+
+    newsContainer.innerHTML = filtered.map(article => `
+      <div class="news-card" data-id="${article.id}">
+        <div class="news-img">
+          <img src="${resolveArticleAsset(article.image) || 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=600&q=80'}" alt="${article.title}">
+        </div>
+        <div class="news-body">
+          <div class="news-meta-row">
+            <span class="news-cat">${article.category}</span>
+          </div>
+          <h4>
+            <a href="chi-tiet-tin-tuc.html?id=${article.id}">${article.title}</a>
+          </h4>
+          <p>${article.summary}</p>
+          <div class="news-card-actions">
+            <a href="chi-tiet-tin-tuc.html?id=${article.id}" class="news-readmore">
+              Đọc tiếp <i class="fa-solid fa-arrow-right"></i>
+            </a>
+            ${article.youtubeUrl ? `
+              <a href="${article.youtubeUrl}" class="news-youtube-link" target="_blank" rel="noopener noreferrer">
+                <i class="fa-brands fa-youtube"></i> Xem video
+              </a>
+            ` : ''}
+            <span style="font-size: 0.78rem; color: var(--text-muted);"><i class="fa-regular fa-eye"></i> ${article.views || '1.2k'} lượt xem</span>
+            ${isAdmin && !article.isDefault ? `
+              <button class="news-delete-btn" onclick="deleteArticle('${article.id}')" title="Xóa bài viết (Admin)">
+                <i class="fa-solid fa-trash-can"></i> Xóa
+              </button>
+            ` : ''}
+          </div>
+        </div>
+      </div>
+    `).join('');
+  };
+
+  // Render on Homepage (show top 3 recent)
+  const renderHomeNews = () => {
+    if (!homeNewsContainer) return;
+    const topArticles = allArticles.filter(isHealthGuide).slice(0, 3);
+    homeNewsContainer.innerHTML = topArticles.map(article => `
+      <div class="news-card">
+        <div class="news-img">
+          <img src="${resolveArticleAsset(article.image)}" alt="${article.title}">
+          ${!article.isDefault ? '<span class="news-user-badge">Mới Đăng</span>' : ''}
+        </div>
+        <div class="news-body">
+          <span class="news-cat">${article.category}</span>
+          <h4><a href="pages/chi-tiet-tin-tuc.html?id=${article.id}">${article.title}</a></h4>
+          <p>${article.summary}</p>
+          <a href="pages/chi-tiet-tin-tuc.html?id=${article.id}" class="news-readmore">
+            Đọc tiếp <i class="fa-solid fa-arrow-right"></i>
+          </a>
+          ${article.youtubeUrl ? `
+            <a href="${article.youtubeUrl}" class="news-youtube-link" target="_blank" rel="noopener noreferrer">
+              <i class="fa-brands fa-youtube"></i> Xem video YouTube
+            </a>
+          ` : ''}
+        </div>
+      </div>
+    `).join('');
+  };
+
+  const renderPatientStories = () => {
+    if (!patientStoryContainer || !patientStorySection) return;
+    const stories = allArticles.filter(isPatientStory);
+
+    patientStorySection.style.display = stories.length ? 'block' : 'none';
+    if (!stories.length) {
+      patientStoryContainer.innerHTML = '';
+      return;
+    }
+    patientStoryContainer.innerHTML = stories.map(article => `
+      <article class="news-card">
+        <div class="news-img">
+          <img src="${resolveArticleAsset(article.image)}" alt="${article.title}">
+        </div>
+        <div class="news-body">
+          <span class="news-cat">Phản Hồi Người Bệnh</span>
+          <h4><a href="pages/chi-tiet-tin-tuc.html?id=${article.id}">${article.title}</a></h4>
+          <p>${article.summary}</p>
+          <div class="news-card-actions">
+            <a href="pages/chi-tiet-tin-tuc.html?id=${article.id}" class="news-readmore">Đọc bài <i class="fa-solid fa-arrow-right"></i></a>
+            ${article.youtubeUrl ? `<a href="${article.youtubeUrl}" class="news-youtube-link" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-youtube"></i> Xem video</a>` : ''}
+          </div>
+        </div>
+      </article>
+    `).join('');
+  };
+
+  // Category filter click
+  filterPills.forEach(pill => {
+    pill.addEventListener('click', () => {
+      filterPills.forEach(p => p.classList.remove('active'));
+      pill.classList.add('active');
+      const filter = pill.getAttribute('data-filter') || 'all';
+      renderNews(filter, searchInput?.value.toLowerCase().trim() || '');
+    });
+  });
+
+  // Search input event
+  searchInput?.addEventListener('input', (e) => {
+    const query = e.target.value.toLowerCase().trim();
+    const activePill = document.querySelector('.news-filter-pill.active');
+    const filter = activePill ? activePill.getAttribute('data-filter') : 'all';
+    renderNews(filter, query);
+  });
+
+  // Publish New Article Form Handler
+  publishForm?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const formData = new FormData(publishForm);
+    const data = Object.fromEntries(formData.entries());
+
+    if (!data.title || !data.content) {
+      showToast('Vui lòng nhập đầy đủ tiêu đề và nội dung bài viết!', 'error');
+      return;
+    }
+
+    // Default sample image if not provided
+    const defaultImages = [
+      'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=600&q=80',
+      'https://images.unsplash.com/photo-1512069772995-ec65ed45afd6?auto=format&fit=crop&w=600&q=80',
+      'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=600&q=80',
+      'https://images.unsplash.com/photo-1584515979956-d9f6e5d09982?auto=format&fit=crop&w=600&q=80'
+    ];
+    const chosenImage = data.image && data.image.trim() ? data.image.trim() : defaultImages[Math.floor(Math.random() * defaultImages.length)];
+
+    const newPost = {
+      id: 'custom-post-' + Date.now(),
+      title: data.title.trim(),
+      category: data.category || 'Kiến Thức YHCT',
+      categorySlug: data.categorySlug || 'kien-thuc',
+      // Bài đăng từ trang Tin tức luôn thuộc kho Tin tức; Cẩm nang dùng
+      // tập bài riêng để hai chuyên mục không bị trùng nội dung.
+      contentType: 'news',
+      image: chosenImage,
+      summary: data.summary ? data.summary.trim() : data.content.substring(0, 150) + '...',
+      content: data.content.trim(),
+      youtubeUrl: data.youtubeUrl ? data.youtubeUrl.trim() : '',
+      views: '1',
+      isDefault: false
+    };
+
+    customPosts.unshift(newPost);
+    localStorage.setItem('yhct_news_posts', JSON.stringify(customPosts));
+    allArticles = [...customPosts, ...DEFAULT_NEWS_ARTICLES];
+
+    showToast('Đăng bài viết mới thành công! Bài viết đã được xuất bản trên trang tin tức.', 'success', 5000);
+    publishForm.reset();
+
+    // Close modal
+    const modal = document.getElementById('publishNewsModal');
+    if (modal) {
+      modal.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    renderNews();
+    renderHomeNews();
+    renderPatientStories();
+  });
+
+  // Global delete function
+  window.deleteArticle = (id) => {
+    if (confirm('Bạn có chắc chắn muốn xóa bài viết này không?')) {
+      customPosts = customPosts.filter(p => p.id !== id);
+      localStorage.setItem('yhct_news_posts', JSON.stringify(customPosts));
+      allArticles = [...customPosts, ...DEFAULT_NEWS_ARTICLES];
+      showToast('Đã xóa bài viết thành công!', 'success');
+      renderNews();
+      renderHomeNews();
+      renderPatientStories();
+    }
+  };
+
+  const renderArticleDetail = () => {
+    const container = document.getElementById('articleDetailContainer');
+    if (!container) return;
+
+    const articleId = new URLSearchParams(window.location.search).get('id');
+    const article = allArticles.find(item => item.id === articleId);
+
+    if (!article) {
+      container.innerHTML = `
+        <div class="article-not-found">
+          <i class="fa-regular fa-file-lines"></i>
+          <h2>Không tìm thấy bài viết</h2>
+          <p>Bài viết có thể đã được di chuyển hoặc đường dẫn không còn hợp lệ.</p>
+        </div>`;
+      return;
+    }
+
+    // Giữ người đọc ở đúng chuyên mục nguồn khi tất cả bài dùng chung một
+    // trang chi tiết: Cẩm nang, Tin tức hoặc Phản hồi người bệnh.
+    const guideNav = document.getElementById('articleGuideNav');
+    const feedbackNav = document.getElementById('articleFeedbackNav');
+    const newsNav = document.getElementById('articleNewsNav');
+    const backLink = document.getElementById('articleBackLink');
+    const articleSection = isPatientStory(article)
+      ? 'feedback'
+      : (isHealthGuide(article) ? 'guide' : 'news');
+
+    guideNav?.classList.toggle('active', articleSection === 'guide');
+    feedbackNav?.classList.toggle('active', articleSection === 'feedback');
+    newsNav?.classList.toggle('active', articleSection === 'news');
+
+    if (backLink) {
+      const destinations = {
+        guide: { href: 'cam-nang.html', label: 'Quay Lại Cẩm Nang Sức Khỏe' },
+        feedback: { href: 'phan-hoi.html', label: 'Quay Lại Phản Hồi Người Bệnh' },
+        news: { href: 'tin-tuc.html', label: 'Quay Lại Tin Tức & Bài Viết' }
+      };
+      const destination = destinations[articleSection];
+      backLink.href = destination.href;
+      backLink.innerHTML = `<i class="fa-solid fa-arrow-left"></i> ${destination.label}`;
+    }
+
+    const plainContent = (article.content || '')
+      .split(/\n\s*\n/)
+      .filter(Boolean)
+      .map(paragraph => `<p>${paragraph.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\n/g, '<br>')}</p>`)
+      .join('');
+
+    container.innerHTML = `
+      <header class="article-detail-header">
+        <span class="news-cat">${article.category}</span>
+        <h1>${article.title}</h1>
+      </header>
+      <img class="article-hero-image" src="${resolveArticleAsset(article.image)}" alt="${article.title}">
+      <div class="article-detail-content">${article.contentHtml || plainContent}</div>
+    `;
+
+    document.title = `${article.title} | YHCT Phạm Bá Tuân`;
+  };
+
+  renderNews();
+  renderHomeNews();
+  renderPatientStories();
+  renderArticleDetail();
+}
+
+/* ==========================================================================
+   TOAST NOTIFICATION HELPER
+   ========================================================================== */
+function showToast(message, type = 'success', duration = 5000) {
+  let container = document.querySelector('.toast-container');
+  if (!container) {
+    container = document.createElement('div');
+    container.className = 'toast-container';
+    document.body.appendChild(container);
+  }
+
+  const toast = document.createElement('div');
+  toast.className = `toast toast-${type}`;
+  
+  const icon = type === 'success' ? 'fa-circle-check' : 'fa-circle-exclamation';
+  const title = type === 'success' ? 'Thông Báo Phòng Khám' : 'Cảnh Báo';
+
+  toast.innerHTML = `
+    <i class="fa-solid ${icon} toast-icon"></i>
+    <div class="toast-content">
+      <h5>${title}</h5>
+      <p>${message}</p>
+    </div>
+  `;
+
+  container.appendChild(toast);
+
+  setTimeout(() => {
+    toast.style.opacity = '0';
+    toast.style.transform = 'translateX(100%)';
+    toast.style.transition = 'all 0.4s ease';
+    setTimeout(() => toast.remove(), 400);
+  }, duration);
+}
