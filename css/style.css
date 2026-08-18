@@ -463,7 +463,7 @@ p:last-child {
   display: flex;
   align-items: center;
   gap: 3px;
-  padding: 8px 4px;
+  padding: 8px 1px;
   font-size: 0.78rem;
   font-weight: 600;
   color: var(--text-main);
@@ -543,7 +543,7 @@ p:last-child {
 .header-actions {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 4px;
   flex-shrink: 0;
   position: relative;
   z-index: 2;
