@@ -157,8 +157,10 @@
     setTimeout(buildFullTextIndex, 500);
   }
 
-  document.addEventListener('input', function (event) {
-    if (event.target.id !== 'globalSearchInput') return;
+  document.getElementById('globalSearchInput')?.addEventListener('input', function (event) {
+    // Bộ tìm kiếm toàn văn là nguồn kết quả duy nhất cho ô tìm kiếm chung.
+    // Ngăn trình tìm kiếm cũ trong main.js ghi đè bằng danh mục rút gọn.
+    event.stopImmediatePropagation();
 
     const query = normalize(event.target.value);
     setTimeout(async function () {
