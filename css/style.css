@@ -380,7 +380,7 @@ p:last-child {
   justify-content: space-between;
   height: 100%;
   flex-wrap: nowrap;
-  gap: 8px;
+  gap: 4px;
 }
 
 .site-header .header-inner {
@@ -463,8 +463,8 @@ p:last-child {
   display: flex;
   align-items: center;
   gap: 3px;
-  padding: 8px 6px;
-  font-size: 0.8rem;
+  padding: 8px 4px;
+  font-size: 0.78rem;
   font-weight: 600;
   color: var(--text-main);
   border-radius: var(--radius-sm);
