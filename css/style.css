@@ -297,7 +297,7 @@ p:last-child {
 .top-bar {
   background: var(--primary-dark);
   color: #D1E5DE;
-  font-size: 0.82rem;
+  font-size: 0.9rem;
   height: var(--topbar-height);
   display: flex;
   align-items: center;
@@ -348,7 +348,7 @@ p:last-child {
   gap: 6px;
   color: var(--gold-light);
   font-weight: 600;
-  font-size: 0.82rem;
+  font-size: 0.9rem;
 }
 
 .patient-portal-btn:hover {
@@ -431,14 +431,14 @@ p:last-child {
 
 .logo-clinic-name-top {
   font-family: var(--font-sans);
-  font-size: 0.82rem;
+  font-size: 0.9rem;
   font-weight: 700;
   letter-spacing: 0.1px;
 }
 
 .logo-clinic-name-main {
   margin-top: 3px;
-  font-size: 1.22rem;
+  font-size: 1.3rem;
   letter-spacing: 0.15px;
 }
 
@@ -464,7 +464,7 @@ p:last-child {
   align-items: center;
   gap: 3px;
   padding: 8px 0;
-  font-size: 0.88rem;
+  font-size: 1rem;
   font-weight: 600;
   color: var(--text-main);
   border-radius: var(--radius-sm);
@@ -474,7 +474,7 @@ p:last-child {
 }
 
 .nav-link i.fa-chevron-down {
-  font-size: 0.6rem;
+  font-size: 0.68rem;
   transition: transform var(--transition-fast);
   color: var(--text-muted);
 }
@@ -519,7 +519,7 @@ p:last-child {
   align-items: center;
   gap: 10px;
   padding: 9px 12px;
-  font-size: 0.9rem;
+  font-size: 0.98rem;
   font-weight: 500;
   color: var(--text-main);
   border-radius: var(--radius-sm);
@@ -550,7 +550,7 @@ p:last-child {
 }
 
 .header-actions .btn {
-  font-size: 0.9rem;
+  font-size: 0.98rem;
 }
 
 .search-toggle-btn {

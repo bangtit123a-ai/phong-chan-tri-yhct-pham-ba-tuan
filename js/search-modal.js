@@ -72,6 +72,13 @@
       .trim();
   };
 
+  const articleSlug = function (title) {
+    return normalize(title)
+      .replace(/&/g, ' va ')
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '');
+  };
+
   const escapeHtml = function (value) {
     return String(value).replace(/[&<>"']/g, function (character) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' }[character];
@@ -178,7 +185,7 @@
           return {
             title: post.title,
             type: 'Tin tức - ' + (post.category || 'Bài viết'),
-            link: '/bai-viet/' + encodeURIComponent(post.id),
+            link: '/bai-viet/' + articleSlug(post.title),
             keywords: [post.category, post.summary].filter(Boolean).join(' ')
           };
         });

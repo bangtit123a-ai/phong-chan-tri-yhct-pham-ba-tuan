@@ -63,7 +63,7 @@ function initFloatingActions() {
  */
 function initClickableNewsCards() {
   const cardSelector = '.news-card, .service-card';
-  const detailLinkSelector = 'a[href*="chi-tiet-tin-tuc.html"], a.service-link[href], a[href*="dich-vu.html#"]';
+  const detailLinkSelector = 'a[href*="chi-tiet-tin-tuc.html"], a[href*="/bai-viet/"], a.service-link[href], a[href*="dich-vu.html#"]';
   const interactiveSelector = 'a, button, input, select, textarea, label';
 
   const decorateCards = (root = document) => {
@@ -508,7 +508,7 @@ function initSearch() {
     const customSearchables = customPosts.map(p => ({
       title: p.title,
       type: `Tin tức - ${p.category}`,
-      link: `pages/chi-tiet-tin-tuc.html?id=${p.id}`
+      link: `/bai-viet/${toArticleSlug(p.title)}`
     }));
 
     const allSearchable = [...defaultItems, ...customSearchables];
@@ -578,6 +578,18 @@ function initFaqAccordion() {
 /* ==========================================================================
    11. DYNAMIC NEWS & ARTICLE PUBLISHING SYSTEM
    ========================================================================== */
+function toArticleSlug(title) {
+  return String(title || '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/đ/g, 'd')
+    .replace(/Đ/g, 'D')
+    .replace(/&/g, ' va ')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+}
+
 const DEFAULT_NEWS_ARTICLES = [
   {
     id: 'suy-gian-tinh-mach-theo-y-hoc-co-truyen',
@@ -1053,6 +1065,26 @@ Những chia sẻ trong video giúp người xem hiểu thêm về góc nhìn c�
     summary: 'Liệu pháp sử dụng các thảo dược thượng phẩm sâm, linh chi, xạ đen giúp nâng cao hệ miễn dịch tự thân, giải độc tạng phủ và giảm tác dụng phụ sau hóa xạ trị.',
     views: '3.120',
     isDefault: true
+  },
+  {
+    id: 'bi-quyet-ngam-chan-thao-duoc-hoang-cung-dan-hoa-quy-nguyen',
+    title: 'Bí Quyết Ngâm Chân Thảo Dược Hoàng Cung Dẫn Hỏa Quy Nguyên',
+    category: 'Dưỡng Sinh YHCT',
+    categorySlug: 'duong-sinh',
+    contentType: 'health-guide',
+    image: 'images/thao-duoc-tuoi.png',
+    summary: 'Kỹ thuật ngâm chân đúng cách với gừng tươi, ngải cứu và muối hạt giúp thư giãn, lưu thông khí huyết và hỗ trợ giấc ngủ.',
+    contentHtml: `
+      <p class="article-lead">Ngâm chân thảo dược là một phương pháp dưỡng sinh quen thuộc trong Y học cổ truyền, thường được thực hiện vào buổi tối để làm ấm bàn chân và tạo cảm giác thư giãn.</p>
+      <h2>Chuẩn bị nước ngâm chân thảo dược</h2>
+      <p>Có thể sử dụng gừng tươi, ngải cứu và một lượng vừa phải muối hạt. Nước ngâm nên ấm dễ chịu, không quá nóng để tránh gây kích ứng hoặc bỏng da.</p>
+      <h2>Cách ngâm chân phù hợp</h2>
+      <p>Ngâm chân trong khoảng 15–20 phút, giữ mực nước phù hợp và lau khô chân sau khi ngâm. Người có tổn thương da, giảm cảm giác ở chân hoặc bệnh lý nền nên tham khảo người có chuyên môn trước khi áp dụng.</p>
+      <h2>Lưu ý khi dưỡng sinh tại nhà</h2>
+      <p>Ngâm chân mang tính hỗ trợ thư giãn, không thay thế việc thăm khám hoặc điều trị khi có triệu chứng kéo dài hay bất thường.</p>
+    `,
+    views: '1',
+    isDefault: true
   }
 ];
 
@@ -1071,8 +1103,9 @@ function initNewsSystem() {
   let allArticles = [...customPosts, ...DEFAULT_NEWS_ARTICLES];
   const resolveArticleAsset = path => {
     if (!path || /^(https?:|data:|blob:|\/)/.test(path)) return path;
-    return window.location.pathname.includes('/pages/') ? `../${path}` : path;
+    return `/${path.replace(/^\.\//, '')}`;
   };
+  const articleUrl = article => `/bai-viet/${toArticleSlug(article.title)}`;
   const isPatientStory = article => {
     const category = (article.category || '').toLowerCase();
     const categorySlug = (article.categorySlug || '').toLowerCase();
@@ -1141,11 +1174,11 @@ function initNewsSystem() {
             <span class="news-cat">${article.category}</span>
           </div>
           <h4>
-            <a href="chi-tiet-tin-tuc.html?id=${article.id}">${article.title}</a>
+            <a href="${articleUrl(article)}">${article.title}</a>
           </h4>
           <p>${article.summary}</p>
           <div class="news-card-actions">
-            <a href="chi-tiet-tin-tuc.html?id=${article.id}" class="news-readmore">
+            <a href="${articleUrl(article)}" class="news-readmore">
               Đọc tiếp <i class="fa-solid fa-arrow-right"></i>
             </a>
             ${article.youtubeUrl ? `
@@ -1177,9 +1210,9 @@ function initNewsSystem() {
         </div>
         <div class="news-body">
           <span class="news-cat">${article.category}</span>
-          <h4><a href="pages/chi-tiet-tin-tuc.html?id=${article.id}">${article.title}</a></h4>
+          <h4><a href="${articleUrl(article)}">${article.title}</a></h4>
           <p>${article.summary}</p>
-          <a href="pages/chi-tiet-tin-tuc.html?id=${article.id}" class="news-readmore">
+          <a href="${articleUrl(article)}" class="news-readmore">
             Đọc tiếp <i class="fa-solid fa-arrow-right"></i>
           </a>
           ${article.youtubeUrl ? `
@@ -1208,10 +1241,10 @@ function initNewsSystem() {
         </div>
         <div class="news-body">
           <span class="news-cat">Phản Hồi Người Bệnh</span>
-          <h4><a href="pages/chi-tiet-tin-tuc.html?id=${article.id}">${article.title}</a></h4>
+          <h4><a href="${articleUrl(article)}">${article.title}</a></h4>
           <p>${article.summary}</p>
           <div class="news-card-actions">
-            <a href="pages/chi-tiet-tin-tuc.html?id=${article.id}" class="news-readmore">Đọc bài <i class="fa-solid fa-arrow-right"></i></a>
+            <a href="${articleUrl(article)}" class="news-readmore">Đọc bài <i class="fa-solid fa-arrow-right"></i></a>
             ${article.youtubeUrl ? `<a href="${article.youtubeUrl}" class="news-youtube-link" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-youtube"></i> Xem video</a>` : ''}
           </div>
         </div>
@@ -1309,8 +1342,10 @@ function initNewsSystem() {
     const container = document.getElementById('articleDetailContainer');
     if (!container) return;
 
-    const articleId = new URLSearchParams(window.location.search).get('id');
-    const article = allArticles.find(item => item.id === articleId);
+    const queryArticleId = new URLSearchParams(window.location.search).get('id');
+    const pathMatch = window.location.pathname.match(/\/bai-viet\/([^/]+)\/?$/);
+    const requestedArticleKey = queryArticleId || (pathMatch ? decodeURIComponent(pathMatch[1]) : null);
+    const article = allArticles.find(item => item.id === requestedArticleKey || toArticleSlug(item.title) === requestedArticleKey);
 
     if (!article) {
       container.innerHTML = `
@@ -1320,6 +1355,12 @@ function initNewsSystem() {
           <p>Bài viết có thể đã được di chuyển hoặc đường dẫn không còn hợp lệ.</p>
         </div>`;
       return;
+    }
+
+    // Chuẩn hóa liên kết cũ sang URL dễ đọc theo đúng slug của bài.
+    const canonicalArticleUrl = articleUrl(article);
+    if (window.history?.replaceState && (queryArticleId || window.location.pathname !== canonicalArticleUrl)) {
+      window.history.replaceState({}, '', canonicalArticleUrl);
     }
 
     // Giữ người đọc ở đúng chuyên mục nguồn khi tất cả bài dùng chung một
