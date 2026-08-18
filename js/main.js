@@ -1523,7 +1523,72 @@ function initNewsSystem() {
       || article.id === 'chan-nang-moi-nen-chuom-nong-hay-lanh'
       || /^post-[1-2]$/.test(article.id || '');
   };
+  const hasArticleContent = article => [article.contentHtml, article.content].some(value => (
+    String(value || '')
+      .replace(/<[^>]*>/g, '')
+      .replace(/&nbsp;|&#160;/gi, ' ')
+      .trim()
+  ));
+  const getArticleSection = article => {
+    if (isPatientStory(article)) return 'feedback';
+    if (isHealthGuide(article)) return 'guide';
+    return 'news';
+  };
   const isNewsArticle = article => !isPatientStory(article) && !isHealthGuide(article);
+  const getArticleTopic = article => {
+    const categorySlug = String(article.categorySlug || '').trim().toLowerCase();
+    const genericSlugs = new Set(['kien-thuc', 'tin-tuc', 'bai-viet']);
+    const rawTopic = !categorySlug || genericSlugs.has(categorySlug)
+      ? toArticleSlug(article.category || '')
+      : categorySlug;
+    const aliases = {
+      'xuong-khop': 'co-xuong-khop',
+      'benh-u': 'ho-tro-u'
+    };
+
+    return aliases[rawTopic] || rawTopic;
+  };
+  const getRelatedArticles = currentArticle => {
+    const relatedArticles = [];
+    const currentKey = toArticleSlug(currentArticle.title);
+    const currentTopic = getArticleTopic(currentArticle);
+    const currentSection = getArticleSection(currentArticle);
+    const seenKeys = new Set([currentKey]);
+
+    const addArticle = candidate => {
+      const candidateKey = toArticleSlug(candidate.title);
+      if (!candidateKey || seenKeys.has(candidateKey) || !hasArticleContent(candidate)) return;
+
+      seenKeys.add(candidateKey);
+      relatedArticles.push(candidate);
+    };
+
+    // Ưu tiên bài vừa cùng khu vực vừa cùng nhóm bệnh/chuyên mục.
+    if (currentTopic) {
+      allArticles
+        .filter(candidate => (
+          getArticleSection(candidate) === currentSection
+          && getArticleTopic(candidate) === currentTopic
+        ))
+        .forEach(addArticle);
+    }
+
+    // Sau đó lấy thêm bài cùng chủ đề, kể cả khi nằm ở khu vực nội dung khác.
+    if (currentTopic && relatedArticles.length < 3) {
+      allArticles
+        .filter(candidate => getArticleTopic(candidate) === currentTopic)
+        .forEach(addArticle);
+    }
+
+    // Nếu vẫn chưa đủ, bổ sung bài trong cùng khu vực Cẩm nang, Tin tức hoặc Phản hồi.
+    if (relatedArticles.length < 3) {
+      allArticles
+        .filter(candidate => getArticleSection(candidate) === currentSection)
+        .forEach(addArticle);
+    }
+
+    return relatedArticles.slice(0, 3);
+  };
 
   // Render function for News Page
   const renderNews = (filter = 'all', query = '') => {
@@ -1683,7 +1748,7 @@ function initNewsSystem() {
       id: 'custom-post-' + Date.now(),
       title: data.title.trim(),
       category: data.category || 'Kiến Thức YHCT',
-      categorySlug: data.categorySlug || 'kien-thuc',
+      categorySlug: data.categorySlug || toArticleSlug(data.category || 'Kiến Thức YHCT'),
       // Bài đăng từ trang Tin tức luôn thuộc kho Tin tức; Cẩm nang dùng
       // tập bài riêng để hai chuyên mục không bị trùng nội dung.
       contentType: 'news',
@@ -1758,9 +1823,7 @@ function initNewsSystem() {
     const feedbackNav = document.getElementById('articleFeedbackNav');
     const newsNav = document.getElementById('articleNewsNav');
     const backLink = document.getElementById('articleBackLink');
-    const articleSection = isPatientStory(article)
-      ? 'feedback'
-      : (isHealthGuide(article) ? 'guide' : 'news');
+    const articleSection = getArticleSection(article);
 
     guideNav?.classList.toggle('active', articleSection === 'guide');
     feedbackNav?.classList.toggle('active', articleSection === 'feedback');
@@ -1782,6 +1845,32 @@ function initNewsSystem() {
       .filter(Boolean)
       .map(paragraph => `<p>${paragraph.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\n/g, '<br>')}</p>`)
       .join('');
+    const relatedArticles = getRelatedArticles(article);
+    const relatedArticlesHtml = relatedArticles.length ? `
+      <section class="article-related-section" aria-labelledby="relatedArticlesTitle">
+        <div class="article-related-header">
+          <span class="article-related-eyebrow"><i class="fa-solid fa-book-open-reader"></i> Đọc thêm</span>
+          <h2 class="article-related-title" id="relatedArticlesTitle">Bài Viết Liên Quan</h2>
+        </div>
+        <div class="news-grid article-related-grid">
+          ${relatedArticles.map((relatedArticle, index) => `
+            <a class="news-card related-article-card related-article-link" href="${articleUrl(relatedArticle)}" aria-labelledby="relatedArticleTitle${index}">
+              <div class="news-img">
+                <img src="${resolveArticleAsset(relatedArticle.image) || 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=600&q=80'}" alt="" loading="lazy" decoding="async">
+              </div>
+              <div class="news-body">
+                <span class="news-cat">${relatedArticle.category}</span>
+                <h3 id="relatedArticleTitle${index}">${relatedArticle.title}</h3>
+                <p>${relatedArticle.summary || ''}</p>
+                <span class="news-readmore">
+                  Xem bài viết <i class="fa-solid fa-arrow-right"></i>
+                </span>
+              </div>
+            </a>
+          `).join('')}
+        </div>
+      </section>
+    ` : '';
 
     container.innerHTML = `
       <header class="article-detail-header">
@@ -1790,6 +1879,7 @@ function initNewsSystem() {
       </header>
       <img class="article-hero-image" src="${resolveArticleAsset(article.image)}" alt="${article.title}">
       <div class="article-detail-content">${article.contentHtml || plainContent}</div>
+      ${relatedArticlesHtml}
     `;
 
     document.title = `${article.title} | YHCT Phạm Bá Tuân`;
