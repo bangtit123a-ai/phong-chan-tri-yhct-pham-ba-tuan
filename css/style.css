@@ -474,7 +474,6 @@ p:last-child {
 }
 
 .nav-link i.fa-chevron-down {
-  display: none;
   font-size: 0.6rem;
   transition: transform var(--transition-fast);
   color: var(--text-muted);
@@ -507,14 +506,12 @@ p:last-child {
   transform: translateY(10px);
   transition: all var(--transition-normal);
   z-index: 110;
-  display: none;
 }
 
 .nav-item:hover .dropdown-menu {
   opacity: 1;
   visibility: visible;
   transform: translateY(0);
-  display: none;
 }
 
 .dropdown-link {
@@ -561,7 +558,7 @@ p:last-child {
   color: var(--text-main);
   background: var(--bg-page);
   border: 1px solid var(--border-color);
-  display: none;
+  display: flex;
 }
 
 .search-toggle-btn:hover {
