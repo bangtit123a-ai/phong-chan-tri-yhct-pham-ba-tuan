@@ -1456,36 +1456,6 @@ Những chia sẻ trong video giúp người xem hiểu thêm về góc nhìn c�
     isDefault: true
   },
   {
-    id: 'post-3',
-    title: 'Điều Trị Hiếm Muộn – Hành Trình Đón Con Yêu Tự Nhiên Nhờ Bài Thuốc Ôn Kinh Dưỡng Noãn',
-    category: 'Hiếm Muộn',
-    categorySlug: 'hiem-muon',
-    image: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=600&q=80',
-    summary: 'Phương pháp tiêu viêm, trục ứ làm thông vòi trứng tự nhiên và bồi bổ Can Thận làm ấm tử cung, giúp hàng ngàn cặp vợ chồng hiếm muộn đón tin vui con cái tự nhiên.',
-    views: '1.950',
-    isDefault: true
-  },
-  {
-    id: 'post-4',
-    title: 'Đột Phá Cấy Chỉ Ngũ Hành Tự Tiêu Trong Điều Trị Đau Dây Thần Kinh Tọa & Thoái Hóa Cột Sống',
-    category: 'Cơ Xương Khớp',
-    categorySlug: 'co-xuong-khop',
-    image: 'https://images.unsplash.com/photo-1584515979956-d9f6e5d09982?auto=format&fit=crop&w=600&q=80',
-    summary: 'Giải pháp cấy chỉ tự tiêu mang lại kích thích sinh học liên tục 15-20 ngày tại huyệt đạo, giúp giải áp rễ thần kinh, giảm đau nhanh chóng và rút ngắn thời gian điều trị.',
-    views: '2.340',
-    isDefault: true
-  },
-  {
-    id: 'post-5',
-    title: 'Bồi Bổ Đại Nguyên Khí: Phác Đồ Phù Chính Khu Tà Nâng Cao Thể Trạng Cho Người Bệnh U',
-    category: 'Hỗ Trợ Bệnh U',
-    categorySlug: 'ho-tro-u',
-    image: 'https://images.unsplash.com/photo-1587854692152-cbe660dbde88?auto=format&fit=crop&w=600&q=80',
-    summary: 'Liệu pháp sử dụng các thảo dược thượng phẩm sâm, linh chi, xạ đen giúp nâng cao hệ miễn dịch tự thân, giải độc tạng phủ và giảm tác dụng phụ sau hóa xạ trị.',
-    views: '3.120',
-    isDefault: true
-  },
-  {
     id: 'bi-quyet-ngam-chan-thao-duoc-hoang-cung-dan-hoa-quy-nguyen',
     title: 'Bí Quyết Ngâm Chân Thảo Dược Hoàng Cung Dẫn Hỏa Quy Nguyên',
     category: 'Dưỡng Sinh YHCT',
@@ -1551,7 +1521,7 @@ function initNewsSystem() {
     if (article.contentType) return article.contentType === 'health-guide';
     return healthGuideSlugs.has((article.categorySlug || '').toLowerCase())
       || article.id === 'chan-nang-moi-nen-chuom-nong-hay-lanh'
-      || /^post-[1-5]$/.test(article.id || '');
+      || /^post-[1-2]$/.test(article.id || '');
   };
   const isNewsArticle = article => !isPatientStory(article) && !isHealthGuide(article);
 
