@@ -29,16 +29,17 @@ function initFeedbackMenu() {
     if (!navItem || navItem.querySelector('.dropdown-menu')) return;
 
     const baseHref = href.split(/[?#]/)[0];
+    const baseDirectory = baseHref.includes('/') ? baseHref.slice(0, baseHref.lastIndexOf('/') + 1) : '';
     const activeClass = link.classList.contains('active') ? ' active' : '';
     navItem.innerHTML = `
       <a href="${baseHref}" class="nav-link${activeClass}">
         Phản Hồi Người Bệnh <i class="fa-solid fa-chevron-down"></i>
       </a>
       <div class="dropdown-menu">
-        <a href="${baseHref}#phan-hoi-suy-gian-tinh-mach" class="dropdown-link"><i class="fa-solid fa-heart-pulse"></i> Suy Giãn Tĩnh Mạch</a>
-        <a href="${baseHref}#phan-hoi-hiem-muon" class="dropdown-link"><i class="fa-solid fa-baby"></i> Hiếm Muộn Nữ Giới</a>
-        <a href="${baseHref}#phan-hoi-xuong-khop" class="dropdown-link"><i class="fa-solid fa-bone"></i> Cơ Xương Khớp</a>
-        <a href="${baseHref}#phan-hoi-benh-u" class="dropdown-link"><i class="fa-solid fa-shield-virus"></i> Hỗ Trợ Người Bệnh U</a>
+        <a href="${baseDirectory}phan-hoi-suy-gian-tinh-mach.html" class="dropdown-link"><i class="fa-solid fa-heart-pulse"></i> Suy Giãn Tĩnh Mạch</a>
+        <a href="${baseDirectory}phan-hoi-hiem-muon.html" class="dropdown-link"><i class="fa-solid fa-baby"></i> Hiếm Muộn Nữ Giới</a>
+        <a href="${baseDirectory}phan-hoi-xuong-khop.html" class="dropdown-link"><i class="fa-solid fa-bone"></i> Cơ Xương Khớp</a>
+        <a href="${baseDirectory}phan-hoi-benh-u.html" class="dropdown-link"><i class="fa-solid fa-shield-virus"></i> Hỗ Trợ Người Bệnh U</a>
       </div>`;
   });
 }
