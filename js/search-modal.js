@@ -85,17 +85,25 @@
     });
   };
 
+  const searchableContentSelector = 'h1, h2, h3, h4, h5, h6, p, li, td, th, blockquote, figcaption, label, a, button, span, .section-badge, .doctor-role, .news-cat';
+  const isSearchableContentElement = function (element) {
+    if (element.closest('.modal-overlay, .floating-actions')) return false;
+    return !Array.from(element.children).some(function (child) {
+      return child.textContent.replace(/\s+/g, ' ').trim().length > 1;
+    });
+  };
+
   const scrollToSearchTarget = function () {
     const targetText = new URLSearchParams(location.search).get('searchTarget');
     if (!targetText) return;
 
     const normalizedTarget = normalize(targetText);
-    const candidates = Array.from(document.querySelectorAll('h1, h2, h3, h4, h5, h6, p, li, td, th, blockquote, figcaption, label, a, button, span, .section-badge, .doctor-role, .news-cat')).filter(function (element) {
-      return !element.closest('.modal-overlay, .floating-actions');
+    const requestedOccurrence = Math.max(0, Number.parseInt(new URLSearchParams(location.search).get('searchOccurrence') || '0', 10) || 0);
+    const candidates = Array.from(document.querySelectorAll(searchableContentSelector)).filter(isSearchableContentElement);
+    const matchingCandidates = candidates.filter(function (element) {
+      return normalize(element.textContent.replace(/\s+/g, ' ')).startsWith(normalizedTarget);
     });
-    const target = candidates.find(function (element) {
-      return normalize(element.textContent.replace(/\s+/g, ' ')).includes(normalizedTarget);
-    });
+    const target = matchingCandidates[requestedOccurrence] || matchingCandidates[0];
 
     if (!target) return;
 
@@ -133,11 +141,8 @@
           element.remove();
         });
 
-        const contentEntries = Array.from(parsed.querySelectorAll('h1, h2, h3, h4, h5, h6, p, li, td, th, blockquote, figcaption, label, a, button, span, .section-badge, .doctor-role, .news-cat')).filter(function (element) {
-          return !Array.from(element.children).some(function (child) {
-            return child.textContent.replace(/\s+/g, ' ').trim().length > 1;
-          });
-        }).map(function (element, index) {
+        const targetOccurrences = new Map();
+        const contentEntries = Array.from(parsed.querySelectorAll(searchableContentSelector)).filter(isSearchableContentElement).map(function (element, index) {
           const text = element.textContent.replace(/\s+/g, ' ').trim();
           if (text.length < 2) return null;
 
@@ -147,11 +152,14 @@
           const title = isHeading ? text : (sectionHeading || page.name);
           const snippet = text.length > 150 ? text.slice(0, 147) + '...' : text;
           const targetText = text.slice(0, 120);
+          const targetKey = normalize(targetText);
+          const targetOccurrence = targetOccurrences.get(targetKey) || 0;
+          targetOccurrences.set(targetKey, targetOccurrence + 1);
 
           return {
             title: title,
             type: page.name,
-            link: page.url + '?searchTarget=' + encodeURIComponent(targetText),
+            link: page.url + '?searchTarget=' + encodeURIComponent(targetText) + '&searchOccurrence=' + targetOccurrence,
             keywords: text,
             snippet: isHeading ? '' : snippet,
             order: index
@@ -217,18 +225,12 @@
       const fullTextItems = await buildFullTextIndex();
       if (normalize(document.getElementById('siteWideSearchInput')?.value) !== query) return;
 
-      const seen = new Set();
       const matches = searchItems.concat(customPosts, fullTextItems).filter(function (item) {
         return normalize([item.title, item.type, item.keywords].join(' ')).includes(query);
       }).sort(function (first, second) {
         const firstTitleMatch = normalize(first.title).includes(query) ? 1 : 0;
         const secondTitleMatch = normalize(second.title).includes(query) ? 1 : 0;
         return secondTitleMatch - firstTitleMatch;
-      }).filter(function (item) {
-        const key = item.link + '|' + item.title;
-        if (seen.has(key)) return false;
-        seen.add(key);
-        return true;
       });
 
       if (!matches.length) {
