@@ -53,6 +53,18 @@ function initFloatingActions() {
   let actions = document.querySelector('.floating-actions');
 
   if (!actions) {
+    const hasBookingModal = Boolean(document.getElementById('bookingModal'));
+    const bookingHref = window.location.pathname.includes('/pages/')
+      ? '../index.html#dat-lich'
+      : '#dat-lich';
+    const bookingAction = hasBookingModal
+      ? `<button class="float-btn float-book" data-modal-target="bookingModal" title="Đặt Lịch Khám" aria-label="Đặt Lịch Khám">
+          <i class="fa-solid fa-calendar-days"></i>
+        </button>`
+      : `<a href="${bookingHref}" class="float-btn float-book" title="Đặt Lịch Khám" aria-label="Đến biểu mẫu đặt lịch khám">
+          <i class="fa-solid fa-calendar-days"></i>
+        </a>`;
+
     actions = document.createElement('div');
     actions.className = 'floating-actions';
     actions.innerHTML = `
@@ -65,9 +77,7 @@ function initFloatingActions() {
       <a href="tel:0865666261" class="float-btn float-call" title="Gọi Ngay Hotline" aria-label="Gọi 0865 666 261">
         <i class="fa-solid fa-phone"></i>
       </a>
-      <button class="float-btn float-book" data-modal-target="bookingModal" title="Đặt Lịch Khám" aria-label="Đặt Lịch Khám">
-        <i class="fa-solid fa-calendar-days"></i>
-      </button>
+      ${bookingAction}
       <a href="#" class="float-btn float-scroll-top" title="Lên đầu trang" aria-label="Lên đầu trang">
         <i class="fa-solid fa-chevron-up"></i>
       </a>
@@ -489,9 +499,40 @@ function initModals() {
       
       // If service pre-selected
       const serviceName = trigger.getAttribute('data-service');
-      if (serviceName && targetModal) {
-        const serviceSelect = targetModal.querySelector('#modalServiceSelect');
-        if (serviceSelect) serviceSelect.value = serviceName;
+      const doctorName = trigger.getAttribute('data-doctor');
+      if (targetModal) {
+        const bookingForm = targetModal.querySelector('form');
+        const serviceSelect = targetModal.querySelector('[name="service"]');
+
+        if (serviceSelect) {
+          const contextualOption = serviceSelect.querySelector('[data-contextual-service]');
+          if (contextualOption) contextualOption.remove();
+
+          const requestedService = serviceName || 'Khám & Tư Vấn Tổng Quát YHCT';
+          if (requestedService) {
+            const existingOption = Array.from(serviceSelect.options)
+              .find((option) => option.value === requestedService);
+            if (!existingOption) {
+              const option = new Option(requestedService, requestedService);
+              option.dataset.contextualService = 'true';
+              serviceSelect.add(option);
+            }
+            serviceSelect.value = requestedService;
+          } else {
+            serviceSelect.selectedIndex = 0;
+          }
+        }
+
+        if (bookingForm) {
+          let doctorInput = bookingForm.elements.doctor;
+          if (!doctorInput) {
+            doctorInput = document.createElement('input');
+            doctorInput.type = 'hidden';
+            doctorInput.name = 'doctor';
+            bookingForm.appendChild(doctorInput);
+          }
+          doctorInput.value = doctorName || '';
+        }
       }
 
       if (targetModal) {
@@ -532,51 +573,158 @@ function initBookingForms() {
   const quickBookingForm = document.getElementById('quickBookingForm');
   const modalBookingForm = document.getElementById('modalBookingForm');
   const consultationForm = document.getElementById('consultationForm');
+  const contactPageForm = document.getElementById('contactPageForm');
+  const bookingForms = [
+    quickBookingForm,
+    modalBookingForm,
+    consultationForm,
+    contactPageForm
+  ].filter(Boolean);
 
-  const handleBooking = (form, e) => {
+  const addSpamTrap = (form) => {
+    if (form.elements.website) return;
+
+    const honeypot = document.createElement('input');
+    honeypot.type = 'text';
+    honeypot.name = 'website';
+    honeypot.tabIndex = -1;
+    honeypot.autocomplete = 'off';
+    honeypot.setAttribute('aria-hidden', 'true');
+    honeypot.style.position = 'absolute';
+    honeypot.style.left = '-10000px';
+    honeypot.style.width = '1px';
+    honeypot.style.height = '1px';
+    form.appendChild(honeypot);
+  };
+
+  const handleBooking = async (form, e) => {
     e.preventDefault();
+
+    if (form.dataset.submitting === 'true') return;
+
     const formData = new FormData(form);
     const data = Object.fromEntries(formData.entries());
+    const fullname = String(data.fullname || '').trim();
+    const phone = String(data.phone || '').trim();
 
-    if (!data.fullname || !data.phone) {
+    if (!fullname || !phone) {
       showToast('Vui lòng điền đầy đủ Họ tên và Số điện thoại!', 'error');
       return;
     }
 
-    const phoneRegex = /(84|0[3|5|7|8|9])+([0-9]{8})\b/;
-    if (!phoneRegex.test(data.phone.replace(/\s+/g, ''))) {
+    const normalizedPhone = phone.replace(/[\s().-]/g, '');
+    const phoneRegex = /^(?:\+?84|0)(?:3|5|7|8|9)\d{8}$/;
+    if (!phoneRegex.test(normalizedPhone)) {
       showToast('Số điện thoại không hợp lệ. Vui lòng kiểm tra lại!', 'error');
       return;
     }
 
-    const appointments = JSON.parse(localStorage.getItem('yhct_appointments') || '[]');
-    const newAppointment = {
-      ...data,
-      id: 'PT-' + Math.floor(100000 + Math.random() * 900000),
-      createdAt: new Date().toISOString(),
-      status: 'Chờ xác nhận'
+    const payload = {
+      fullname,
+      phone,
+      service: String(data.service || 'Khám & Tư Vấn YHCT').trim(),
+      doctor: String(data.doctor || '').trim(),
+      date: String(data.date || '').trim(),
+      time: String(data.time || '').trim(),
+      note: String(data.note || data.symptoms || '').trim(),
+      website: String(data.website || '')
     };
-    appointments.push(newAppointment);
-    localStorage.setItem('yhct_appointments', JSON.stringify(appointments));
 
-    showToast(
-      `Đăng ký thành công! Mã hẹn khám của Quý khách là ${newAppointment.id}. Bác sĩ phòng khám sẽ liên hệ xác nhận trong 15 phút.`,
-      'success',
-      7000
-    );
+    const submitButton = form.querySelector('button[type="submit"], input[type="submit"]');
+    const originalButtonContent = submitButton
+      ? (submitButton.tagName === 'INPUT' ? submitButton.value : submitButton.innerHTML)
+      : '';
+    const controller = new AbortController();
+    const requestTimeout = window.setTimeout(() => controller.abort(), 15000);
 
-    form.reset();
+    form.dataset.submitting = 'true';
+    if (submitButton) {
+      submitButton.disabled = true;
+      submitButton.setAttribute('aria-busy', 'true');
+      if (submitButton.tagName === 'INPUT') {
+        submitButton.value = 'Đang gửi lịch hẹn...';
+      } else {
+        submitButton.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Đang gửi lịch hẹn...';
+      }
+    }
 
-    const modal = form.closest('.modal-overlay');
-    if (modal) {
-      modal.classList.remove('active');
-      document.body.style.overflow = '';
+    try {
+      const response = await fetch('/api/appointments', {
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json'
+        },
+        body: JSON.stringify(payload),
+        signal: controller.signal
+      });
+      const result = await response.json().catch(() => ({}));
+
+      if (!response.ok || !result.ok || !result.appointmentId) {
+        throw new Error('APPOINTMENT_DELIVERY_FAILED');
+      }
+
+      const newAppointment = {
+        fullname: payload.fullname,
+        phone: payload.phone,
+        service: payload.service,
+        doctor: payload.doctor,
+        date: payload.date,
+        time: payload.time,
+        id: result.appointmentId,
+        createdAt: new Date().toISOString(),
+        status: 'Chờ xác nhận'
+      };
+
+      try {
+        const storedAppointments = JSON.parse(localStorage.getItem('yhct_appointments') || '[]');
+        const appointments = Array.isArray(storedAppointments) ? storedAppointments : [];
+        appointments.push(newAppointment);
+        localStorage.setItem('yhct_appointments', JSON.stringify(appointments));
+      } catch {
+        // Lịch hẹn đã được gửi; lỗi bộ nhớ trình duyệt không làm gián đoạn kết quả.
+      }
+
+      showToast(
+        `Đăng ký thành công! Mã hẹn khám của Quý khách là ${newAppointment.id}. Phòng khám sẽ liên hệ xác nhận trong 15 phút.`,
+        'success',
+        7000
+      );
+
+      form.reset();
+
+      const modal = form.closest('.modal-overlay');
+      if (modal) {
+        modal.classList.remove('active');
+        document.body.style.overflow = '';
+      }
+    } catch {
+      showToast(
+        'Chưa gửi được lịch hẹn. Vui lòng thử lại hoặc gọi hotline 0865.666.261.',
+        'error',
+        7000
+      );
+    } finally {
+      window.clearTimeout(requestTimeout);
+      delete form.dataset.submitting;
+
+      if (submitButton) {
+        submitButton.disabled = false;
+        submitButton.removeAttribute('aria-busy');
+        if (submitButton.tagName === 'INPUT') {
+          submitButton.value = originalButtonContent;
+        } else {
+          submitButton.innerHTML = originalButtonContent;
+        }
+      }
     }
   };
 
-  quickBookingForm?.addEventListener('submit', (e) => handleBooking(quickBookingForm, e));
-  modalBookingForm?.addEventListener('submit', (e) => handleBooking(modalBookingForm, e));
-  consultationForm?.addEventListener('submit', (e) => handleBooking(consultationForm, e));
+  bookingForms.forEach((form) => {
+    addSpamTrap(form);
+    form.addEventListener('submit', (event) => void handleBooking(form, event));
+  });
 }
 
 /* ==========================================================================

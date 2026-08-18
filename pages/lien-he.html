@@ -173,18 +173,18 @@
             <h3 style="color: var(--primary-dark); margin-bottom: 8px;">Gửi Tin Nhắn / Yêu Cầu Tư Vấn</h3>
             <p style="color: var(--text-muted); font-size: 0.88rem; margin-bottom: 24px;">Điền thông tin dưới đây, chúng tôi sẽ liên hệ lại qua điện thoại trong thời gian sớm nhất.</p>
 
-            <form id="contactPageForm" onsubmit="event.preventDefault(); showToast('Cảm ơn bạn! Phòng khám sẽ liên hệ lại trong ít phút.', 'success'); this.reset();">
+            <form id="contactPageForm">
               <div class="form-group" style="margin-bottom: 16px;">
                 <label>Họ và tên *</label>
-                <input type="text" class="form-control" placeholder="Nguyễn Văn A" required>
+                <input type="text" name="fullname" class="form-control" placeholder="Nguyễn Văn A" required>
               </div>
               <div class="form-group" style="margin-bottom: 16px;">
                 <label>Số điện thoại *</label>
-                <input type="tel" class="form-control" placeholder="0988xxxxxx" required>
+                <input type="tel" name="phone" class="form-control" placeholder="0988xxxxxx" required>
               </div>
               <div class="form-group" style="margin-bottom: 16px;">
                 <label>Vấn đề sức khỏe cần tư vấn</label>
-                <select class="form-control">
+                <select name="service" class="form-control">
                   <option value="Suy Giãn Tĩnh Mạch">Suy Giãn Tĩnh Mạch Chi Dưới</option>
                   <option value="Hiếm Muộn Nữ">Hiếm Muộn Nữ Giới</option>
                   <option value="Cơ Xương Khớp">Bệnh Lý Cơ Xương Khớp & Cột Sống</option>
@@ -194,7 +194,7 @@
               </div>
               <div class="form-group" style="margin-bottom: 20px;">
                 <label>Lời nhắn / Mô tả triệu chứng</label>
-                <textarea class="form-control" rows="4" placeholder="Mô tả tóm tắt tình trạng bệnh, thời gian mắc phải..."></textarea>
+                <textarea name="note" class="form-control" rows="4" placeholder="Mô tả tóm tắt tình trạng bệnh, thời gian mắc phải..."></textarea>
               </div>
               <button type="submit" class="btn btn-gold btn-lg" style="width: 100%;">
                 <i class="fa-solid fa-paper-plane"></i> Gửi Yêu Cầu Tư Vấn
@@ -353,6 +353,6 @@
 
   <div class="toast-container" id="toastContainer"></div>
 <script src="../js/search-modal.js?v=20260818-7"></script>
-  <script src="../js/main.js?v=20260818-8"></script>
+  <script src="../js/main.js?v=20260818-9"></script>
 </body>
 </html>
