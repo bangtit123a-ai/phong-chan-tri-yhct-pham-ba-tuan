@@ -136,10 +136,38 @@ function initClickableNewsCards() {
    ========================================================================== */
 function initHeader() {
   const header = document.querySelector('.site-header');
-  const mobileToggle = document.querySelector('.mobile-menu-toggle');
-  const mobileDrawer = document.querySelector('.mobile-nav-drawer');
-  const mobileClose = document.querySelector('.mobile-drawer-close');
-  const mobileOverlay = document.querySelector('.mobile-drawer-overlay');
+  const desktopNav = header?.querySelector('.nav-menu');
+  const headerActions = header?.querySelector('.header-actions');
+  let mobileToggle = document.querySelector('.mobile-menu-toggle');
+
+  if (headerActions && !mobileToggle) {
+    headerActions.insertAdjacentHTML('beforeend', '<button class="mobile-menu-toggle" aria-label="Mở menu" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>');
+    mobileToggle = headerActions.querySelector('.mobile-menu-toggle');
+  }
+
+  let mobileDrawer = document.querySelector('.mobile-nav-drawer');
+  let mobileOverlay = document.querySelector('.mobile-drawer-overlay');
+
+  if (header && mobileToggle && (!mobileDrawer || !mobileOverlay)) {
+    const brand = header.querySelector('.brand-logo');
+    const brandHtml = brand ? brand.outerHTML : '<strong>Phạm Bá Tuân</strong>';
+    const drawerLinks = Array.from(desktopNav?.querySelectorAll('a') || []).map(link => {
+      const isChild = link.classList.contains('dropdown-link');
+      const isActive = link.classList.contains('active');
+      return `<a href="${link.getAttribute('href') || '#'}" class="mobile-drawer-link${isActive ? ' active' : ''}"${isChild ? ' style="padding-left:28px;font-size:.84rem;"' : ''}><span>${link.textContent.trim()}</span><i class="fa-solid fa-chevron-right"></i></a>`;
+    }).join('');
+
+    header.insertAdjacentHTML('afterend', `
+      <div class="mobile-drawer-overlay"></div>
+      <aside class="mobile-nav-drawer" aria-label="Menu điều hướng di động" aria-hidden="true">
+        <div class="mobile-drawer-header">${brandHtml}<button class="mobile-drawer-close" aria-label="Đóng menu"><i class="fa-solid fa-xmark"></i></button></div>
+        <div class="mobile-drawer-links">${drawerLinks}</div>
+      </aside>`);
+    mobileDrawer = document.querySelector('.mobile-nav-drawer');
+    mobileOverlay = document.querySelector('.mobile-drawer-overlay');
+  }
+
+  const mobileClose = mobileDrawer?.querySelector('.mobile-drawer-close');
 
   // Sticky header shadow on scroll (fixed height, zero layout shift)
   window.addEventListener('scroll', () => {
@@ -186,18 +214,25 @@ function initHeader() {
   const openDrawer = () => {
     mobileDrawer?.classList.add('open');
     mobileOverlay?.classList.add('active');
+    mobileDrawer?.setAttribute('aria-hidden', 'false');
+    mobileToggle?.setAttribute('aria-expanded', 'true');
     document.body.style.overflow = 'hidden';
   };
 
   const closeDrawer = () => {
     mobileDrawer?.classList.remove('open');
     mobileOverlay?.classList.remove('active');
+    mobileDrawer?.setAttribute('aria-hidden', 'true');
+    mobileToggle?.setAttribute('aria-expanded', 'false');
     document.body.style.overflow = '';
   };
 
   mobileToggle?.addEventListener('click', openDrawer);
   mobileClose?.addEventListener('click', closeDrawer);
   mobileOverlay?.addEventListener('click', closeDrawer);
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') closeDrawer();
+  });
 
   document.querySelectorAll('.mobile-drawer-link').forEach(link => {
     link.addEventListener('click', closeDrawer);
