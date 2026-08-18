@@ -11,7 +11,7 @@
         </div>
         <div class="modal-body">
           <div style="position: relative; margin-bottom: 20px;">
-            <input type="text" id="globalSearchInput" class="form-control" placeholder="Tìm theo tên bệnh, dịch vụ, bài thuốc, bác sĩ..." style="padding-left: 42px; height: 50px;">
+            <input type="text" id="siteWideSearchInput" class="form-control" placeholder="Tìm theo tên bệnh, dịch vụ, bài thuốc, bác sĩ..." style="padding-left: 42px; height: 50px;">
             <i class="fa-solid fa-magnifying-glass" style="position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: var(--text-muted);"></i>
           </div>
           <div id="globalSearchResults" style="max-height: 350px; overflow-y: auto;">
@@ -21,6 +21,10 @@
       </div>`;
     document.body.appendChild(searchModal);
   }
+
+  // Tách ô tìm kiếm toàn văn khỏi trình tìm kiếm rút gọn cũ trong main.js.
+  const legacySearchInput = document.getElementById('globalSearchInput');
+  if (legacySearchInput) legacySearchInput.id = 'siteWideSearchInput';
 
   const searchItems = [
     { title: 'Suy giãn tĩnh mạch chi dưới', type: 'Chuyên khoa', link: '/pages/dich-vu.html#suy-gian-tinh-mach', keywords: 'suy gian tinh mach chân phù nề nổi gân xanh đau chân tuần hoàn' },
@@ -157,11 +161,7 @@
     setTimeout(buildFullTextIndex, 500);
   }
 
-  document.getElementById('globalSearchInput')?.addEventListener('input', function (event) {
-    // Bộ tìm kiếm toàn văn là nguồn kết quả duy nhất cho ô tìm kiếm chung.
-    // Ngăn trình tìm kiếm cũ trong main.js ghi đè bằng danh mục rút gọn.
-    event.stopImmediatePropagation();
-
+  document.getElementById('siteWideSearchInput')?.addEventListener('input', function (event) {
     const query = normalize(event.target.value);
     setTimeout(async function () {
       const results = document.getElementById('globalSearchResults');
@@ -187,7 +187,7 @@
       }
 
       const fullTextItems = await buildFullTextIndex();
-      if (normalize(document.getElementById('globalSearchInput')?.value) !== query) return;
+      if (normalize(document.getElementById('siteWideSearchInput')?.value) !== query) return;
 
       const seen = new Set();
       const matches = searchItems.concat(customPosts, fullTextItems).filter(function (item) {
