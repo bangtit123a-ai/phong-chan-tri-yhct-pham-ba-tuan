@@ -446,7 +446,7 @@ p:last-child {
 .nav-menu {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   flex-wrap: nowrap;
   white-space: nowrap;
   flex: 1;
@@ -457,14 +457,15 @@ p:last-child {
 
 .nav-item {
   position: relative;
+  flex-shrink: 0;
 }
 
 .nav-link {
   display: flex;
   align-items: center;
   gap: 3px;
-  padding: 8px 4px;
-  font-size: 1rem;
+  padding: 8px 2px;
+  font-size: 0.9rem;
   font-weight: 600;
   color: var(--text-main);
   border-radius: var(--radius-sm);
