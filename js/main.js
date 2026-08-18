@@ -4,6 +4,7 @@
  */
 
 document.addEventListener('DOMContentLoaded', () => {
+  initFeedbackMenu();
   initHeader();
   initHeroSlider();
   initServiceTabs();
@@ -18,6 +19,29 @@ document.addEventListener('DOMContentLoaded', () => {
   initNewsSystem();
   initClickableNewsCards();
 });
+
+function initFeedbackMenu() {
+  document.querySelectorAll('.nav-menu .nav-link').forEach(link => {
+    const href = link.getAttribute('href') || '';
+    if (!href.split(/[?#]/)[0].endsWith('phan-hoi.html')) return;
+
+    const navItem = link.closest('.nav-item');
+    if (!navItem || navItem.querySelector('.dropdown-menu')) return;
+
+    const baseHref = href.split(/[?#]/)[0];
+    const activeClass = link.classList.contains('active') ? ' active' : '';
+    navItem.innerHTML = `
+      <a href="${baseHref}" class="nav-link${activeClass}">
+        Phản Hồi Người Bệnh <i class="fa-solid fa-chevron-down"></i>
+      </a>
+      <div class="dropdown-menu">
+        <a href="${baseHref}#phan-hoi-suy-gian-tinh-mach" class="dropdown-link"><i class="fa-solid fa-heart-pulse"></i> Suy Giãn Tĩnh Mạch</a>
+        <a href="${baseHref}#phan-hoi-hiem-muon" class="dropdown-link"><i class="fa-solid fa-baby"></i> Hiếm Muộn Nữ Giới</a>
+        <a href="${baseHref}#phan-hoi-xuong-khop" class="dropdown-link"><i class="fa-solid fa-bone"></i> Cơ Xương Khớp</a>
+        <a href="${baseHref}#phan-hoi-benh-u" class="dropdown-link"><i class="fa-solid fa-shield-virus"></i> Hỗ Trợ Người Bệnh U</a>
+      </div>`;
+  });
+}
 
 /**
  * Keeps the floating contact/action bar available on every page that loads
