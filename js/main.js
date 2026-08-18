@@ -151,20 +151,43 @@ function initHeader() {
   if (header && mobileToggle && (!mobileDrawer || !mobileOverlay)) {
     const brand = header.querySelector('.brand-logo');
     const brandHtml = brand ? brand.outerHTML : '<strong>Phạm Bá Tuân</strong>';
-    const drawerLinks = Array.from(desktopNav?.querySelectorAll('a') || []).map(link => {
-      const isChild = link.classList.contains('dropdown-link');
-      const isActive = link.classList.contains('active');
-      return `<a href="${link.getAttribute('href') || '#'}" class="mobile-drawer-link${isActive ? ' active' : ''}"${isChild ? ' style="padding-left:28px;font-size:.84rem;"' : ''}><span>${link.textContent.trim()}</span><i class="fa-solid fa-chevron-right"></i></a>`;
-    }).join('');
 
     header.insertAdjacentHTML('afterend', `
       <div class="mobile-drawer-overlay"></div>
       <aside class="mobile-nav-drawer" aria-label="Menu điều hướng di động" aria-hidden="true">
         <div class="mobile-drawer-header">${brandHtml}<button class="mobile-drawer-close" aria-label="Đóng menu"><i class="fa-solid fa-xmark"></i></button></div>
-        <div class="mobile-drawer-links">${drawerLinks}</div>
+        <div class="mobile-drawer-links"></div>
       </aside>`);
     mobileDrawer = document.querySelector('.mobile-nav-drawer');
     mobileOverlay = document.querySelector('.mobile-drawer-overlay');
+  }
+
+  // Rebuild the mobile navigation from the desktop menu so every page has the
+  // same hierarchy. Items with children stay collapsed until explicitly opened.
+  const mobileLinks = mobileDrawer?.querySelector('.mobile-drawer-links');
+  if (mobileLinks && desktopNav) {
+    mobileLinks.innerHTML = Array.from(desktopNav.children).map((navItem, index) => {
+      const parentLink = navItem.querySelector(':scope > .nav-link');
+      if (!parentLink) return '';
+
+      const submenuLinks = Array.from(navItem.querySelectorAll(':scope > .dropdown-menu > .dropdown-link'));
+      const label = parentLink.textContent.trim();
+      const isActive = parentLink.classList.contains('active');
+
+      if (!submenuLinks.length) {
+        return `<a href="${parentLink.getAttribute('href') || '#'}" class="mobile-drawer-link${isActive ? ' active' : ''}"><span>${label}</span><i class="fa-solid fa-chevron-right"></i></a>`;
+      }
+
+      const submenuId = `mobile-submenu-${index}`;
+      const children = submenuLinks.map(link =>
+        `<a href="${link.getAttribute('href') || '#'}" class="mobile-drawer-sublink${link.classList.contains('active') ? ' active' : ''}">${link.innerHTML}</a>`
+      ).join('');
+
+      return `<div class="mobile-drawer-group${isActive ? ' active' : ''}">
+        <button class="mobile-drawer-parent" type="button" aria-expanded="false" aria-controls="${submenuId}"><span>${label}</span><i class="fa-solid fa-chevron-down"></i></button>
+        <div class="mobile-drawer-submenu" id="${submenuId}" hidden>${children}</div>
+      </div>`;
+    }).join('');
   }
 
   const mobileClose = mobileDrawer?.querySelector('.mobile-drawer-close');
@@ -236,6 +259,19 @@ function initHeader() {
 
   document.querySelectorAll('.mobile-drawer-link').forEach(link => {
     link.addEventListener('click', closeDrawer);
+  });
+
+  document.querySelectorAll('.mobile-drawer-sublink').forEach(link => {
+    link.addEventListener('click', closeDrawer);
+  });
+
+  document.querySelectorAll('.mobile-drawer-parent').forEach(button => {
+    button.addEventListener('click', () => {
+      const submenu = document.getElementById(button.getAttribute('aria-controls'));
+      const willOpen = button.getAttribute('aria-expanded') !== 'true';
+      button.setAttribute('aria-expanded', String(willOpen));
+      if (submenu) submenu.hidden = !willOpen;
+    });
   });
 }
 

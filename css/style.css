@@ -647,6 +647,68 @@ p:last-child {
   color: var(--primary);
 }
 
+.mobile-drawer-group {
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.mobile-drawer-parent {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11px 14px;
+  border: 0;
+  background: transparent;
+  color: var(--text-main);
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.mobile-drawer-parent:hover,
+.mobile-drawer-group.active > .mobile-drawer-parent,
+.mobile-drawer-parent[aria-expanded="true"] {
+  background: var(--primary-subtle);
+  color: var(--primary);
+}
+
+.mobile-drawer-parent i {
+  transition: transform 0.2s ease;
+}
+
+.mobile-drawer-parent[aria-expanded="true"] i {
+  transform: rotate(180deg);
+}
+
+.mobile-drawer-submenu {
+  padding: 4px 8px 8px 18px;
+}
+
+.mobile-drawer-submenu[hidden] {
+  display: none;
+}
+
+.mobile-drawer-sublink {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 12px;
+  border-left: 2px solid var(--border-color);
+  color: var(--text-muted);
+  font-size: 0.84rem;
+  font-weight: 500;
+}
+
+.mobile-drawer-sublink:hover,
+.mobile-drawer-sublink.active {
+  border-left-color: var(--primary);
+  color: var(--primary);
+  background: var(--primary-subtle);
+}
+
 .mobile-drawer-overlay {
   position: fixed;
   top: 0;
