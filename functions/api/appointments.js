@@ -13,6 +13,13 @@ class RequestError extends Error {
   }
 }
 
+class TelegramDeliveryError extends Error {
+  constructor(code) {
+    super(code);
+    this.code = code;
+  }
+}
+
 function jsonResponse(payload, status = 200, extraHeaders = {}) {
   return new Response(JSON.stringify(payload), {
     status,
@@ -193,12 +200,25 @@ async function sendToTelegram(env, text) {
 
   const telegramResult = await telegramResponse.json().catch(() => null);
   if (!telegramResponse.ok || !telegramResult?.ok) {
+    const description = String(telegramResult?.description || '').toLowerCase();
+    let deliveryCode = 'TELEGRAM_REJECTED';
+
+    if (telegramResponse.status === 401) {
+      deliveryCode = 'BOT_TOKEN_INVALID';
+    } else if (telegramResponse.status === 400 && description.includes('chat not found')) {
+      deliveryCode = 'CHAT_NOT_FOUND';
+    } else if (telegramResponse.status === 403 && description.includes('blocked')) {
+      deliveryCode = 'BOT_BLOCKED';
+    } else if (telegramResponse.status === 403) {
+      deliveryCode = 'BOT_CANNOT_MESSAGE_CHAT';
+    }
+
     console.error('Telegram rejected an appointment notification', {
       status: telegramResponse.status,
       errorCode: telegramResult?.error_code,
       description: telegramResult?.description
     });
-    throw new Error('TELEGRAM_DELIVERY_FAILED');
+    throw new TelegramDeliveryError(deliveryCode);
   }
 }
 
@@ -255,9 +275,15 @@ export async function onRequest(context) {
 
     try {
       await sendToTelegram(env, buildTelegramMessage(appointment, request, receivedAt));
-    } catch {
+    } catch (error) {
       return jsonResponse(
-        { ok: false, message: 'Chưa gửi được lịch hẹn. Vui lòng thử lại.' },
+        {
+          ok: false,
+          message: 'Chưa gửi được lịch hẹn. Vui lòng thử lại.',
+          reason: error instanceof TelegramDeliveryError
+            ? error.code
+            : 'TELEGRAM_UNAVAILABLE'
+        },
         502
       );
     }
