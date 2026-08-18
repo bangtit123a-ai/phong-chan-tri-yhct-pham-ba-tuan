@@ -17,6 +17,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initScrollTop();
   initFaqAccordion();
   initNewsSystem();
+  initPatientStoryPagination();
   initClickableNewsCards();
 });
 
@@ -129,6 +130,72 @@ function initClickableNewsCards() {
       }
     }));
   }).observe(document.body, { childList: true, subtree: true });
+}
+
+/**
+ * Keeps patient feedback lists compact: four patients per view, with
+ * in-page pagination appearing automatically as soon as a fifth card exists.
+ */
+function initPatientStoryPagination() {
+  const storiesPerPage = 4;
+
+  document.querySelectorAll('.patient-story-compact-grid').forEach((grid, gridIndex) => {
+    const stories = Array.from(grid.children);
+    const totalPages = Math.ceil(stories.length / storiesPerPage);
+    if (totalPages <= 1) return;
+
+    const queryKey = gridIndex === 0 ? 'trang' : `trang-${gridIndex + 1}`;
+    const requestedPage = Number.parseInt(new URLSearchParams(window.location.search).get(queryKey), 10);
+    let currentPage = Math.min(Math.max(Number.isFinite(requestedPage) ? requestedPage : 1, 1), totalPages);
+
+    const pagination = document.createElement('nav');
+    pagination.className = 'patient-pagination';
+    pagination.setAttribute('aria-label', 'Phân trang phản hồi người bệnh');
+    grid.insertAdjacentElement('afterend', pagination);
+
+    const updateUrl = page => {
+      if (!window.history?.replaceState) return;
+      const url = new URL(window.location.href);
+      if (page === 1) url.searchParams.delete(queryKey);
+      else url.searchParams.set(queryKey, String(page));
+      window.history.replaceState({}, '', `${url.pathname}${url.search}${url.hash}`);
+    };
+
+    const renderPage = (page, shouldScroll = false) => {
+      currentPage = Math.min(Math.max(page, 1), totalPages);
+      const firstStory = (currentPage - 1) * storiesPerPage;
+      const lastStory = firstStory + storiesPerPage;
+
+      stories.forEach((story, index) => {
+        story.hidden = index < firstStory || index >= lastStory;
+      });
+
+      const pageButtons = Array.from({ length: totalPages }, (_, index) => {
+        const pageNumber = index + 1;
+        return `<button type="button" class="patient-page-btn${pageNumber === currentPage ? ' active' : ''}" data-patient-page="${pageNumber}" aria-label="Trang ${pageNumber}"${pageNumber === currentPage ? ' aria-current="page"' : ''}>${pageNumber}</button>`;
+      }).join('');
+
+      pagination.innerHTML = `
+        <button type="button" class="patient-page-btn patient-page-arrow" data-patient-page="${currentPage - 1}" aria-label="Trang trước"${currentPage === 1 ? ' disabled' : ''}><i class="fa-solid fa-chevron-left"></i></button>
+        ${pageButtons}
+        <button type="button" class="patient-page-btn patient-page-arrow" data-patient-page="${currentPage + 1}" aria-label="Trang sau"${currentPage === totalPages ? ' disabled' : ''}><i class="fa-solid fa-chevron-right"></i></button>`;
+
+      updateUrl(currentPage);
+
+      if (shouldScroll) {
+        const sectionHeading = grid.closest('section')?.querySelector('.section-header') || grid;
+        sectionHeading.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    };
+
+    pagination.addEventListener('click', event => {
+      const button = event.target.closest('[data-patient-page]');
+      if (!button || button.disabled) return;
+      renderPage(Number.parseInt(button.dataset.patientPage, 10), true);
+    });
+
+    renderPage(currentPage);
+  });
 }
 
 /* ==========================================================================
@@ -295,6 +362,7 @@ function initHeroSlider() {
     });
     diseaseTabs.forEach((tab, i) => {
       tab.classList.toggle('active', i === index);
+      tab.setAttribute('aria-pressed', String(i === index));
     });
     currentIndex = index;
   };
