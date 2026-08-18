@@ -463,8 +463,8 @@ p:last-child {
   display: flex;
   align-items: center;
   gap: 4px;
-  padding: 8px 10px;
-  font-size: 0.88rem;
+  padding: 8px 8px;
+  font-size: 0.84rem;
   font-weight: 600;
   color: var(--text-main);
   border-radius: var(--radius-sm);
