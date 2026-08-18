@@ -74,6 +74,37 @@
     });
   };
 
+  const scrollToSearchTarget = function () {
+    const targetText = new URLSearchParams(location.search).get('searchTarget');
+    if (!targetText) return;
+
+    const normalizedTarget = normalize(targetText);
+    const candidates = Array.from(document.querySelectorAll('main h1, main h2, main h3, main h4, main p, main li, section h1, section h2, section h3, section h4, section p, section li'));
+    const target = candidates.find(function (element) {
+      return normalize(element.textContent.replace(/\s+/g, ' ')).includes(normalizedTarget);
+    });
+
+    if (!target) return;
+
+    setTimeout(function () {
+      target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      const previousBackground = target.style.backgroundColor;
+      const previousOutline = target.style.outline;
+      const previousRadius = target.style.borderRadius;
+      target.style.backgroundColor = 'rgba(198, 154, 57, 0.2)';
+      target.style.outline = '3px solid rgba(198, 154, 57, 0.38)';
+      target.style.borderRadius = '6px';
+
+      setTimeout(function () {
+        target.style.backgroundColor = previousBackground;
+        target.style.outline = previousOutline;
+        target.style.borderRadius = previousRadius;
+      }, 3500);
+    }, 250);
+  };
+
+  scrollToSearchTarget();
+
   let fullTextIndexPromise;
   const buildFullTextIndex = function () {
     if (fullTextIndexPromise) return fullTextIndexPromise;
@@ -98,12 +129,12 @@
           const sectionHeading = nearestSection?.querySelector('h1, h2, h3, h4')?.textContent.replace(/\s+/g, ' ').trim();
           const title = isHeading ? text : (sectionHeading || page.name);
           const snippet = text.length > 150 ? text.slice(0, 147) + '...' : text;
-          const anchor = element.id || nearestSection?.id || '';
+          const targetText = text.slice(0, 120);
 
           return {
             title: title,
             type: page.name,
-            link: page.url + (anchor ? '#' + encodeURIComponent(anchor) : ''),
+            link: page.url + '?searchTarget=' + encodeURIComponent(targetText),
             keywords: text,
             snippet: isHeading ? '' : snippet,
             order: index
