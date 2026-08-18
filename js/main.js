@@ -508,7 +508,7 @@ function initSearch() {
     const customSearchables = customPosts.map(p => ({
       title: p.title,
       type: `Tin tức - ${p.category}`,
-      link: `/bai-viet/${toArticleSlug(p.title)}`
+      link: `/bai-viet/${toArticleSlug(p.title)}/`
     }));
 
     const allSearchable = [...defaultItems, ...customSearchables];
@@ -1105,7 +1105,7 @@ function initNewsSystem() {
     if (!path || /^(https?:|data:|blob:|\/)/.test(path)) return path;
     return `/${path.replace(/^\.\//, '')}`;
   };
-  const articleUrl = article => `/bai-viet/${toArticleSlug(article.title)}`;
+  const articleUrl = article => `/bai-viet/${toArticleSlug(article.title)}/`;
   const isPatientStory = article => {
     const category = (article.category || '').toLowerCase();
     const categorySlug = (article.categorySlug || '').toLowerCase();

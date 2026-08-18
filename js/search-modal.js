@@ -214,7 +214,7 @@
           return {
             title: post.title,
             type: 'Tin tức - ' + (post.category || 'Bài viết'),
-            link: '/bai-viet/' + articleSlug(post.title),
+            link: '/bai-viet/' + articleSlug(post.title) + '/',
             keywords: [post.category, post.summary].filter(Boolean).join(' ')
           };
         });
