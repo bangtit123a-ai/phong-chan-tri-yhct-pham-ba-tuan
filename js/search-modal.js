@@ -79,7 +79,7 @@
     if (!targetText) return;
 
     const normalizedTarget = normalize(targetText);
-    const candidates = Array.from(document.querySelectorAll('main h1, main h2, main h3, main h4, main p, main li, section h1, section h2, section h3, section h4, section p, section li'));
+    const candidates = Array.from(document.querySelectorAll('main h1, main h2, main h3, main h4, main h5, main h6, main p, main li, main td, main th, main blockquote, main figcaption, main label, main .section-badge, main .doctor-role, main .news-cat, section h1, section h2, section h3, section h4, section h5, section h6, section p, section li, section td, section th, section blockquote, section figcaption, section label, section .section-badge, section .doctor-role, section .news-cat'));
     const target = candidates.find(function (element) {
       return normalize(element.textContent.replace(/\s+/g, ' ')).includes(normalizedTarget);
     });
@@ -120,11 +120,11 @@
           element.remove();
         });
 
-        return Array.from(parsed.querySelectorAll('h1, h2, h3, h4, p, li')).map(function (element, index) {
+        return Array.from(parsed.querySelectorAll('h1, h2, h3, h4, h5, h6, p, li, td, th, blockquote, figcaption, label, .section-badge, .doctor-role, .news-cat')).map(function (element, index) {
           const text = element.textContent.replace(/\s+/g, ' ').trim();
           if (text.length < 2) return null;
 
-          const isHeading = /^H[1-4]$/.test(element.tagName);
+          const isHeading = /^H[1-6]$/.test(element.tagName);
           const nearestSection = element.closest('section, article');
           const sectionHeading = nearestSection?.querySelector('h1, h2, h3, h4')?.textContent.replace(/\s+/g, ' ').trim();
           const title = isHeading ? text : (sectionHeading || page.name);
@@ -199,14 +199,14 @@
         if (seen.has(key)) return false;
         seen.add(key);
         return true;
-      }).slice(0, 20);
+      });
 
       if (!matches.length) {
         results.innerHTML = '<p class="text-center" style="color: #888; padding: 20px;">Không tìm thấy kết quả phù hợp. Vui lòng thử từ khóa khác.</p>';
         return;
       }
 
-      results.innerHTML = matches.map(function (item) {
+      results.innerHTML = `<p style="position:sticky;top:0;z-index:1;margin:0;padding:9px 14px;background:#F8FAFC;border-bottom:1px solid #E2E8F0;color:#64748B;font-size:.78rem;font-weight:600;">Tìm thấy ${matches.length} kết quả phù hợp</p>` + matches.map(function (item) {
         return `
           <a href="${escapeHtml(item.link)}" class="search-result-item" style="display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:1px solid #EEE;color:#1E293B;">
             <div>
