@@ -44,6 +44,20 @@
     { title: 'Đặt lịch khám', type: 'Đăng ký khám', link: '/index.html', keywords: 'dat lich đăng ký khám hẹn khám tư vấn hotline' }
   ];
 
+  const sitePages = [
+    { url: '/index.html', name: 'Trang chủ' },
+    { url: '/pages/gioi-thieu.html', name: 'Giới thiệu' },
+    { url: '/pages/dich-vu.html', name: 'Chuyên khoa' },
+    { url: '/pages/duoc-lieu.html', name: 'Dược liệu' },
+    { url: '/pages/cam-nang.html', name: 'Cẩm nang' },
+    { url: '/pages/phan-hoi.html', name: 'Phản hồi người bệnh' },
+    { url: '/pages/tin-tuc.html', name: 'Tin tức' },
+    { url: '/pages/chi-tiet-tin-tuc.html', name: 'Bài viết' },
+    { url: '/pages/doi-ngu-bac-si.html', name: 'Đội ngũ bác sĩ' },
+    { url: '/pages/lien-he.html', name: 'Liên hệ' },
+    { url: '/pages/tuyen-dung.html', name: 'Tuyển dụng' }
+  ];
+
   const normalize = function (value) {
     return String(value || '')
       .normalize('NFD')
@@ -60,11 +74,63 @@
     });
   };
 
+  let fullTextIndexPromise;
+  const buildFullTextIndex = function () {
+    if (fullTextIndexPromise) return fullTextIndexPromise;
+
+    fullTextIndexPromise = Promise.all(sitePages.map(async function (page) {
+      try {
+        const response = await fetch(page.url);
+        if (!response.ok) return [];
+
+        const html = await response.text();
+        const parsed = new DOMParser().parseFromString(html, 'text/html');
+        parsed.querySelectorAll('script, style, header, footer, nav, .modal-overlay, .floating-actions').forEach(function (element) {
+          element.remove();
+        });
+
+        return Array.from(parsed.querySelectorAll('h1, h2, h3, h4, p, li')).map(function (element, index) {
+          const text = element.textContent.replace(/\s+/g, ' ').trim();
+          if (text.length < 2) return null;
+
+          const isHeading = /^H[1-4]$/.test(element.tagName);
+          const nearestSection = element.closest('section, article');
+          const sectionHeading = nearestSection?.querySelector('h1, h2, h3, h4')?.textContent.replace(/\s+/g, ' ').trim();
+          const title = isHeading ? text : (sectionHeading || page.name);
+          const snippet = text.length > 150 ? text.slice(0, 147) + '...' : text;
+          const anchor = element.id || nearestSection?.id || '';
+
+          return {
+            title: title,
+            type: page.name,
+            link: page.url + (anchor ? '#' + encodeURIComponent(anchor) : ''),
+            keywords: text,
+            snippet: isHeading ? '' : snippet,
+            order: index
+          };
+        }).filter(Boolean);
+      } catch (error) {
+        return [];
+      }
+    })).then(function (pageEntries) {
+      return pageEntries.flat();
+    });
+
+    return fullTextIndexPromise;
+  };
+
+  // Chuẩn bị chỉ mục sớm để lần tìm kiếm đầu tiên phản hồi nhanh hơn.
+  if ('requestIdleCallback' in window) {
+    window.requestIdleCallback(buildFullTextIndex);
+  } else {
+    setTimeout(buildFullTextIndex, 500);
+  }
+
   document.addEventListener('input', function (event) {
     if (event.target.id !== 'globalSearchInput') return;
 
     const query = normalize(event.target.value);
-    setTimeout(function () {
+    setTimeout(async function () {
       const results = document.getElementById('globalSearchResults');
       if (!results) return;
 
@@ -87,9 +153,22 @@
         customPosts = [];
       }
 
-      const matches = searchItems.concat(customPosts).filter(function (item) {
+      const fullTextItems = await buildFullTextIndex();
+      if (normalize(document.getElementById('globalSearchInput')?.value) !== query) return;
+
+      const seen = new Set();
+      const matches = searchItems.concat(customPosts, fullTextItems).filter(function (item) {
         return normalize([item.title, item.type, item.keywords].join(' ')).includes(query);
-      }).slice(0, 12);
+      }).sort(function (first, second) {
+        const firstTitleMatch = normalize(first.title).includes(query) ? 1 : 0;
+        const secondTitleMatch = normalize(second.title).includes(query) ? 1 : 0;
+        return secondTitleMatch - firstTitleMatch;
+      }).filter(function (item) {
+        const key = item.link + '|' + item.title;
+        if (seen.has(key)) return false;
+        seen.add(key);
+        return true;
+      }).slice(0, 20);
 
       if (!matches.length) {
         results.innerHTML = '<p class="text-center" style="color: #888; padding: 20px;">Không tìm thấy kết quả phù hợp. Vui lòng thử từ khóa khác.</p>';
@@ -102,6 +181,7 @@
             <div>
               <strong style="color:#0D4E3A;font-size:.92rem;">${escapeHtml(item.title)}</strong>
               <span style="display:block;font-size:.76rem;color:#64748B;">Phân loại: ${escapeHtml(item.type)}</span>
+              ${item.snippet ? `<span style="display:block;margin-top:3px;font-size:.76rem;color:#64748B;">${escapeHtml(item.snippet)}</span>` : ''}
             </div>
             <i class="fa-solid fa-chevron-right" style="color:#C69A39;font-size:.8rem;"></i>
           </a>`;
