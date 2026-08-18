@@ -1840,6 +1840,21 @@ p:last-child {
   border-color: var(--gold);
 }
 
+.patient-story-compact-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  align-items: start;
+}
+
+@media (max-width: 1200px) {
+  .patient-story-compact-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 640px) {
+  .patient-story-compact-grid { grid-template-columns: 1fr; }
+}
+
 .video-embed-wrapper {
   position: relative;
   padding-bottom: 56.25%;
