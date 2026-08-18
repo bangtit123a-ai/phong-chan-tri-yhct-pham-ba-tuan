@@ -96,12 +96,12 @@
             <span class="section-badge">Gửi Hồ Sơ</span>
             <h2 style="color:var(--primary-dark);margin:10px 0 8px">Đăng ký ứng tuyển</h2>
             <p style="color:var(--text-muted);font-size:.9rem;margin-bottom:22px;line-height:1.6">Vui lòng để lại thông tin. Phòng khám sẽ liên hệ trao đổi và hướng dẫn bổ sung hồ sơ.</p>
-            <form onsubmit="event.preventDefault();showToast('Cảm ơn bạn đã ứng tuyển! Phòng khám sẽ sớm liên hệ.', 'success');this.reset();">
-              <div class="form-group" style="margin-bottom:15px"><label>Họ và tên *</label><input class="form-control" name="fullname" type="text" placeholder="Nguyễn Văn A" required></div>
-              <div class="form-group" style="margin-bottom:15px"><label>Số điện thoại *</label><input class="form-control" name="phone" type="tel" placeholder="09xxxxxxxx" required></div>
-              <div class="form-group" style="margin-bottom:15px"><label>Email</label><input class="form-control" name="email" type="email" placeholder="email@example.com"></div>
-              <div class="form-group" style="margin-bottom:15px"><label>Vị trí ứng tuyển *</label><select class="form-control" name="position" required><option value="">Chọn vị trí</option><option>Bác sĩ Y học cổ truyền</option><option>Y sĩ Y học cổ truyền</option></select></div>
-              <div class="form-group" style="margin-bottom:20px"><label>Kinh nghiệm / Lời giới thiệu</label><textarea class="form-control" name="experience" rows="5" placeholder="Chia sẻ ngắn gọn về bằng cấp, chứng chỉ và kinh nghiệm của bạn..."></textarea></div>
+            <form id="recruitmentForm">
+              <div class="form-group" style="margin-bottom:15px"><label for="recruitmentFullname">Họ và tên *</label><input class="form-control" id="recruitmentFullname" name="fullname" type="text" autocomplete="name" maxlength="100" placeholder="Nguyễn Văn A" required></div>
+              <div class="form-group" style="margin-bottom:15px"><label for="recruitmentPhone">Số điện thoại *</label><input class="form-control" id="recruitmentPhone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="20" placeholder="09xxxxxxxx" required></div>
+              <div class="form-group" style="margin-bottom:15px"><label for="recruitmentEmail">Email</label><input class="form-control" id="recruitmentEmail" name="email" type="email" autocomplete="email" maxlength="160" placeholder="email@example.com"></div>
+              <div class="form-group" style="margin-bottom:15px"><label for="recruitmentPosition">Vị trí ứng tuyển *</label><select class="form-control" id="recruitmentPosition" name="position" required><option value="" disabled selected>Chọn vị trí</option><option>Bác sĩ Y học cổ truyền</option><option>Y sĩ Y học cổ truyền</option></select></div>
+              <div class="form-group" style="margin-bottom:20px"><label for="recruitmentExperience">Kinh nghiệm / Lời giới thiệu</label><textarea class="form-control" id="recruitmentExperience" name="experience" rows="5" maxlength="2200" placeholder="Chia sẻ ngắn gọn về bằng cấp, chứng chỉ và kinh nghiệm của bạn..."></textarea></div>
               <button type="submit" class="btn btn-gold btn-lg" style="width:100%"><i class="fa-solid fa-paper-plane"></i> Gửi Thông Tin Ứng Tuyển</button>
             </form>
             <div style="margin-top:20px;padding-top:18px;border-top:1px solid var(--border-color);font-size:.88rem;color:#475569;line-height:1.7">
@@ -126,6 +126,6 @@
   </footer>
   <div class="toast-container" id="toastContainer"></div>
 <script src="../js/search-modal.js?v=20260818-7"></script>
-  <script src="../js/main.js?v=20260818-9"></script>
+  <script src="../js/main.js?v=20260818-10"></script>
 </body>
 </html>

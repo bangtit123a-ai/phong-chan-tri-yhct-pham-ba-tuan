@@ -12,6 +12,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initFloatingActions();
   initModals();
   initBookingForms();
+  initRecruitmentForm();
   initPatientLookup();
   initSearch();
   initScrollTop();
@@ -728,7 +729,113 @@ function initBookingForms() {
 }
 
 /* ==========================================================================
-   7. PATIENT RECORD LOOKUP
+   7. RECRUITMENT FORM
+   ========================================================================== */
+function initRecruitmentForm() {
+  const form = document.getElementById('recruitmentForm');
+  if (!form) return;
+
+  if (!form.elements.website) {
+    const honeypot = document.createElement('input');
+    honeypot.type = 'text';
+    honeypot.name = 'website';
+    honeypot.tabIndex = -1;
+    honeypot.autocomplete = 'off';
+    honeypot.setAttribute('aria-hidden', 'true');
+    honeypot.style.position = 'absolute';
+    honeypot.style.left = '-10000px';
+    honeypot.style.width = '1px';
+    honeypot.style.height = '1px';
+    form.appendChild(honeypot);
+  }
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (form.dataset.submitting === 'true') return;
+
+    const formData = new FormData(form);
+    const data = Object.fromEntries(formData.entries());
+    const fullname = String(data.fullname || '').trim();
+    const phone = String(data.phone || '').trim();
+    const position = String(data.position || '').trim();
+
+    if (!fullname || !phone || !position) {
+      showToast('Vui lòng điền đầy đủ họ tên, số điện thoại và vị trí ứng tuyển.', 'error');
+      return;
+    }
+
+    const normalizedPhone = phone.replace(/[\s().-]/g, '');
+    if (!/^(?:\+?84|0)(?:3|5|7|8|9)\d{8}$/.test(normalizedPhone)) {
+      showToast('Số điện thoại không hợp lệ. Vui lòng kiểm tra lại!', 'error');
+      form.elements.phone?.focus();
+      return;
+    }
+
+    const payload = {
+      fullname,
+      phone,
+      email: String(data.email || '').trim(),
+      position,
+      experience: String(data.experience || '').trim(),
+      website: String(data.website || '')
+    };
+
+    const submitButton = form.querySelector('button[type="submit"]');
+    const originalButtonContent = submitButton?.innerHTML || '';
+    const controller = new AbortController();
+    const requestTimeout = window.setTimeout(() => controller.abort(), 15000);
+
+    form.dataset.submitting = 'true';
+    if (submitButton) {
+      submitButton.disabled = true;
+      submitButton.setAttribute('aria-busy', 'true');
+      submitButton.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Đang gửi thông tin...';
+    }
+
+    try {
+      const response = await fetch('/api/recruitment', {
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json'
+        },
+        body: JSON.stringify(payload),
+        signal: controller.signal
+      });
+      const result = await response.json().catch(() => ({}));
+
+      if (!response.ok || !result.ok || !result.applicationId) {
+        throw new Error('RECRUITMENT_DELIVERY_FAILED');
+      }
+
+      showToast(
+        `Gửi thông tin ứng tuyển thành công! Mã hồ sơ: ${result.applicationId}. Phòng khám sẽ sớm liên hệ với bạn.`,
+        'success',
+        7000
+      );
+      form.reset();
+    } catch {
+      showToast(
+        'Chưa gửi được thông tin ứng tuyển. Vui lòng thử lại hoặc gọi hotline 0865.666.261.',
+        'error',
+        7000
+      );
+    } finally {
+      window.clearTimeout(requestTimeout);
+      delete form.dataset.submitting;
+
+      if (submitButton) {
+        submitButton.disabled = false;
+        submitButton.removeAttribute('aria-busy');
+        submitButton.innerHTML = originalButtonContent;
+      }
+    }
+  });
+}
+
+/* ==========================================================================
+   8. PATIENT RECORD LOOKUP
    ========================================================================== */
 function initPatientLookup() {
   const lookupForm = document.getElementById('patientLookupForm');
