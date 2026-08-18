@@ -90,7 +90,9 @@
     if (!targetText) return;
 
     const normalizedTarget = normalize(targetText);
-    const candidates = Array.from(document.querySelectorAll('main h1, main h2, main h3, main h4, main h5, main h6, main p, main li, main td, main th, main blockquote, main figcaption, main label, main .section-badge, main .doctor-role, main .news-cat, section h1, section h2, section h3, section h4, section h5, section h6, section p, section li, section td, section th, section blockquote, section figcaption, section label, section .section-badge, section .doctor-role, section .news-cat'));
+    const candidates = Array.from(document.querySelectorAll('h1, h2, h3, h4, h5, h6, p, li, td, th, blockquote, figcaption, label, a, button, span, .section-badge, .doctor-role, .news-cat')).filter(function (element) {
+      return !element.closest('.modal-overlay, .floating-actions');
+    });
     const target = candidates.find(function (element) {
       return normalize(element.textContent.replace(/\s+/g, ' ')).includes(normalizedTarget);
     });
@@ -127,11 +129,15 @@
 
         const html = await response.text();
         const parsed = new DOMParser().parseFromString(html, 'text/html');
-        parsed.querySelectorAll('script, style, header, footer, nav, .modal-overlay, .floating-actions').forEach(function (element) {
+        parsed.querySelectorAll('script, style, .modal-overlay, .floating-actions').forEach(function (element) {
           element.remove();
         });
 
-        return Array.from(parsed.querySelectorAll('h1, h2, h3, h4, h5, h6, p, li, td, th, blockquote, figcaption, label, .section-badge, .doctor-role, .news-cat')).map(function (element, index) {
+        const contentEntries = Array.from(parsed.querySelectorAll('h1, h2, h3, h4, h5, h6, p, li, td, th, blockquote, figcaption, label, a, button, span, .section-badge, .doctor-role, .news-cat')).filter(function (element) {
+          return !Array.from(element.children).some(function (child) {
+            return child.textContent.replace(/\s+/g, ' ').trim().length > 1;
+          });
+        }).map(function (element, index) {
           const text = element.textContent.replace(/\s+/g, ' ').trim();
           if (text.length < 2) return null;
 
@@ -151,6 +157,21 @@
             order: index
           };
         }).filter(Boolean);
+
+        const pageTitle = parsed.title.trim();
+        const pageDescription = parsed.querySelector('meta[name="description"]')?.content?.trim() || '';
+        const metadataEntries = [
+          pageTitle ? { title: pageTitle, type: page.name + ' — Tiêu đề trang', link: page.url, keywords: pageTitle, snippet: '', order: -2 } : null,
+          pageDescription ? { title: page.name, type: page.name + ' — Mô tả trang', link: page.url, keywords: pageDescription, snippet: pageDescription, order: -1 } : null
+        ].filter(Boolean);
+
+        const imageEntries = Array.from(parsed.querySelectorAll('img[alt]')).map(function (image, index) {
+          const alt = image.alt.replace(/\s+/g, ' ').trim();
+          if (alt.length < 2) return null;
+          return { title: alt, type: page.name + ' — Hình ảnh', link: page.url, keywords: alt, snippet: '', order: contentEntries.length + index };
+        }).filter(Boolean);
+
+        return metadataEntries.concat(contentEntries, imageEntries);
       } catch (error) {
         return [];
       }
