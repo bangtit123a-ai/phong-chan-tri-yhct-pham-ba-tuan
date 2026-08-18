@@ -380,11 +380,11 @@ p:last-child {
   justify-content: space-between;
   height: 100%;
   flex-wrap: nowrap;
-  gap: 14px;
+  gap: 8px;
 }
 
 .site-header .header-inner {
-  max-width: 1720px;
+  max-width: 100%;
   padding-left: 20px;
   padding-right: 20px;
 }
@@ -446,7 +446,7 @@ p:last-child {
 .nav-menu {
   display: flex;
   align-items: center;
-  gap: 2px;
+  gap: 0;
   flex-wrap: nowrap;
   white-space: nowrap;
   flex: 1;
@@ -462,15 +462,15 @@ p:last-child {
 .nav-link {
   display: flex;
   align-items: center;
-  gap: 4px;
-  padding: 8px 8px;
-  font-size: 0.84rem;
+  gap: 3px;
+  padding: 8px 6px;
+  font-size: 0.8rem;
   font-weight: 600;
   color: var(--text-main);
   border-radius: var(--radius-sm);
   transition: all var(--transition-fast);
   white-space: nowrap;
-  word-spacing: 0.5px;
+  word-spacing: 0;
 }
 
 .nav-link i.fa-chevron-down {
