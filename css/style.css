@@ -1887,27 +1887,33 @@ p:last-child {
 /* 4 Video Youtube Testimonials Grid */
 .video-testimonials-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 22px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  width: 100%;
+  max-width: 1088px;
+  margin-inline: auto;
 }
 
-@media (max-width: 1200px) {
+@media (max-width: 900px) {
   .video-testimonials-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 700px;
   }
 }
 
 @media (max-width: 640px) {
   .video-testimonials-grid {
     grid-template-columns: 1fr;
+    gap: 12px;
+    max-width: 320px;
   }
 }
 
 .video-testimonial-card {
   background: #FFFFFF;
-  border-radius: var(--radius-lg);
+  border-radius: 14px;
   overflow: hidden;
-  box-shadow: var(--shadow-md);
+  box-shadow: var(--shadow-sm);
   border: 1px solid var(--border-color);
   transition: all var(--transition-normal);
   display: flex;
@@ -1922,9 +1928,137 @@ p:last-child {
 
 .patient-story-compact-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 18px;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 260px));
+  justify-content: center;
+  gap: 14px;
   align-items: start;
+  width: 100%;
+  max-width: 1088px;
+  margin-inline: auto;
+}
+
+.patient-story-card {
+  width: 100%;
+  min-width: 0;
+  background: #FFFFFF;
+  border: 1px solid var(--border-color);
+  border-left: 4px solid var(--primary);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.patient-story-media {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  text-align: center;
+  color: var(--primary);
+  background: linear-gradient(135deg, #E8F2EE 0%, #F7F3E8 100%);
+}
+
+.patient-story-video-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #FFFFFF;
+  box-shadow: var(--shadow-sm);
+  color: #C69A39;
+  font-size: 1.15rem;
+}
+
+.patient-story-media strong {
+  font-size: 0.8rem;
+}
+
+.patient-story-media-note {
+  color: var(--text-muted);
+  font-size: 0.68rem;
+}
+
+.patient-story-body {
+  padding: 14px;
+}
+
+.patient-story-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 11px;
+  flex-wrap: wrap;
+}
+
+.patient-story-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: #E0EFEA;
+  color: var(--primary);
+  font-size: 0.95rem;
+}
+
+.patient-story-heading {
+  min-width: 0;
+  flex: 1;
+}
+
+.patient-story-name {
+  margin: 0 0 4px;
+  color: var(--primary-dark);
+  font-size: 0.92rem;
+  line-height: 1.35;
+}
+
+.patient-story-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 7px;
+  border-radius: 10px;
+  background: #E0EFEA;
+  color: var(--primary);
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+.patient-story-text {
+  margin: 0 0 11px;
+  color: #334155;
+  font-size: 0.8rem;
+  font-style: normal;
+  line-height: 1.55;
+}
+
+.patient-story-text:last-child {
+  margin-bottom: 0;
+}
+
+.patient-story-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 7px;
+  flex-wrap: wrap;
+  padding-top: 10px;
+  border-top: 1px dashed var(--border-color);
+  color: var(--text-muted);
+  font-size: 0.68rem;
+}
+
+.patient-story-meta .fa-circle-check {
+  color: var(--primary);
 }
 
 .patient-pagination {
@@ -1976,12 +2110,31 @@ p:last-child {
   color: var(--primary);
 }
 
-@media (max-width: 1200px) {
-  .patient-story-compact-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 900px) {
+  .patient-story-compact-grid {
+    grid-template-columns: repeat(2, minmax(230px, 260px));
+    max-width: 700px;
+  }
 }
 
 @media (max-width: 640px) {
-  .patient-story-compact-grid { grid-template-columns: 1fr; }
+  .patient-story-compact-grid {
+    grid-template-columns: minmax(0, 320px);
+    gap: 12px;
+    max-width: 320px;
+  }
+
+  .patient-story-body {
+    padding: 12px;
+  }
+
+  .patient-story-name {
+    font-size: 0.88rem;
+  }
+
+  .patient-story-text {
+    font-size: 0.76rem;
+  }
 }
 
 .video-embed-wrapper {
@@ -2002,7 +2155,7 @@ p:last-child {
 }
 
 .video-card-body {
-  padding: 16px;
+  padding: 12px;
   display: flex;
   flex-direction: column;
   flex: 1;
@@ -2012,11 +2165,11 @@ p:last-child {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 0.74rem;
+  font-size: 0.68rem;
   font-weight: 700;
-  padding: 4px 10px;
+  padding: 3px 8px;
   border-radius: 20px;
-  margin-bottom: 10px;
+  margin-bottom: 7px;
   width: fit-content;
 }
 
@@ -2027,17 +2180,17 @@ p:last-child {
 
 .video-card-body h4 {
   font-family: var(--font-sans);
-  font-size: 0.95rem;
+  font-size: 0.84rem;
   font-weight: 700;
   color: var(--primary-dark);
-  margin-bottom: 6px;
+  margin-bottom: 4px;
   line-height: 1.35;
 }
 
 .video-card-body p {
-  font-size: 0.82rem;
+  font-size: 0.75rem;
   color: var(--text-muted);
-  line-height: 1.5;
+  line-height: 1.45;
   margin: 0;
   flex: 1;
 }

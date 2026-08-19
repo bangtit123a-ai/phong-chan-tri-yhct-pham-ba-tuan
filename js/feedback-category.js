@@ -52,9 +52,15 @@
     <section class="section-padding" style="background:var(--bg-page);">
       <div class="container"><div class="section-header"><span class="section-badge">Chia sẻ người bệnh</span><h2 class="section-title">Câu Chuyện Thực Tế</h2></div>
         <div class="patient-story-compact-grid">${category.stories.map(story => `
-          <article style="background:#fff;border-radius:var(--radius-lg);overflow:hidden;border:1px solid var(--border-color);box-shadow:var(--shadow-md);border-left:5px solid var(--primary);">
-            ${story.videoPending ? `<div style="aspect-ratio:16/9;background:linear-gradient(135deg,#E8F2EE,#F7F3E8);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:14px;"><span style="width:52px;height:52px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:#fff;color:#C69A39;font-size:1.35rem;"><i class="fa-brands fa-youtube"></i></span><strong>Video phản hồi sẽ được cập nhật</strong></div>` : ''}
-            <div style="padding:18px;"><h3 style="font-size:1.05rem;margin-bottom:8px;">${story.name}</h3><span style="font-size:.75rem;color:var(--primary);font-weight:700;background:#E0EFEA;padding:4px 8px;border-radius:12px;display:inline-block;margin-bottom:12px;">${story.label}</span><p style="font-size:.88rem;line-height:1.7;color:#334155;margin:0;">“${story.text}”</p></div>
+          <article class="patient-story-card">
+            ${story.videoPending ? `<div class="patient-story-media"><span class="patient-story-video-icon"><i class="fa-brands fa-youtube"></i></span><strong>Video phản hồi sẽ được cập nhật</strong><span class="patient-story-media-note">Khung video YouTube của người bệnh</span></div>` : ''}
+            <div class="patient-story-body">
+              <div class="patient-story-head">
+                <div class="patient-story-avatar"><i class="fa-solid fa-person-walking"></i></div>
+                <div class="patient-story-heading"><h3 class="patient-story-name">${story.name}</h3><span class="patient-story-tag"><i class="fa-solid ${category.icon}"></i> ${story.label}</span></div>
+              </div>
+              <p class="patient-story-text">“${story.text}”</p>
+            </div>
           </article>`).join('')}
         </div>
       </div>

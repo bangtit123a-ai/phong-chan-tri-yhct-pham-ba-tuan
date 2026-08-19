@@ -4,6 +4,7 @@
  */
 
 document.addEventListener('DOMContentLoaded', () => {
+  syncSiteChrome();
   initFeedbackMenu();
   initHeader();
   initHeroSlider();
@@ -21,6 +22,193 @@ document.addEventListener('DOMContentLoaded', () => {
   initPatientStoryPagination();
   initClickableNewsCards();
 });
+
+/**
+ * Keeps the shared top bar, header and footer identical across every real page.
+ * The doctor-team HTML file is only an immediate redirect, so rendering a full
+ * site shell there would cause a visible flash before navigation completes.
+ */
+function syncSiteChrome() {
+  const pathname = window.location.pathname.replace(/\/{2,}/g, '/').toLowerCase();
+  const normalizedPath = pathname === '/' ? '/' : pathname.replace(/\/+$/, '');
+  const pageName = (normalizedPath.split('/').pop() || 'index').replace(/\.html$/, '');
+  if (pageName === 'doi-ngu-bac-si') return;
+
+  const isArticlePage = normalizedPath.includes('/bai-viet/') || pageName === 'chi-tiet-tin-tuc';
+  let activeSection = '';
+
+  if (normalizedPath === '/' || pageName === 'index') activeSection = 'home';
+  else if (pageName === 'gioi-thieu' || pageName === 'duoc-lieu') activeSection = 'about';
+  else if (pageName === 'dich-vu') activeSection = 'services';
+  else if (pageName === 'cam-nang') activeSection = 'guide';
+  else if (pageName === 'phan-hoi' || pageName.startsWith('phan-hoi-')) activeSection = 'feedback';
+  else if (pageName === 'tin-tuc') activeSection = 'news';
+  else if (pageName === 'lien-he') activeSection = 'contact';
+  else if (pageName === 'tuyen-dung') activeSection = 'recruitment';
+
+  // Article type is resolved later from its data, then initNewsSystem marks the
+  // matching Guide / Feedback / News link through these stable IDs.
+  if (isArticlePage) activeSection = '';
+
+  const activeAttributes = section => activeSection === section
+    ? ' active" aria-current="page'
+    : '';
+  const hasBookingModal = Boolean(document.getElementById('bookingModal'));
+  const bookingAction = hasBookingModal
+    ? `<button type="button" class="btn btn-gold btn-sm" data-modal-target="bookingModal">
+        <i class="fa-solid fa-calendar-check" aria-hidden="true"></i><span>Đặt Lịch Khám</span>
+      </button>`
+    : `<a href="/#dat-lich" class="btn btn-gold btn-sm">
+        <i class="fa-solid fa-calendar-check" aria-hidden="true"></i><span>Đặt Lịch Khám</span>
+      </a>`;
+
+  const topBarHtml = `
+    <div class="top-bar">
+      <div class="container top-bar-inner">
+        <div class="top-bar-info">
+          <div class="top-bar-item"><i class="fa-solid fa-phone-volume" aria-hidden="true"></i><span>Hotline: <a href="tel:0865666261"><strong>0865.666.261</strong></a></span></div>
+          <div class="top-bar-item"><i class="fa-solid fa-location-dot" aria-hidden="true"></i><span>Địa chỉ: Xóm 3, Thôn Liên Hồng, xã Bách Thuận, Thái Bình</span></div>
+        </div>
+        <div class="top-bar-actions"><span style="font-size: 0.8rem; color: #D1E5DE;"><i class="fa-regular fa-clock" aria-hidden="true"></i> Khám chữa bệnh: 08:00 - 17:00 (Hàng ngày)</span></div>
+      </div>
+    </div>`;
+
+  const headerHtml = `
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="/" class="brand-logo" aria-label="Trang chủ Phòng Chẩn trị YHCT Phạm Bá Tuân">
+          <div class="logo-symbol"><img src="/images/logo-pham-ba-tuan.png" alt="Logo Phòng Chẩn trị YHCT Phạm Bá Tuân"></div>
+          <span class="logo-clinic-name"><span class="logo-clinic-name-top">Phòng Chẩn trị Y học cổ truyền</span><span class="logo-clinic-name-main">Phạm Bá Tuân</span></span>
+        </a>
+        <nav class="nav-menu" aria-label="Điều hướng chính">
+          <div class="nav-item"><a href="/" class="nav-link${activeAttributes('home')}">Trang Chủ</a></div>
+          <div class="nav-item">
+            <a href="/pages/gioi-thieu.html" class="nav-link${activeAttributes('about')}">Giới Thiệu <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></a>
+            <div class="dropdown-menu">
+              <a href="/pages/gioi-thieu.html" class="dropdown-link"><i class="fa-solid fa-landmark" aria-hidden="true"></i> Lịch Sử &amp; Tôn Chỉ Y Đức</a>
+              <a href="/pages/gioi-thieu.html#co-so-vat-chat" class="dropdown-link"><i class="fa-solid fa-hospital" aria-hidden="true"></i> Không Gian &amp; Cơ Sở Vật Chất</a>
+              <a href="/pages/gioi-thieu.html#doi-ngu-bac-si" class="dropdown-link"><i class="fa-solid fa-user-doctor" aria-hidden="true"></i> Đội Ngũ Bác Sĩ</a>
+              <a href="/pages/duoc-lieu.html" class="dropdown-link"><i class="fa-solid fa-leaf" aria-hidden="true"></i> Nguồn Dược Liệu YHCT</a>
+            </div>
+          </div>
+          <div class="nav-item">
+            <a href="/pages/dich-vu.html" class="nav-link${activeAttributes('services')}">Chuyên Khoa Điều Trị <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></a>
+            <div class="dropdown-menu">
+              <a href="/pages/dich-vu.html#suy-gian-tinh-mach" class="dropdown-link"><i class="fa-solid fa-heart-pulse" aria-hidden="true"></i> Suy Giãn Tĩnh Mạch</a>
+              <a href="/pages/dich-vu.html#hiem-muon" class="dropdown-link"><i class="fa-solid fa-baby" aria-hidden="true"></i> Hiếm Muộn Nữ Giới</a>
+              <a href="/pages/dich-vu.html#benh-ly-xuong-khop" class="dropdown-link"><i class="fa-solid fa-bone" aria-hidden="true"></i> Bệnh Lý Xương Khớp</a>
+              <a href="/pages/dich-vu.html#ho-tro-benh-u" class="dropdown-link"><i class="fa-solid fa-shield-virus" aria-hidden="true"></i> Hỗ Trợ Người Bệnh U</a>
+            </div>
+          </div>
+          <div class="nav-item"><a href="/pages/cam-nang.html" class="nav-link${activeAttributes('guide')}" id="articleGuideNav">Cẩm Nang Sức Khỏe</a></div>
+          <div class="nav-item">
+            <a href="/pages/phan-hoi.html" class="nav-link${activeAttributes('feedback')}" id="articleFeedbackNav">Phản Hồi Người Bệnh <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></a>
+            <div class="dropdown-menu">
+              <a href="/pages/phan-hoi-suy-gian-tinh-mach.html" class="dropdown-link"><i class="fa-solid fa-heart-pulse" aria-hidden="true"></i> Suy Giãn Tĩnh Mạch</a>
+              <a href="/pages/phan-hoi-hiem-muon.html" class="dropdown-link"><i class="fa-solid fa-baby" aria-hidden="true"></i> Hiếm Muộn Nữ Giới</a>
+              <a href="/pages/phan-hoi-xuong-khop.html" class="dropdown-link"><i class="fa-solid fa-bone" aria-hidden="true"></i> Cơ Xương Khớp</a>
+              <a href="/pages/phan-hoi-benh-u.html" class="dropdown-link"><i class="fa-solid fa-shield-virus" aria-hidden="true"></i> Hỗ Trợ Người Bệnh U</a>
+            </div>
+          </div>
+          <div class="nav-item"><a href="/pages/tin-tuc.html" class="nav-link${activeAttributes('news')}" id="articleNewsNav">Tin Tức &amp; Bài Viết</a></div>
+          <div class="nav-item"><a href="/pages/lien-he.html" class="nav-link${activeAttributes('contact')}">Liên Hệ</a></div>
+          <div class="nav-item"><a href="/pages/tuyen-dung.html" class="nav-link${activeAttributes('recruitment')}">Tuyển Dụng</a></div>
+        </nav>
+        <div class="header-actions">
+          <button type="button" class="search-toggle-btn" data-modal-target="searchModal" title="Tìm kiếm" aria-label="Tìm kiếm" aria-controls="searchModal" aria-haspopup="dialog"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></button>
+          ${bookingAction}
+          <button type="button" class="mobile-menu-toggle" aria-label="Mở menu" aria-expanded="false" aria-controls="mobileNavDrawer"><i class="fa-solid fa-bars" aria-hidden="true"></i></button>
+        </div>
+      </div>
+    </header>`;
+
+  const footerHtml = `
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-col footer-brand">
+            <div class="brand-logo" style="margin-bottom: 20px;">
+              <div class="logo-symbol" style="border-color: var(--gold);"><img src="/images/logo-pham-ba-tuan.png" alt="Logo Phòng Chẩn trị YHCT Phạm Bá Tuân"></div>
+              <span class="logo-clinic-name" style="color: #FFFFFF;"><span class="logo-clinic-name-top" style="color: #D1E5DE;">Phòng Chẩn trị Y học cổ truyền</span><span class="logo-clinic-name-main" style="color: #FFFFFF;">Phạm Bá Tuân</span></span>
+            </div>
+            <p>Phòng Chẩn Trị Y Học Cổ Truyền Phạm Bá Tuân là cơ sở khám chữa bệnh được Sở Y Tế cấp phép hoạt động chính thức. Nơi hội tụ các danh y đầu ngành, tận tâm gìn giữ và phát huy tinh hoa y học dân tộc vì sức khỏe cộng đồng.</p>
+            <div class="footer-contact-list">
+              <div class="footer-contact-item"><i class="fa-solid fa-location-dot" aria-hidden="true"></i><span><strong>Địa chỉ:</strong> <a href="https://maps.app.goo.gl/YcEXzSeFVz9KftD2A" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: underline;">Xóm 3, Thôn Liên Hồng, xã Bách Thuận, Thái Bình</a></span></div>
+              <div class="footer-contact-item"><i class="fa-solid fa-phone-volume" aria-hidden="true"></i><span><strong>Hotline 24/7:</strong> <a href="tel:0865666261">0865.666.261</a></span></div>
+              <div class="footer-contact-item"><i class="fa-solid fa-envelope" aria-hidden="true"></i><span><strong>Email:</strong> <a href="mailto:dongyphambatuan@gmail.com">dongyphambatuan@gmail.com</a></span></div>
+            </div>
+          </div>
+          <div class="footer-col">
+            <h4>4 Chuyên Khoa Điều Trị</h4>
+            <div class="footer-links">
+              <a href="/pages/dich-vu.html#suy-gian-tinh-mach"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i> Suy Giãn Tĩnh Mạch</a>
+              <a href="/pages/dich-vu.html#hiem-muon"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i> Hiếm Muộn Nữ Giới</a>
+              <a href="/pages/dich-vu.html#benh-ly-xuong-khop"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i> Bệnh Lý Xương Khớp &amp; Cột Sống</a>
+              <a href="/pages/dich-vu.html#ho-tro-benh-u"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i> Hỗ Trợ Người Bệnh U</a>
+              <a href="/pages/duoc-lieu.html"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i> Sắc Thuốc Thang Đóng Túi Tiệt Trùng</a>
+            </div>
+          </div>
+          <div class="footer-col">
+            <h4>Thông Tin Hữu Ích</h4>
+            <div class="footer-links">
+              <a href="/pages/gioi-thieu.html"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i> Về Ông Phạm Bá Tuân</a>
+              <a href="/#doi-ngu-bac-si"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i> Đội Ngũ Lương Y &amp; Thầy Thuốc</a>
+              <a href="/#quy-trinh"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i> Quy Trình Khám Tứ Chẩn</a>
+              <a href="/#bang-gia"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i> Bảng Giá Dịch Vụ Niêm Yết</a>
+              <a href="/pages/duoc-lieu.html"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i> Vườn Thảo Dược GACP-WHO</a>
+              <a href="/pages/cam-nang.html"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i> Cẩm Nang Phòng Bệnh</a>
+            </div>
+          </div>
+          <div class="footer-col">
+            <h4>Đăng Ký Nhận Bản Tin</h4>
+            <p style="color: #A2B9B1; font-size: 0.88rem;">Nhận các bài thuốc dưỡng sinh, kiến thức chăm sóc sức khỏe theo mùa từ các chuyên gia YHCT.</p>
+            <form class="newsletter-form" onsubmit="event.preventDefault(); showToast('Đăng ký nhận bản tin thành công!', 'success'); this.reset();">
+              <div class="newsletter-input-group"><input type="email" id="siteNewsletterEmail" aria-label="Địa chỉ email" placeholder="Nhập địa chỉ email của bạn..." autocomplete="email" required><button type="submit">Gửi</button></div>
+            </form>
+            <div class="social-links">
+              <a href="https://www.facebook.com/profile.php?id=61589364804475" target="_blank" rel="noopener noreferrer" class="social-btn" title="Facebook" aria-label="Facebook"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a>
+              <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" class="social-btn" title="YouTube" aria-label="YouTube"><i class="fa-brands fa-youtube" aria-hidden="true"></i></a>
+              <a href="https://zalo.me/0865666261" target="_blank" rel="noopener noreferrer" class="social-btn" title="Zalo" aria-label="Zalo"><i class="fa-solid fa-comment-dots" aria-hidden="true"></i></a>
+              <a href="#" class="social-btn" title="TikTok" aria-label="TikTok"><i class="fa-brands fa-tiktok" aria-hidden="true"></i></a>
+            </div>
+            <div style="margin-top: 24px; padding: 14px; background: rgba(255,255,255,0.05); border-radius: 8px; border: 1px solid rgba(255,255,255,0.1);"><span style="font-size: 0.8rem; color: var(--gold-light); font-weight: 700; display: block; margin-bottom: 4px;">GIỜ LÀM VIỆC:</span><span style="font-size: 0.85rem; color: #FFFFFF;">Thứ Hai - Chủ Nhật: 08:00 - 17:00</span></div>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <div>© 2026 <strong>Phòng Chẩn Trị YHCT Phạm Bá Tuân</strong>. Bản quyền thuộc về Hệ thống Y Học Cổ Truyền Phạm Bá Tuân.</div>
+          <div class="footer-bottom-links"><a href="/">Trang chủ</a><a href="/pages/gioi-thieu.html">Giới thiệu</a><a href="/pages/dich-vu.html">Chuyên khoa</a><a href="/pages/cam-nang.html">Cẩm nang</a><a href="/pages/phan-hoi.html">Phản hồi</a><a href="/pages/tin-tuc.html">Tin tức</a><a href="/pages/lien-he.html">Liên hệ</a></div>
+        </div>
+      </div>
+    </footer>`;
+
+  const elementFromHtml = html => {
+    const template = document.createElement('template');
+    template.innerHTML = html.trim();
+    return template.content.firstElementChild;
+  };
+
+  document.querySelectorAll('.mobile-nav-drawer, .mobile-drawer-overlay').forEach(element => element.remove());
+
+  const currentTopBar = document.querySelector('.top-bar');
+  const currentHeader = document.querySelector('.site-header');
+  const currentFooter = document.querySelector('.site-footer');
+  const syncedTopBar = elementFromHtml(topBarHtml);
+  const syncedHeader = elementFromHtml(headerHtml);
+  const syncedFooter = elementFromHtml(footerHtml);
+
+  if (currentTopBar) currentTopBar.replaceWith(syncedTopBar);
+  else document.body.prepend(syncedTopBar);
+
+  if (currentHeader) currentHeader.replaceWith(syncedHeader);
+  else syncedTopBar.insertAdjacentElement('afterend', syncedHeader);
+
+  if (currentFooter) currentFooter.replaceWith(syncedFooter);
+  else {
+    const main = document.querySelector('main');
+    if (main) main.insertAdjacentElement('afterend', syncedFooter);
+    else document.body.appendChild(syncedFooter);
+  }
+}
 
 function initFeedbackMenu() {
   document.querySelectorAll('.nav-menu .nav-link').forEach(link => {
@@ -219,7 +407,7 @@ function initHeader() {
   let mobileToggle = document.querySelector('.mobile-menu-toggle');
 
   if (headerActions && !mobileToggle) {
-    headerActions.insertAdjacentHTML('beforeend', '<button class="mobile-menu-toggle" aria-label="Mở menu" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>');
+    headerActions.insertAdjacentHTML('beforeend', '<button type="button" class="mobile-menu-toggle" aria-label="Mở menu" aria-expanded="false" aria-controls="mobileNavDrawer"><i class="fa-solid fa-bars" aria-hidden="true"></i></button>');
     mobileToggle = headerActions.querySelector('.mobile-menu-toggle');
   }
 
@@ -232,8 +420,8 @@ function initHeader() {
 
     header.insertAdjacentHTML('afterend', `
       <div class="mobile-drawer-overlay"></div>
-      <aside class="mobile-nav-drawer" aria-label="Menu điều hướng di động" aria-hidden="true">
-        <div class="mobile-drawer-header">${brandHtml}<button class="mobile-drawer-close" aria-label="Đóng menu"><i class="fa-solid fa-xmark"></i></button></div>
+      <aside class="mobile-nav-drawer" id="mobileNavDrawer" aria-label="Menu điều hướng di động" aria-hidden="true">
+        <div class="mobile-drawer-header">${brandHtml}<button type="button" class="mobile-drawer-close" aria-label="Đóng menu"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button></div>
         <div class="mobile-drawer-links"></div>
       </aside>`);
     mobileDrawer = document.querySelector('.mobile-nav-drawer');
