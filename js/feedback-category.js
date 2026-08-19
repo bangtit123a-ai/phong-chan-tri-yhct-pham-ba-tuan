@@ -4,6 +4,7 @@
       title: 'Phản Hồi Người Bệnh Suy Giãn Tĩnh Mạch',
       description: 'Video và chia sẻ thực tế được phân loại riêng cho nhóm suy giãn tĩnh mạch.',
       icon: 'fa-heart-pulse',
+      badgeLabel: 'Suy Giãn Tĩnh Mạch',
       videos: [
         ['Nep0B4HqH8o', 'Chia sẻ của người bệnh suy giãn tĩnh mạch 1'],
         ['zEXE40EyIUQ', 'Chia sẻ của người bệnh suy giãn tĩnh mạch 2'],
@@ -20,17 +21,27 @@
     'hiem-muon': {
       title: 'Phản Hồi Người Bệnh Hiếm Muộn Nữ Giới',
       description: 'Câu chuyện người bệnh thuộc nhóm hỗ trợ hiếm muộn nữ giới.',
-      icon: 'fa-baby', videos: [], stories: []
+      icon: 'fa-baby', badgeLabel: 'Hiếm Muộn Nữ Giới', videos: [], stories: []
     },
     'xuong-khop': {
       title: 'Phản Hồi Người Bệnh Cơ Xương Khớp',
       description: 'Câu chuyện người bệnh thuộc nhóm cơ xương khớp được trình bày riêng tại đây.',
-      icon: 'fa-bone', videos: [], stories: []
+      icon: 'fa-bone', badgeLabel: 'Cơ Xương Khớp', videos: [], stories: []
     },
     'benh-u': {
       title: 'Phản Hồi Hỗ Trợ Người Bệnh U',
       description: 'Câu chuyện thuộc nhóm hỗ trợ nâng cao thể trạng người bệnh u.',
-      icon: 'fa-shield-virus', videos: [], stories: []
+      icon: 'fa-shield-virus',
+      badgeLabel: 'Hỗ Trợ Người Bệnh U',
+      videos: [[
+        'ZAiXaWDun9Q',
+        'Từ Cơ Duyên Đến Hành Trình Hồi Phục Của Bệnh Nhân Phạm Viết Thành – K Phổi'
+      ]],
+      stories: [{
+        name: 'Bác Phạm Viết Thành – Người bệnh K phổi',
+        label: 'Hỗ trợ phục hồi thể trạng sau điều trị K phổi',
+        text: 'Sau quá trình điều trị K phổi khiến cơ thể suy nhược, bác Phạm Viết Thành biết đến chương trình hỗ trợ người bệnh ung thư của Phòng Chẩn trị YHCT Phạm Bá Tuân qua một cơ duyên từ người thân. Theo chia sẻ trong video, sau một thời gian sử dụng thuốc hỗ trợ, bác cảm nhận tình trạng tê tay chân giảm, cơ thể có lực và thể trạng tốt hơn trước.'
+      }]
     }
   };
 
@@ -43,7 +54,7 @@
       <div class="container">
         <div class="section-header"><span class="section-badge badge-primary"><i class="fa-brands fa-youtube"></i> Video thực tế</span><h2 class="section-title">Video đúng nhóm bệnh</h2></div>
         <div class="video-testimonials-grid">${category.videos.map(video => `
-          <div class="video-testimonial-card"><div class="video-embed-wrapper"><iframe src="https://www.youtube-nocookie.com/embed/${video[0]}" title="${video[1]}" allowfullscreen loading="lazy"></iframe></div><div class="video-card-body"><span class="video-badge badge-tinh-mach"><i class="fa-solid ${category.icon}"></i> Suy Giãn Tĩnh Mạch</span><h4>${video[1]}</h4></div></div>`).join('')}
+          <div class="video-testimonial-card"><div class="video-embed-wrapper"><iframe src="https://www.youtube-nocookie.com/embed/${video[0]}" title="${video[1]}" allowfullscreen loading="lazy"></iframe></div><div class="video-card-body"><span class="video-badge badge-tinh-mach"><i class="fa-solid ${category.icon}"></i> ${category.badgeLabel}</span><h4>${video[1]}</h4></div></div>`).join('')}
         </div>
       </div>
     </section>` : '';
