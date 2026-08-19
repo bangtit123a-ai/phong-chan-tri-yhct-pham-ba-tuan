@@ -599,8 +599,14 @@ function initFacilityCarousels() {
       return dot;
     });
 
-    controls.append(previousButton, dots, nextButton);
-    shell.appendChild(controls);
+    const viewport = document.createElement('div');
+    viewport.className = 'facility-gallery-viewport';
+    track.insertAdjacentElement('beforebegin', viewport);
+    viewport.appendChild(track);
+
+    controls.append(previousButton, nextButton);
+    viewport.appendChild(controls);
+    shell.appendChild(dots);
 
     const hint = document.createElement('p');
     hint.className = 'facility-gallery-hint';

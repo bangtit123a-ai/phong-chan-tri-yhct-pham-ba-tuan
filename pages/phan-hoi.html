@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <link rel="stylesheet" href="../css/style.css?v=20260819-5">
+  <link rel="stylesheet" href="../css/style.css?v=20260819-8">
 </head>
 <body>
 
@@ -104,135 +104,89 @@
     </div>
   </section>
 
-  <!-- 4 YouTube Video Testimonials Section (Suy Giãn Tĩnh Mạch) -->
-  <section class="section-padding" id="phan-hoi-suy-gian-tinh-mach" style="background: #FFFFFF;">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-badge badge-primary"><i class="fa-brands fa-youtube"></i> Video Thực Tế</span>
-        <h2 class="section-title">Video Phản Hồi Bệnh Nhân Suy Giãn Tĩnh Mạch</h2>
-        <p class="section-subtitle">Ghi nhận trực tiếp từ người bệnh sau liệu trình Hoạt Huyết Thông Lạc Thang và ngâm chân thảo dược.</p>
-      </div>
-
-      <div class="video-testimonials-grid">
-        
-        <!-- Video 1 -->
-        <div class="video-testimonial-card">
-          <div class="video-embed-wrapper">
-            <iframe src="https://www.youtube-nocookie.com/embed/Nep0B4HqH8o" title="Phản hồi bệnh nhân suy giãn tĩnh mạch 1" allowfullscreen loading="lazy"></iframe>
-          </div>
-          <div class="video-card-body">
-            <span class="video-badge badge-tinh-mach"><i class="fa-solid fa-heart-pulse"></i> Suy Giãn Tĩnh Mạch</span>
-            <h4>Phản hồi sau liệu trình phục hồi van tĩnh mạch chi dưới</h4>
-            <p>Bệnh nhân chia sẻ cảm nhận đôi chân nhẹ nhàng, hết tê buốt và tan phù nề rõ rệt.</p>
-          </div>
-        </div>
-
-        <!-- Video 2 -->
-        <div class="video-testimonial-card">
-          <div class="video-embed-wrapper">
-            <iframe src="https://www.youtube-nocookie.com/embed/zEXE40EyIUQ" title="Phản hồi bệnh nhân suy giãn tĩnh mạch 2" allowfullscreen loading="lazy"></iframe>
-          </div>
-          <div class="video-card-body">
-            <span class="video-badge badge-tinh-mach"><i class="fa-solid fa-heart-pulse"></i> Suy Giãn Tĩnh Mạch</span>
-            <h4>Hết chuột rút ban đêm & gân xanh lặn dần tự nhiên</h4>
-            <p>Chia sẻ kinh nghiệm điều trị kiên trì bằng thảo dược Đông y kết hợp ngâm chân thảo dược.</p>
-          </div>
-        </div>
-
-        <!-- Video 3 -->
-        <div class="video-testimonial-card">
-          <div class="video-embed-wrapper">
-            <iframe src="https://www.youtube-nocookie.com/embed/JCM9sD2S6gk" title="Phản hồi bệnh nhân suy giãn tĩnh mạch 3" allowfullscreen loading="lazy"></iframe>
-          </div>
-          <div class="video-card-body">
-            <span class="video-badge badge-tinh-mach"><i class="fa-solid fa-heart-pulse"></i> Suy Giãn Tĩnh Mạch</span>
-            <h4>Cảm nhận chân không còn nặng trĩu sau 1 tháng điều trị</h4>
-            <p>Hành trình tìm lại sự thoải mái khi vận động và đi lại hàng ngày không đau nhức.</p>
-          </div>
-        </div>
-
-        <!-- Video 4 -->
-        <div class="video-testimonial-card">
-          <div class="video-embed-wrapper">
-            <iframe src="https://www.youtube-nocookie.com/embed/EFlUTz0b1y0" title="Phản hồi bệnh nhân suy giãn tĩnh mạch 4" allowfullscreen loading="lazy"></iframe>
-          </div>
-          <div class="video-card-body">
-            <span class="video-badge badge-tinh-mach"><i class="fa-solid fa-heart-pulse"></i> Suy Giãn Tĩnh Mạch</span>
-            <h4>Niềm vui của người bệnh sau khi tin tưởng điều trị YHCT</h4>
-            <p>Lời cảm ơn chân thành gửi tới Ông Phạm Bá Tuân và đội ngũ thầy thuốc phòng khám.</p>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- Written Patient Stories (Câu Chuyện Phục Hồi Thực Tế) -->
-  <section class="section-padding" style="background: var(--bg-page); border-top: 1px solid var(--border-color);">
+  <!-- Tất cả phản hồi dùng chung một dạng thẻ: video/khung chờ ở trên, chia sẻ ở dưới. -->
+  <section class="section-padding" id="phan-hoi-suy-gian-tinh-mach" style="background: var(--bg-page);">
     <span id="phan-hoi-hiem-muon"></span>
     <span id="phan-hoi-xuong-khop"></span>
     <span id="phan-hoi-benh-u"></span>
     <div class="container">
-      <div class="section-header" style="max-width: 750px; margin: 0 auto 36px auto; text-align: center;">
-        <span class="section-badge">Chia Sẻ Trải Nghiệm</span>
-        <h2 class="section-title">Câu Chuyện Phục Hồi Của Người Bệnh</h2>
-        <p class="section-subtitle">Ghi nhận hành trình cải thiện sức khỏe từ người bệnh thực tế điều trị tại Phòng Chẩn Trị.</p>
+      <div class="section-header">
+        <span class="section-badge">Phản Hồi Người Bệnh</span>
+        <h2 class="section-title">Video Và Chia Sẻ Thực Tế</h2>
+        <p class="section-subtitle">Mỗi phản hồi được trình bày đầy đủ trong một ô, gồm video hoặc khung chờ video cùng nội dung chia sẻ của người bệnh.</p>
       </div>
 
       <div class="patient-story-compact-grid">
-        <!-- Chị Đỗ Thị Hòa: chừa sẵn khung video để cập nhật URL YouTube sau -->
         <article class="patient-story-card">
           <div class="patient-story-media">
-            <span class="patient-story-video-icon">
-              <i class="fa-brands fa-youtube"></i>
-            </span>
+            <span class="patient-story-video-icon"><i class="fa-brands fa-youtube"></i></span>
             <strong>Video phản hồi sẽ được cập nhật</strong>
             <span class="patient-story-media-note">Khung video YouTube của người bệnh</span>
           </div>
-
           <div class="patient-story-body">
             <div class="patient-story-head">
-              <div class="patient-story-avatar">
-                <i class="fa-solid fa-person-walking"></i>
-              </div>
+              <div class="patient-story-avatar"><i class="fa-solid fa-person-walking"></i></div>
               <div class="patient-story-heading">
                 <h3 class="patient-story-name">Chị Đỗ Thị Hòa – 51 tuổi, Gia Lai</h3>
-                <span class="patient-story-tag">
-                  <i class="fa-solid fa-heart-pulse"></i> Chia sẻ quá trình cải thiện suy giãn tĩnh mạch
-                </span>
+                <span class="patient-story-tag"><i class="fa-solid fa-heart-pulse"></i> Cải thiện suy giãn tĩnh mạch</span>
               </div>
             </div>
-            <p class="patient-story-text">
-              “Chị Đỗ Thị Hòa, 51 tuổi, Gia Lai từng bị giãn tĩnh mạch với tình trạng chân sưng, đau nhức, tê và đi lại khó khăn. Theo chia sẻ của chị, sau khi sử dụng liệu trình tại <strong>Phòng Chẩn trị YHCT Phạm Bá Tuân</strong>, các triệu chứng dần cải thiện và hiện chị đã có thể đi lại, làm việc bình thường.”
-            </p>
-            <div class="patient-story-meta">
-              <span><i class="fa-solid fa-circle-check"></i> Chia sẻ thực tế từ người bệnh</span>
-              <span><i class="fa-regular fa-clock"></i> Quá trình cải thiện suy giãn tĩnh mạch</span>
-            </div>
+            <p class="patient-story-text">“Chị Đỗ Thị Hòa, 51 tuổi, Gia Lai từng bị giãn tĩnh mạch với tình trạng chân sưng, đau nhức, tê và đi lại khó khăn. Theo chia sẻ của chị, sau khi sử dụng liệu trình tại <strong>Phòng Chẩn trị YHCT Phạm Bá Tuân</strong>, các triệu chứng dần cải thiện và hiện chị đã có thể đi lại, làm việc bình thường.”</p>
           </div>
         </article>
 
         <article class="patient-story-card">
+          <div class="video-embed-wrapper">
+            <iframe src="https://www.youtube-nocookie.com/embed/ZAiXaWDun9Q" title="Từ Cơ Duyên Đến Hành Trình Hồi Phục Của Bệnh Nhân Phạm Viết Thành – K Phổi" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+          </div>
           <div class="patient-story-body">
             <div class="patient-story-head">
-              <div class="patient-story-avatar">
-                <i class="fa-solid fa-person-walking"></i>
+              <div class="patient-story-avatar"><i class="fa-solid fa-shield-virus"></i></div>
+              <div class="patient-story-heading">
+                <h3 class="patient-story-name">Bác Phạm Viết Thành – Người bệnh K phổi</h3>
+                <span class="patient-story-tag"><i class="fa-solid fa-shield-virus"></i> Hỗ trợ phục hồi thể trạng sau điều trị K phổi</span>
               </div>
+            </div>
+            <p class="patient-story-text">“Sau quá trình điều trị K phổi khiến cơ thể suy nhược, bác Phạm Viết Thành biết đến chương trình hỗ trợ người bệnh ung thư của <strong>Phòng Chẩn trị YHCT Phạm Bá Tuân</strong> qua một cơ duyên từ người thân. Theo chia sẻ trong video, sau một thời gian sử dụng thuốc hỗ trợ, bác cảm nhận tình trạng tê tay chân giảm, cơ thể có lực và thể trạng tốt hơn trước.”</p>
+          </div>
+        </article>
+
+        <article class="patient-story-card">
+          <div class="patient-story-media">
+            <span class="patient-story-video-icon"><i class="fa-brands fa-youtube"></i></span>
+            <strong>Video phản hồi sẽ được cập nhật</strong>
+            <span class="patient-story-media-note">Khung video YouTube của người bệnh</span>
+          </div>
+          <div class="patient-story-body">
+            <div class="patient-story-head">
+              <div class="patient-story-avatar"><i class="fa-solid fa-person-walking"></i></div>
               <div class="patient-story-heading">
                 <h3 class="patient-story-name">Anh Phú Quỳnh – Khánh Hòa</h3>
-                <span class="patient-story-tag">
-                  <i class="fa-solid fa-heart-pulse"></i> Hỗ trợ phục hồi vận động sau tai biến
-                </span>
+                <span class="patient-story-tag"><i class="fa-solid fa-heart-pulse"></i> Hỗ trợ phục hồi vận động sau tai biến</span>
               </div>
             </div>
-            <p class="patient-story-text">
-              "Sau tai biến, anh Quỳnh từng gặp tình trạng liệt nửa người, tê bì tay chân, mất cảm giác, khó cầm nắm và gần như không thể tự đi lại, nhiều sinh hoạt hằng ngày phải nhờ vợ con hỗ trợ. Sau một thời gian điều trị kết hợp tập luyện phục hồi vận động, anh chia sẻ tình trạng tê bì đã giảm dần, tay chân bắt đầu có cảm giác và cử động tốt hơn. Hiện anh đã có thể tự cầm nắm, đi lại và làm một số công việc tại nhà, đồng thời tiếp tục quá trình phục hồi sức khỏe."
-            </p>
-            <div class="patient-story-meta">
-              <span><i class="fa-solid fa-circle-check"></i> Thông tin phản hồi thực tế từ người bệnh</span>
-              <span><i class="fa-regular fa-clock"></i> Quá trình phục hồi vận động</span>
-            </div>
+            <p class="patient-story-text">“Sau tai biến, anh Quỳnh từng gặp tình trạng liệt nửa người, tê bì tay chân, mất cảm giác, khó cầm nắm và gần như không thể tự đi lại, nhiều sinh hoạt hằng ngày phải nhờ vợ con hỗ trợ. Sau một thời gian điều trị kết hợp tập luyện phục hồi vận động, anh chia sẻ tình trạng tê bì đã giảm dần, tay chân bắt đầu có cảm giác và cử động tốt hơn. Hiện anh đã có thể tự cầm nắm, đi lại và làm một số công việc tại nhà, đồng thời tiếp tục quá trình phục hồi sức khỏe.”</p>
           </div>
+        </article>
+
+        <article class="patient-story-card">
+          <div class="video-embed-wrapper"><iframe src="https://www.youtube-nocookie.com/embed/Nep0B4HqH8o" title="Phản hồi sau liệu trình phục hồi van tĩnh mạch chi dưới" allowfullscreen loading="lazy"></iframe></div>
+          <div class="patient-story-body"><div class="patient-story-head"><div class="patient-story-avatar"><i class="fa-solid fa-person-walking"></i></div><div class="patient-story-heading"><h3 class="patient-story-name">Phản hồi sau liệu trình phục hồi van tĩnh mạch chi dưới</h3><span class="patient-story-tag"><i class="fa-solid fa-heart-pulse"></i> Suy Giãn Tĩnh Mạch</span></div></div><p class="patient-story-text">“Bệnh nhân chia sẻ cảm nhận đôi chân nhẹ nhàng, hết tê buốt và tan phù nề rõ rệt.”</p></div>
+        </article>
+
+        <article class="patient-story-card">
+          <div class="video-embed-wrapper"><iframe src="https://www.youtube-nocookie.com/embed/zEXE40EyIUQ" title="Hết chuột rút ban đêm và gân xanh lặn dần tự nhiên" allowfullscreen loading="lazy"></iframe></div>
+          <div class="patient-story-body"><div class="patient-story-head"><div class="patient-story-avatar"><i class="fa-solid fa-person-walking"></i></div><div class="patient-story-heading"><h3 class="patient-story-name">Hết chuột rút ban đêm &amp; gân xanh lặn dần tự nhiên</h3><span class="patient-story-tag"><i class="fa-solid fa-heart-pulse"></i> Suy Giãn Tĩnh Mạch</span></div></div><p class="patient-story-text">“Chia sẻ kinh nghiệm điều trị kiên trì bằng thảo dược Đông y kết hợp ngâm chân thảo dược.”</p></div>
+        </article>
+
+        <article class="patient-story-card">
+          <div class="video-embed-wrapper"><iframe src="https://www.youtube-nocookie.com/embed/JCM9sD2S6gk" title="Cảm nhận chân không còn nặng trĩu sau một tháng điều trị" allowfullscreen loading="lazy"></iframe></div>
+          <div class="patient-story-body"><div class="patient-story-head"><div class="patient-story-avatar"><i class="fa-solid fa-person-walking"></i></div><div class="patient-story-heading"><h3 class="patient-story-name">Cảm nhận chân không còn nặng trĩu sau 1 tháng điều trị</h3><span class="patient-story-tag"><i class="fa-solid fa-heart-pulse"></i> Suy Giãn Tĩnh Mạch</span></div></div><p class="patient-story-text">“Hành trình tìm lại sự thoải mái khi vận động và đi lại hàng ngày không đau nhức.”</p></div>
+        </article>
+
+        <article class="patient-story-card">
+          <div class="video-embed-wrapper"><iframe src="https://www.youtube-nocookie.com/embed/EFlUTz0b1y0" title="Niềm vui của người bệnh sau khi tin tưởng điều trị YHCT" allowfullscreen loading="lazy"></iframe></div>
+          <div class="patient-story-body"><div class="patient-story-head"><div class="patient-story-avatar"><i class="fa-solid fa-person-walking"></i></div><div class="patient-story-heading"><h3 class="patient-story-name">Niềm vui của người bệnh sau khi tin tưởng điều trị YHCT</h3><span class="patient-story-tag"><i class="fa-solid fa-heart-pulse"></i> Suy Giãn Tĩnh Mạch</span></div></div><p class="patient-story-text">“Lời cảm ơn chân thành gửi tới Ông Phạm Bá Tuân và đội ngũ thầy thuốc phòng khám.”</p></div>
         </article>
       </div>
     </div>
@@ -406,6 +360,6 @@
 
   <div class="toast-container" id="toastContainer"></div>
 <script src="../js/search-modal.js?v=20260819-1"></script>
-  <script src="../js/main.js?v=20260819-4"></script>
+  <script src="../js/main.js?v=20260819-5"></script>
 </body>
 </html>

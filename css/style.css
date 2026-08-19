@@ -1958,12 +1958,12 @@ p:last-child {
 
 .patient-story-compact-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(230px, 260px));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   justify-content: center;
-  gap: 14px;
+  gap: 16px;
   align-items: start;
   width: 100%;
-  max-width: 1088px;
+  max-width: 1240px;
   margin-inline: auto;
 }
 
@@ -2169,9 +2169,9 @@ p:last-child {
   color: var(--primary);
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1100px) {
   .patient-story-compact-grid {
-    grid-template-columns: repeat(2, minmax(230px, 260px));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     max-width: 700px;
   }
 }
@@ -3583,8 +3583,26 @@ html, body {
   .testimonial-text { font-size: 0.86rem; margin-bottom: 14px; }
   .news-grid { grid-template-columns: 1fr; gap: 18px; }
   .news-toolbar { flex-direction: column; align-items: stretch; gap: 12px; }
-  .news-cat-filters { overflow-x: auto; flex-wrap: nowrap; padding-bottom: 6px; -webkit-overflow-scrolling: touch; }
-  .news-filter-pill { white-space: nowrap; flex-shrink: 0; font-size: 0.78rem; }
+  .news-cat-filters {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    justify-content: flex-start;
+    overflow-x: auto;
+    overflow-y: hidden;
+    flex-wrap: nowrap;
+    padding: 2px 2px 8px;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: 2px;
+    overscroll-behavior-inline: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+  .news-filter-pill {
+    white-space: nowrap;
+    flex: 0 0 auto;
+    font-size: 0.78rem;
+    scroll-snap-align: start;
+  }
   .news-search-group { flex-direction: column; width: 100%; }
   .news-search-input { width: 100%; min-width: 100% !important; }
   .news-search-input input { width: 100%; }
@@ -3772,41 +3790,39 @@ html, body {
 .facility-gallery-shell {
   position: relative;
   width: 100%;
+  max-width: 920px;
+  margin-inline: auto;
+}
+
+.facility-gallery-viewport {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 18px;
 }
 
 .pharmacy-gallery.facility-gallery {
   display: flex;
-  gap: 16px;
+  gap: 0;
   width: 100%;
-  padding: 4px 2px 14px;
+  padding: 0;
   overflow-x: auto;
   overflow-y: hidden;
   scroll-behavior: smooth;
   scroll-snap-type: x mandatory;
-  scroll-padding-inline: 2px;
   overscroll-behavior-inline: contain;
   -webkit-overflow-scrolling: touch;
-  scrollbar-width: thin;
-  scrollbar-color: rgba(13, 78, 58, 0.36) transparent;
+  scrollbar-width: none;
   cursor: grab;
 }
 
 .facility-gallery::-webkit-scrollbar {
-  height: 6px;
-}
-
-.facility-gallery::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-.facility-gallery::-webkit-scrollbar-thumb {
-  border-radius: 999px;
-  background: rgba(13, 78, 58, 0.32);
+  display: none;
 }
 
 .facility-gallery:focus-visible {
   outline: 3px solid rgba(13, 78, 58, 0.22);
-  outline-offset: 5px;
+  outline-offset: -4px;
   border-radius: var(--radius-md);
 }
 
@@ -3818,7 +3834,8 @@ html, body {
 }
 
 .facility-gallery .facility-gallery-slide {
-  flex: 0 0 min(820px, calc(100% - 96px));
+  flex: 0 0 100%;
+  width: 100%;
   height: auto !important;
   min-width: 0;
   margin: 0;
@@ -3840,36 +3857,48 @@ html, body {
 }
 
 .facility-gallery-controls {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 16px;
-  margin-top: 10px;
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
 }
 
 .facility-gallery-nav {
-  width: 44px;
-  height: 44px;
-  min-height: 44px;
+  position: absolute;
+  top: 50%;
+  width: 50px;
+  height: 50px;
+  min-height: 50px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
   padding: 0;
-  border: 1px solid rgba(13, 78, 58, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.55);
   border-radius: 50%;
-  background: #FFFFFF;
-  color: var(--primary);
-  box-shadow: var(--shadow-sm);
+  background: rgba(8, 52, 39, 0.72);
+  color: #FFFFFF;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+  backdrop-filter: blur(8px);
   cursor: pointer;
+  pointer-events: auto;
+  transform: translateY(-50%);
   transition: all var(--transition-fast);
 }
 
+.facility-gallery-previous {
+  left: 14px;
+}
+
+.facility-gallery-next {
+  right: 14px;
+}
+
 .facility-gallery-nav:hover:not(:disabled) {
-  border-color: var(--primary);
-  background: var(--primary);
+  border-color: var(--gold);
+  background: var(--gold);
   color: #FFFFFF;
-  transform: translateY(-1px);
+  transform: translateY(-50%) scale(1.05);
 }
 
 .facility-gallery-nav:disabled {
@@ -3888,6 +3917,7 @@ html, body {
   align-items: center;
   justify-content: center;
   gap: 0;
+  margin-top: 6px;
 }
 
 .facility-gallery-dot {
@@ -3944,31 +3974,42 @@ html, body {
 }
 
 @media (max-width: 768px) {
+  .facility-gallery-shell {
+    max-width: 560px;
+  }
+
+  .facility-gallery-viewport {
+    border-radius: 14px;
+  }
+
   .pharmacy-gallery.facility-gallery {
-    gap: 12px !important;
-    padding-bottom: 11px;
+    gap: 0 !important;
+    padding: 0;
   }
 
   .facility-gallery .facility-gallery-slide {
-    flex-basis: calc(100% - 36px);
+    flex-basis: 100%;
     height: auto !important;
     border-radius: 14px;
   }
 
-  .facility-gallery-controls {
-    gap: 12px;
-    margin-top: 7px;
+  .facility-gallery-nav {
+    width: 44px;
+    height: 44px;
+    min-height: 44px;
+  }
+
+  .facility-gallery-previous {
+    left: 8px;
+  }
+
+  .facility-gallery-next {
+    right: 8px;
   }
 
   .facility-gallery-hint {
     margin-top: 5px;
     font-size: 0.67rem;
-  }
-}
-
-@media (max-width: 360px) {
-  .facility-gallery .facility-gallery-slide {
-    flex-basis: calc(100% - 28px);
   }
 }
 
