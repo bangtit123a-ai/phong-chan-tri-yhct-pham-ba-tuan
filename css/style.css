@@ -2917,7 +2917,7 @@ p:last-child {
   margin: 28px 0;
 }
 
-/* ========================================================================== 
+/* ==========================================================================
    CONSULTATION CTA & BANNER
    ========================================================================== */
 .cta-banner-section {
@@ -3737,4 +3737,216 @@ html, body {
   .article-note,
   .article-warning,
   .article-cta { padding: 16px 14px; }
+}
+
+/* ==========================================================================
+   FACILITY IMAGE CAROUSEL
+   ========================================================================== */
+.facility-gallery-shell {
+  position: relative;
+  width: 100%;
+}
+
+.pharmacy-gallery.facility-gallery {
+  display: flex;
+  gap: 16px;
+  width: 100%;
+  padding: 4px 2px 14px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 2px;
+  overscroll-behavior-inline: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(13, 78, 58, 0.36) transparent;
+  cursor: grab;
+}
+
+.facility-gallery::-webkit-scrollbar {
+  height: 6px;
+}
+
+.facility-gallery::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.facility-gallery::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: rgba(13, 78, 58, 0.32);
+}
+
+.facility-gallery:focus-visible {
+  outline: 3px solid rgba(13, 78, 58, 0.22);
+  outline-offset: 5px;
+  border-radius: var(--radius-md);
+}
+
+.facility-gallery.is-dragging {
+  scroll-behavior: auto;
+  scroll-snap-type: none;
+  cursor: grabbing;
+  user-select: none;
+}
+
+.facility-gallery .facility-gallery-slide {
+  flex: 0 0 min(820px, calc(100% - 96px));
+  height: auto !important;
+  min-width: 0;
+  margin: 0;
+  aspect-ratio: 1672 / 941;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  border-color: rgba(13, 78, 58, 0.16);
+  background: var(--bg-surface-alt);
+  box-shadow: var(--shadow-sm);
+}
+
+.facility-gallery .facility-gallery-slide img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.facility-gallery-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 10px;
+}
+
+.facility-gallery-nav {
+  width: 44px;
+  height: 44px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  padding: 0;
+  border: 1px solid rgba(13, 78, 58, 0.18);
+  border-radius: 50%;
+  background: #FFFFFF;
+  color: var(--primary);
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.facility-gallery-nav:hover:not(:disabled) {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: #FFFFFF;
+  transform: translateY(-1px);
+}
+
+.facility-gallery-nav:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+}
+
+.facility-gallery-nav:focus-visible,
+.facility-gallery-dot:focus-visible {
+  outline: 3px solid rgba(13, 78, 58, 0.22);
+  outline-offset: 3px;
+}
+
+.facility-gallery-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+}
+
+.facility-gallery-dot {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.facility-gallery-dot::before {
+  content: '';
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: #C7D7D1;
+  transition: width var(--transition-fast), background var(--transition-fast);
+}
+
+.facility-gallery-dot.active::before {
+  width: 28px;
+  background: var(--primary);
+}
+
+.facility-gallery-hint {
+  margin: 7px 0 0;
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  text-align: center;
+}
+
+.facility-gallery-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.facility-gallery-shell:not(.is-overflowing) .facility-gallery-controls,
+.facility-gallery-shell:not(.is-overflowing) .facility-gallery-hint {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .pharmacy-gallery.facility-gallery {
+    gap: 12px !important;
+    padding-bottom: 11px;
+  }
+
+  .facility-gallery .facility-gallery-slide {
+    flex-basis: calc(100% - 36px);
+    height: auto !important;
+    border-radius: 14px;
+  }
+
+  .facility-gallery-controls {
+    gap: 12px;
+    margin-top: 7px;
+  }
+
+  .facility-gallery-hint {
+    margin-top: 5px;
+    font-size: 0.67rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .facility-gallery .facility-gallery-slide {
+    flex-basis: calc(100% - 28px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pharmacy-gallery.facility-gallery {
+    scroll-behavior: auto;
+  }
 }

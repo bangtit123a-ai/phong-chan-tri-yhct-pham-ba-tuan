@@ -8,6 +8,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initFeedbackMenu();
   initHeader();
   initHeroSlider();
+  initFacilityCarousels();
   initServiceTabs();
   initPriceFilter();
   initFloatingActions();
@@ -534,6 +535,220 @@ function initVideoTestimonialPagination() {
     });
 
     renderPage(currentPage);
+  });
+}
+
+/**
+ * Enables touch swipe, trackpad scrolling and mouse dragging for facility
+ * photos while keeping the gallery usable without JavaScript.
+ */
+function initFacilityCarousels() {
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  document.querySelectorAll('[data-facility-carousel]').forEach(shell => {
+    const track = shell.querySelector('[data-facility-gallery-track]');
+    const slides = track ? Array.from(track.querySelectorAll('.facility-gallery-slide')) : [];
+    if (!track || slides.length < 2 || shell.querySelector('.facility-gallery-controls')) return;
+
+    const controls = document.createElement('div');
+    controls.className = 'facility-gallery-controls';
+    controls.setAttribute('role', 'group');
+    controls.setAttribute('aria-label', 'Điều khiển thư viện ảnh');
+
+    const createNavButton = (direction, label, icon) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = `facility-gallery-nav facility-gallery-${direction}`;
+      button.setAttribute('aria-label', label);
+      button.innerHTML = `<i class="fa-solid ${icon}" aria-hidden="true"></i>`;
+      return button;
+    };
+
+    const previousButton = createNavButton('previous', 'Xem ảnh trước', 'fa-chevron-left');
+    const nextButton = createNavButton('next', 'Xem ảnh tiếp theo', 'fa-chevron-right');
+    const dots = document.createElement('div');
+    dots.className = 'facility-gallery-dots';
+    dots.setAttribute('role', 'group');
+    dots.setAttribute('aria-label', 'Chọn ảnh');
+
+    const dotButtons = slides.map((slide, index) => {
+      const dot = document.createElement('button');
+      dot.type = 'button';
+      dot.className = 'facility-gallery-dot';
+      dot.setAttribute('aria-label', `Xem ảnh ${index + 1} trên ${slides.length}`);
+      dots.appendChild(dot);
+      return dot;
+    });
+
+    controls.append(previousButton, dots, nextButton);
+    shell.appendChild(controls);
+
+    const hint = document.createElement('p');
+    hint.className = 'facility-gallery-hint';
+    hint.innerHTML = '<i class="fa-solid fa-arrows-left-right" aria-hidden="true"></i> Vuốt hoặc kéo ngang để xem thêm ảnh';
+    shell.appendChild(hint);
+
+    const status = document.createElement('p');
+    status.className = 'facility-gallery-status';
+    status.setAttribute('aria-live', 'polite');
+    status.setAttribute('aria-atomic', 'true');
+    shell.appendChild(status);
+
+    let currentIndex = 0;
+    let lastAnnouncedIndex = -1;
+    let scrollFrame = null;
+    let scrollSettledTimer = null;
+    let dragState = null;
+
+    const clampIndex = index => Math.min(Math.max(index, 0), slides.length - 1);
+    const slideLeft = slide => Math.max(0, slide.offsetLeft - track.offsetLeft);
+
+    const nearestSlideIndex = () => {
+      const viewportCenter = track.scrollLeft + (track.clientWidth / 2);
+      let nearestIndex = 0;
+      let nearestDistance = Number.POSITIVE_INFINITY;
+
+      slides.forEach((slide, index) => {
+        const slideCenter = slideLeft(slide) + (slide.offsetWidth / 2);
+        const distance = Math.abs(slideCenter - viewportCenter);
+        if (distance < nearestDistance) {
+          nearestDistance = distance;
+          nearestIndex = index;
+        }
+      });
+
+      return nearestIndex;
+    };
+
+    const updateControls = (index, announce = false) => {
+      currentIndex = clampIndex(index);
+      previousButton.disabled = currentIndex === 0;
+      nextButton.disabled = currentIndex === slides.length - 1;
+
+      dotButtons.forEach((dot, dotIndex) => {
+        const active = dotIndex === currentIndex;
+        dot.classList.toggle('active', active);
+        if (active) dot.setAttribute('aria-current', 'true');
+        else dot.removeAttribute('aria-current');
+      });
+
+      if (announce && currentIndex !== lastAnnouncedIndex) {
+        status.textContent = `Đang xem ảnh ${currentIndex + 1} trên ${slides.length}`;
+        lastAnnouncedIndex = currentIndex;
+      }
+    };
+
+    const scrollToSlide = (index, announce = true) => {
+      const targetIndex = clampIndex(index);
+      const behavior = reducedMotion.matches ? 'auto' : 'smooth';
+      const left = slideLeft(slides[targetIndex]);
+
+      if (typeof track.scrollTo === 'function') track.scrollTo({ left, behavior });
+      else track.scrollLeft = left;
+
+      updateControls(targetIndex, announce);
+    };
+
+    previousButton.addEventListener('click', () => scrollToSlide(currentIndex - 1));
+    nextButton.addEventListener('click', () => scrollToSlide(currentIndex + 1));
+    dotButtons.forEach((dot, index) => {
+      dot.addEventListener('click', () => scrollToSlide(index));
+    });
+
+    track.addEventListener('keydown', event => {
+      if (event.target !== track) return;
+
+      if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        scrollToSlide(currentIndex - 1);
+      } else if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        scrollToSlide(currentIndex + 1);
+      } else if (event.key === 'Home') {
+        event.preventDefault();
+        scrollToSlide(0);
+      } else if (event.key === 'End') {
+        event.preventDefault();
+        scrollToSlide(slides.length - 1);
+      }
+    });
+
+    track.addEventListener('scroll', () => {
+      if (!scrollFrame) {
+        scrollFrame = requestAnimationFrame(() => {
+          scrollFrame = null;
+          updateControls(nearestSlideIndex());
+        });
+      }
+
+      clearTimeout(scrollSettledTimer);
+      scrollSettledTimer = setTimeout(() => {
+        updateControls(nearestSlideIndex(), true);
+      }, 140);
+    }, { passive: true });
+
+    track.addEventListener('pointerdown', event => {
+      if (event.pointerType === 'touch' || event.button !== 0) return;
+      dragState = {
+        pointerId: event.pointerId,
+        startX: event.clientX,
+        startScrollLeft: track.scrollLeft,
+        moved: false
+      };
+      track.classList.add('is-dragging');
+      track.setPointerCapture?.(event.pointerId);
+      track.focus({ preventScroll: true });
+    });
+
+    track.addEventListener('pointermove', event => {
+      if (!dragState || event.pointerId !== dragState.pointerId) return;
+      const distance = event.clientX - dragState.startX;
+      if (Math.abs(distance) > 6) dragState.moved = true;
+      if (!dragState.moved) return;
+      event.preventDefault();
+      track.scrollLeft = dragState.startScrollLeft - distance;
+    });
+
+    const finishDragging = (event, releaseCapture = true) => {
+      if (!dragState || event.pointerId !== dragState.pointerId) return;
+      const pointerId = dragState.pointerId;
+      const moved = dragState.moved;
+      dragState = null;
+      track.classList.remove('is-dragging');
+
+      if (releaseCapture) {
+        try {
+          track.releasePointerCapture?.(pointerId);
+        } catch (_) {
+          // Pointer capture can already be released by the browser on cancel.
+        }
+      }
+
+      if (moved) scrollToSlide(nearestSlideIndex());
+    };
+
+    track.addEventListener('pointerup', finishDragging);
+    track.addEventListener('pointercancel', finishDragging);
+    track.addEventListener('lostpointercapture', event => finishDragging(event, false));
+    track.addEventListener('dragstart', event => event.preventDefault());
+
+    const refreshLayout = () => {
+      const overflowing = track.scrollWidth > track.clientWidth + 2;
+      shell.classList.toggle('is-overflowing', overflowing);
+      updateControls(overflowing ? nearestSlideIndex() : 0);
+    };
+
+    if ('ResizeObserver' in window) {
+      const resizeObserver = new ResizeObserver(refreshLayout);
+      resizeObserver.observe(track);
+    } else {
+      window.addEventListener('resize', refreshLayout, { passive: true });
+    }
+
+    requestAnimationFrame(() => {
+      refreshLayout();
+      updateControls(0, true);
+    });
   });
 }
 

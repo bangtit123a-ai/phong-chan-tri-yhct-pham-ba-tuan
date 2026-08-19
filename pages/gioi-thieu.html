@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <link rel="stylesheet" href="../css/style.css?v=20260819-3">
+  <link rel="stylesheet" href="../css/style.css?v=20260819-4">
 </head>
 <body>
 
@@ -159,15 +159,17 @@
           <h2 class="section-title">Không Gian Thăm Khám & Trị Liệu Chuẩn Mực</h2>
           <p class="section-subtitle">Môi trường y tế vô khuẩn, thanh tịnh, kết hợp kiến trúc Á Đông tạo cảm giác thư thái cho người bệnh khi đến điều trị.</p>
         </div>
-        <div class="pharmacy-gallery" style="grid-template-columns: repeat(3, 1fr); gap: 24px;">
-          <div class="pharmacy-gallery-img" style="height: 260px;">
-            <img src="../images/khu-vuc-cho-kham.png" alt="Khu vực sảnh chờ thăm khám khang trang">
-          </div>
-          <div class="pharmacy-gallery-img" style="height: 260px;">
-            <img src="../images/tham-kham-tu-van.png" alt="Thầy thuốc trực tiếp tư vấn và thăm khám">
-          </div>
-          <div class="pharmacy-gallery-img" style="height: 260px;">
-            <img src="../images/tham-kham-ghi-chep.png" alt="Bắt mạch và ghi chép bệnh án tỉ mỉ">
+        <div class="facility-gallery-shell" data-facility-carousel>
+          <div class="pharmacy-gallery facility-gallery" data-facility-gallery-track tabindex="0" role="region" aria-roledescription="carousel" aria-label="Hình ảnh cơ sở vật chất">
+            <div class="pharmacy-gallery-img facility-gallery-slide" role="group" aria-roledescription="slide" aria-label="Ảnh 1 trên 3">
+              <img src="../images/khu-vuc-cho-kham.png" alt="Khu vực sảnh chờ thăm khám khang trang" width="1672" height="941" loading="lazy" decoding="async" draggable="false">
+            </div>
+            <div class="pharmacy-gallery-img facility-gallery-slide" role="group" aria-roledescription="slide" aria-label="Ảnh 2 trên 3">
+              <img src="../images/tham-kham-tu-van.png" alt="Thầy thuốc trực tiếp tư vấn và thăm khám" width="1672" height="941" loading="lazy" decoding="async" draggable="false">
+            </div>
+            <div class="pharmacy-gallery-img facility-gallery-slide" role="group" aria-roledescription="slide" aria-label="Ảnh 3 trên 3">
+              <img src="../images/tham-kham-ghi-chep.png" alt="Bắt mạch và ghi chép bệnh án tỉ mỉ" width="1672" height="941" loading="lazy" decoding="async" draggable="false">
+            </div>
           </div>
         </div>
       </div>
@@ -391,6 +393,6 @@
 
   <div class="toast-container" id="toastContainer"></div>
 <script src="../js/search-modal.js?v=20260818-7"></script>
-  <script src="../js/main.js?v=20260819-2"></script>
+  <script src="../js/main.js?v=20260819-3"></script>
 </body>
 </html>
