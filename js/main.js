@@ -19,7 +19,9 @@ document.addEventListener('DOMContentLoaded', () => {
   initScrollTop();
   initFaqAccordion();
   initNewsSystem();
+  initPatientStorySummaries();
   initPatientStoryPagination();
+  initVideoTestimonialPagination();
   initClickableNewsCards();
 });
 
@@ -380,6 +382,7 @@ function initPatientStoryPagination() {
         <button type="button" class="patient-page-btn patient-page-arrow" data-patient-page="${currentPage + 1}" aria-label="Trang sau"${currentPage === totalPages ? ' disabled' : ''}><i class="fa-solid fa-chevron-right"></i></button>`;
 
       updateUrl(currentPage);
+      document.dispatchEvent(new Event('patient-story-page-change'));
 
       if (shouldScroll) {
         const sectionHeading = grid.closest('section')?.querySelector('.section-header') || grid;
@@ -391,6 +394,143 @@ function initPatientStoryPagination() {
       const button = event.target.closest('[data-patient-page]');
       if (!button || button.disabled) return;
       renderPage(Number.parseInt(button.dataset.patientPage, 10), true);
+    });
+
+    renderPage(currentPage);
+  });
+}
+
+/**
+ * Collapses long patient stories on phones while keeping the complete text
+ * available through an explicit, keyboard-accessible expand control.
+ */
+function initPatientStorySummaries() {
+  const mobileView = window.matchMedia('(max-width: 640px)');
+  const stories = [];
+
+  document.querySelectorAll('.patient-story-card').forEach((card, index) => {
+    const storyText = card.querySelector('.patient-story-text');
+    if (!storyText || card.querySelector('.patient-story-toggle')) return;
+
+    const storyId = storyText.id || `patient-story-summary-${index + 1}`;
+    storyText.id = storyId;
+    storyText.classList.add('is-collapsible');
+
+    const toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.className = 'patient-story-toggle';
+    toggle.hidden = true;
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.setAttribute('aria-controls', storyId);
+    toggle.innerHTML = '<span>Xem thêm</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i>';
+    storyText.insertAdjacentElement('afterend', toggle);
+
+    const setExpanded = expanded => {
+      storyText.classList.toggle('is-expanded', expanded);
+      card.classList.toggle('story-expanded', expanded);
+      toggle.setAttribute('aria-expanded', String(expanded));
+      const label = toggle.querySelector('span');
+      if (label) label.textContent = expanded ? 'Thu gọn' : 'Xem thêm';
+    };
+
+    toggle.addEventListener('click', () => {
+      setExpanded(toggle.getAttribute('aria-expanded') !== 'true');
+    });
+
+    stories.push({ card, storyText, toggle, setExpanded });
+  });
+
+  if (!stories.length) return;
+
+  const refreshSummaries = () => {
+    stories.forEach(({ storyText, toggle, setExpanded }) => {
+      if (!mobileView.matches) {
+        setExpanded(false);
+        toggle.hidden = true;
+        return;
+      }
+
+      const expanded = toggle.getAttribute('aria-expanded') === 'true';
+      const isLongStory = storyText.textContent.trim().length > 180;
+      const isOverflowing = storyText.scrollHeight > storyText.clientHeight + 1;
+      toggle.hidden = !expanded && !isLongStory && !isOverflowing;
+    });
+  };
+
+  requestAnimationFrame(refreshSummaries);
+  document.fonts?.ready?.then(refreshSummaries);
+  mobileView.addEventListener?.('change', refreshSummaries);
+  document.addEventListener('patient-story-page-change', () => {
+    requestAnimationFrame(refreshSummaries);
+  });
+
+  let resizeTimer;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(refreshSummaries, 120);
+  }, { passive: true });
+}
+
+/**
+ * Shows four testimonial videos per page and adds independent pagination as
+ * soon as a fifth video is available.
+ */
+function initVideoTestimonialPagination() {
+  const videosPerPage = 4;
+
+  document.querySelectorAll('.video-testimonials-grid').forEach((grid, gridIndex) => {
+    const videos = Array.from(grid.children).filter(card => card.classList.contains('video-testimonial-card'));
+    const totalPages = Math.ceil(videos.length / videosPerPage);
+    if (totalPages <= 1) return;
+
+    const queryKey = gridIndex === 0 ? 'video-trang' : `video-trang-${gridIndex + 1}`;
+    const requestedPage = Number.parseInt(new URLSearchParams(window.location.search).get(queryKey), 10);
+    let currentPage = Math.min(Math.max(Number.isFinite(requestedPage) ? requestedPage : 1, 1), totalPages);
+
+    const pagination = document.createElement('nav');
+    pagination.className = 'patient-pagination video-pagination';
+    pagination.setAttribute('aria-label', 'Phân trang video phản hồi người bệnh');
+    grid.insertAdjacentElement('afterend', pagination);
+
+    const updateUrl = page => {
+      if (!window.history?.replaceState) return;
+      const url = new URL(window.location.href);
+      if (page === 1) url.searchParams.delete(queryKey);
+      else url.searchParams.set(queryKey, String(page));
+      window.history.replaceState({}, '', `${url.pathname}${url.search}${url.hash}`);
+    };
+
+    const renderPage = (page, shouldScroll = false) => {
+      currentPage = Math.min(Math.max(page, 1), totalPages);
+      const firstVideo = (currentPage - 1) * videosPerPage;
+      const lastVideo = firstVideo + videosPerPage;
+
+      videos.forEach((video, index) => {
+        video.hidden = index < firstVideo || index >= lastVideo;
+      });
+
+      const pageButtons = Array.from({ length: totalPages }, (_, index) => {
+        const pageNumber = index + 1;
+        return `<button type="button" class="patient-page-btn${pageNumber === currentPage ? ' active' : ''}" data-video-page="${pageNumber}" aria-label="Trang video ${pageNumber}"${pageNumber === currentPage ? ' aria-current="page"' : ''}>${pageNumber}</button>`;
+      }).join('');
+
+      pagination.innerHTML = `
+        <button type="button" class="patient-page-btn patient-page-arrow" data-video-page="${currentPage - 1}" aria-label="Trang video trước"${currentPage === 1 ? ' disabled' : ''}><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+        ${pageButtons}
+        <button type="button" class="patient-page-btn patient-page-arrow" data-video-page="${currentPage + 1}" aria-label="Trang video sau"${currentPage === totalPages ? ' disabled' : ''}><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>`;
+
+      updateUrl(currentPage);
+
+      if (shouldScroll) {
+        const sectionHeading = grid.closest('section')?.querySelector('.section-header') || grid;
+        sectionHeading.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    };
+
+    pagination.addEventListener('click', event => {
+      const button = event.target.closest('[data-video-page]');
+      if (!button || button.disabled) return;
+      renderPage(Number.parseInt(button.dataset.videoPage, 10), true);
     });
 
     renderPage(currentPage);

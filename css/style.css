@@ -1904,8 +1904,8 @@ p:last-child {
 @media (max-width: 640px) {
   .video-testimonials-grid {
     grid-template-columns: 1fr;
-    gap: 12px;
-    max-width: 320px;
+    gap: 10px;
+    max-width: 300px;
   }
 }
 
@@ -1918,6 +1918,11 @@ p:last-child {
   transition: all var(--transition-normal);
   display: flex;
   flex-direction: column;
+}
+
+.video-testimonial-card[hidden],
+.patient-story-card[hidden] {
+  display: none !important;
 }
 
 .video-testimonial-card:hover {
@@ -2061,6 +2066,35 @@ p:last-child {
   color: var(--primary);
 }
 
+.patient-story-toggle {
+  display: none;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 4px 0;
+  border: 0;
+  background: transparent;
+  color: var(--primary);
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.patient-story-toggle[hidden] {
+  display: none !important;
+}
+
+.patient-story-toggle i {
+  transition: transform var(--transition-fast);
+}
+
+.patient-story-toggle:focus-visible {
+  outline: 3px solid rgba(13, 78, 58, 0.22);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
 .patient-pagination {
   display: flex;
   align-items: center;
@@ -2119,21 +2153,102 @@ p:last-child {
 
 @media (max-width: 640px) {
   .patient-story-compact-grid {
-    grid-template-columns: minmax(0, 320px);
-    gap: 12px;
-    max-width: 320px;
+    grid-template-columns: minmax(0, 300px);
+    gap: 10px;
+    max-width: 300px;
+  }
+
+  .patient-story-card {
+    border-radius: 12px;
+  }
+
+  .patient-story-media {
+    aspect-ratio: auto;
+    min-height: 100px;
+    gap: 4px;
+    padding: 8px;
+  }
+
+  .patient-story-video-icon {
+    width: 34px;
+    height: 34px;
+    font-size: 0.9rem;
+  }
+
+  .patient-story-media strong {
+    font-size: 0.72rem;
+  }
+
+  .patient-story-media-note {
+    display: none;
   }
 
   .patient-story-body {
-    padding: 12px;
+    padding: 10px 11px;
+  }
+
+  .patient-story-head {
+    align-items: flex-start;
+    flex-wrap: nowrap;
+    gap: 7px;
+    margin-bottom: 7px;
+  }
+
+  .patient-story-avatar {
+    width: 32px;
+    height: 32px;
+    font-size: 0.82rem;
   }
 
   .patient-story-name {
-    font-size: 0.88rem;
+    display: -webkit-box;
+    overflow: hidden;
+    margin-bottom: 3px;
+    font-size: 0.82rem;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+
+  .patient-story-tag {
+    padding: 2px 6px;
+    font-size: 0.62rem;
+    line-height: 1.35;
   }
 
   .patient-story-text {
-    font-size: 0.76rem;
+    margin-bottom: 0;
+    font-size: 0.72rem;
+    line-height: 1.45;
+  }
+
+  .patient-story-text.is-collapsible:not(.is-expanded) {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+  }
+
+  .patient-story-text.is-expanded {
+    display: block;
+    overflow: visible;
+  }
+
+  .patient-story-toggle:not([hidden]) {
+    display: inline-flex;
+  }
+
+  .patient-story-card.story-expanded .patient-story-toggle i {
+    transform: rotate(180deg);
+  }
+
+  .patient-story-meta {
+    gap: 5px;
+    padding-top: 7px;
+    font-size: 0.62rem;
+  }
+
+  .patient-story-card:not(.story-expanded) .patient-story-meta span:last-child {
+    display: none;
   }
 }
 
@@ -2193,6 +2308,36 @@ p:last-child {
   line-height: 1.45;
   margin: 0;
   flex: 1;
+}
+
+@media (max-width: 640px) {
+  .video-card-body {
+    padding: 10px;
+  }
+
+  .video-badge {
+    gap: 4px;
+    margin-bottom: 5px;
+    padding: 2px 6px;
+    font-size: 0.62rem;
+  }
+
+  .video-card-body h4 {
+    display: -webkit-box;
+    overflow: hidden;
+    margin-bottom: 3px;
+    font-size: 0.78rem;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+
+  .video-card-body p {
+    display: -webkit-box;
+    overflow: hidden;
+    font-size: 0.69rem;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
 }
 
 /* ==========================================================================
