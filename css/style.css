@@ -3357,7 +3357,7 @@ html, body {
 
   .logo-clinic-name {
     min-width: 0;
-    max-width: calc(100vw - 105px);
+    max-width: calc(100vw - 160px);
   }
 
   .logo-clinic-name-top,
@@ -3367,9 +3367,13 @@ html, body {
     white-space: nowrap;
   }
 
-  .header-actions .search-toggle-btn,
   .header-actions .btn-gold {
     display: none;
+  }
+
+  .header-actions .search-toggle-btn {
+    display: flex;
+    flex-shrink: 0;
   }
 
   .mobile-menu-toggle {
