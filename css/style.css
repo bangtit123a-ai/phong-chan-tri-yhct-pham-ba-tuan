@@ -521,7 +521,8 @@ p:last-child {
   z-index: 110;
 }
 
-.nav-item:hover .dropdown-menu {
+.nav-item:hover .dropdown-menu,
+.nav-item:focus-within .dropdown-menu {
   opacity: 1;
   visibility: visible;
   transform: translateY(0);
@@ -546,7 +547,9 @@ p:last-child {
   text-align: center;
 }
 
-.dropdown-link:hover {
+.dropdown-link:hover,
+.dropdown-link:focus-visible,
+.dropdown-link.active {
   background: var(--primary-subtle);
   color: var(--primary);
   transform: translateX(3px);
@@ -664,12 +667,29 @@ p:last-child {
   overflow: hidden;
 }
 
+.mobile-drawer-parent-row {
+  display: flex;
+  align-items: stretch;
+}
+
+.mobile-drawer-parent-link {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  align-items: center;
+  padding: 11px 14px;
+  color: var(--text-main);
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
 .mobile-drawer-parent {
-  width: 100%;
+  width: 44px;
+  min-width: 44px;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  padding: 11px 14px;
+  justify-content: center;
+  padding: 11px 10px;
   border: 0;
   background: transparent;
   color: var(--text-main);
@@ -681,7 +701,11 @@ p:last-child {
 }
 
 .mobile-drawer-parent:hover,
-.mobile-drawer-group.active > .mobile-drawer-parent,
+.mobile-drawer-parent:focus-visible,
+.mobile-drawer-parent-link:hover,
+.mobile-drawer-parent-link:focus-visible,
+.mobile-drawer-parent-link.active,
+.mobile-drawer-group.active .mobile-drawer-parent,
 .mobile-drawer-parent[aria-expanded="true"] {
   background: var(--primary-subtle);
   color: var(--primary);
@@ -1248,6 +1272,7 @@ p:last-child {
   margin-top: 2px;
 }
 
+.feature-box h3,
 .feature-box h5 {
   font-family: var(--font-sans);
   font-size: 0.92rem;
@@ -2945,6 +2970,7 @@ p:last-child {
   max-width: 600px;
 }
 
+.cta-banner-text h2,
 .cta-banner-text h3 {
   color: #FFFFFF;
   font-size: 1.85rem;
@@ -3565,6 +3591,7 @@ html, body {
 
   /* CTA Banner Mobile */
   .cta-banner-section { padding: 24px 16px; text-align: center; margin-bottom: 20px; border-radius: var(--radius-md); }
+  .cta-banner-text h2,
   .cta-banner-text h3 { font-size: 1.3rem; }
   .cta-banner-text p { font-size: 0.86rem; }
   .cta-banner-actions { justify-content: center; width: 100%; gap: 10px; }
@@ -3948,5 +3975,213 @@ html, body {
 @media (prefers-reduced-motion: reduce) {
   .pharmacy-gallery.facility-gallery {
     scroll-behavior: auto;
+  }
+}
+
+/* ==========================================================================
+   INTRODUCTION DETAIL PAGES & MEDICAL TEAM DIRECTORY
+   ========================================================================== */
+.about-detail-hero {
+  padding: 68px 0 64px;
+  color: #FFFFFF;
+  text-align: center;
+  background:
+    radial-gradient(circle at 20% 15%, rgba(198, 154, 57, 0.2), transparent 32%),
+    linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+}
+
+.about-detail-hero .section-badge {
+  color: var(--gold-light);
+  background: rgba(198, 154, 57, 0.18);
+  border-color: var(--gold);
+}
+
+.about-detail-hero h1 {
+  max-width: 920px;
+  margin: 12px auto 0;
+  color: #FFFFFF;
+}
+
+.about-detail-hero > .container > p {
+  max-width: 780px;
+  margin: 14px auto 0;
+  color: #D1E5DE;
+}
+
+.about-detail-breadcrumb {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+  color: #D1E5DE;
+  font-size: 0.82rem;
+}
+
+.about-detail-breadcrumb a:hover {
+  color: var(--gold-light);
+}
+
+.about-detail-breadcrumb i {
+  color: var(--gold-light);
+  font-size: 0.62rem;
+}
+
+.team-directory-section {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 8% 12%, rgba(198, 154, 57, 0.12), transparent 24%),
+    radial-gradient(circle at 92% 72%, rgba(13, 78, 58, 0.1), transparent 28%),
+    linear-gradient(180deg, var(--bg-surface-alt) 0%, var(--bg-page) 100%);
+}
+
+.team-directory-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(13, 78, 58, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(13, 78, 58, 0.025) 1px, transparent 1px);
+  background-size: 42px 42px;
+}
+
+.team-directory-section > .container {
+  position: relative;
+  z-index: 1;
+}
+
+.team-directory-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+}
+
+.team-profile-card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+}
+
+.team-profile-card .doctor-img-box {
+  height: auto;
+  aspect-ratio: 4 / 5;
+}
+
+.team-profile-card .doctor-img-box img {
+  object-position: top center;
+}
+
+.team-profile-card .doctor-info {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.team-profile-card .doctor-info h2,
+.team-profile-card .doctor-info h3 {
+  margin-bottom: 8px;
+  color: var(--primary-dark);
+  font-size: 1.25rem;
+}
+
+.team-profile-card .doctor-desc {
+  flex: 1;
+  margin-bottom: 0;
+}
+
+.team-directory-section.is-reveal-ready .team-profile-card {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.58s ease var(--team-reveal-delay, 0ms),
+    transform 0.58s cubic-bezier(0.16, 1, 0.3, 1) var(--team-reveal-delay, 0ms),
+    box-shadow var(--transition-normal),
+    border-color var(--transition-normal);
+}
+
+.team-directory-section.is-reveal-ready .team-profile-card.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.team-directory-section .team-profile-card:hover,
+.team-directory-section.is-reveal-ready .team-profile-card.is-visible:hover {
+  transform: translateY(-6px);
+}
+
+.team-directory-cta {
+  margin-top: 46px;
+}
+
+.team-directory-cta .cta-banner-section {
+  margin: 0;
+}
+
+.team-overview-link {
+  margin-top: 30px;
+  text-align: center;
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .team-directory-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .about-detail-hero {
+    padding: 42px 0 40px;
+  }
+
+  .about-detail-hero h1 {
+    font-size: 1.65rem;
+  }
+
+  .about-detail-hero > .container > p {
+    font-size: 0.86rem;
+    line-height: 1.6;
+  }
+
+  .about-detail-breadcrumb {
+    margin-bottom: 14px;
+    font-size: 0.74rem;
+  }
+
+  .team-directory-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  .team-profile-card .doctor-img-box {
+    height: auto;
+    aspect-ratio: 4 / 5;
+  }
+
+  .team-profile-card .doctor-info h2,
+  .team-profile-card .doctor-info h3 {
+    font-size: 1.08rem;
+  }
+
+  .team-directory-cta {
+    margin-top: 30px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .team-directory-section.is-reveal-ready .team-profile-card,
+  .team-directory-section.is-reveal-ready .team-profile-card.is-visible,
+  .team-directory-section .team-profile-card,
+  .team-directory-section .team-profile-card:hover {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .team-directory-section .team-profile-card .doctor-img-box img,
+  .team-directory-section .team-profile-card:hover .doctor-img-box img {
+    transform: none;
+    transition: none;
   }
 }

@@ -9,6 +9,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initHeader();
   initHeroSlider();
   initFacilityCarousels();
+  initTeamProfileReveal();
   initServiceTabs();
   initPriceFilter();
   initFloatingActions();
@@ -28,8 +29,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
 /**
  * Keeps the shared top bar, header and footer identical across every real page.
- * The doctor-team HTML file is only an immediate redirect, so rendering a full
- * site shell there would cause a visible flash before navigation completes.
+ * The legacy doctor-team HTML file redirects immediately, so it is skipped to
+ * avoid a visible shell flash before navigation completes.
  */
 function syncSiteChrome() {
   const pathname = window.location.pathname.replace(/\/{2,}/g, '/').toLowerCase();
@@ -41,7 +42,14 @@ function syncSiteChrome() {
   let activeSection = '';
 
   if (normalizedPath === '/' || pageName === 'index') activeSection = 'home';
-  else if (pageName === 'gioi-thieu' || pageName === 'duoc-lieu') activeSection = 'about';
+  else if (
+    normalizedPath === '/gioi-thieu'
+    || normalizedPath.startsWith('/gioi-thieu/')
+    || pageName === 'gioi-thieu'
+    || pageName === 'duoc-lieu'
+    || pageName === 'doi-ngu-bac-si'
+    || pageName.startsWith('gioi-thieu-')
+  ) activeSection = 'about';
   else if (pageName === 'dich-vu') activeSection = 'services';
   else if (pageName === 'cam-nang') activeSection = 'guide';
   else if (pageName === 'phan-hoi' || pageName.startsWith('phan-hoi-')) activeSection = 'feedback';
@@ -53,9 +61,22 @@ function syncSiteChrome() {
   // matching Guide / Feedback / News link through these stable IDs.
   if (isArticlePage) activeSection = '';
 
-  const activeAttributes = section => activeSection === section
-    ? ' active" aria-current="page'
-    : '';
+  const isAboutOverview = normalizedPath === '/gioi-thieu' || pageName === 'gioi-thieu';
+  const isFeedbackOverview = pageName === 'phan-hoi';
+  const activeAttributes = section => {
+    if (activeSection !== section) return '';
+    if (section === 'about' && !isAboutOverview) return ' active';
+    if (section === 'feedback' && !isFeedbackOverview) return ' active';
+    return ' active" aria-current="page';
+  };
+  const aboutChildAttributes = (route, aliases = []) => (
+    normalizedPath === route || aliases.includes(pageName)
+      ? ' active" aria-current="page'
+      : ''
+  );
+  const feedbackChildAttributes = childPage => (
+    pageName === childPage ? ' active" aria-current="page' : ''
+  );
   const hasBookingModal = Boolean(document.getElementById('bookingModal'));
   const bookingAction = hasBookingModal
     ? `<button type="button" class="btn btn-gold btn-sm" data-modal-target="bookingModal">
@@ -86,12 +107,12 @@ function syncSiteChrome() {
         <nav class="nav-menu" aria-label="Điều hướng chính">
           <div class="nav-item"><a href="/" class="nav-link${activeAttributes('home')}">Trang Chủ</a></div>
           <div class="nav-item">
-            <a href="/pages/gioi-thieu.html" class="nav-link${activeAttributes('about')}">Giới Thiệu <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></a>
+            <a href="/gioi-thieu" class="nav-link${activeAttributes('about')}">Giới Thiệu <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></a>
             <div class="dropdown-menu">
-              <a href="/pages/gioi-thieu.html" class="dropdown-link"><i class="fa-solid fa-landmark" aria-hidden="true"></i> Lịch Sử &amp; Tôn Chỉ Y Đức</a>
-              <a href="/pages/gioi-thieu.html#co-so-vat-chat" class="dropdown-link"><i class="fa-solid fa-hospital" aria-hidden="true"></i> Không Gian &amp; Cơ Sở Vật Chất</a>
-              <a href="/pages/gioi-thieu.html#doi-ngu-bac-si" class="dropdown-link"><i class="fa-solid fa-user-doctor" aria-hidden="true"></i> Đội Ngũ Bác Sĩ</a>
-              <a href="/pages/duoc-lieu.html" class="dropdown-link"><i class="fa-solid fa-leaf" aria-hidden="true"></i> Nguồn Dược Liệu YHCT</a>
+              <a href="/gioi-thieu/lich-su-ton-chi" class="dropdown-link${aboutChildAttributes('/gioi-thieu/lich-su-ton-chi', ['gioi-thieu-lich-su-ton-chi'])}"><i class="fa-solid fa-landmark" aria-hidden="true"></i> Lịch Sử &amp; Tôn Chỉ Y Đức</a>
+              <a href="/gioi-thieu/co-so-vat-chat" class="dropdown-link${aboutChildAttributes('/gioi-thieu/co-so-vat-chat', ['gioi-thieu-co-so-vat-chat'])}"><i class="fa-solid fa-hospital" aria-hidden="true"></i> Không Gian &amp; Cơ Sở Vật Chất</a>
+              <a href="/gioi-thieu/doi-ngu-y-khoa" class="dropdown-link${aboutChildAttributes('/gioi-thieu/doi-ngu-y-khoa', ['gioi-thieu-doi-ngu-y-khoa', 'doi-ngu-bac-si'])}"><i class="fa-solid fa-user-doctor" aria-hidden="true"></i> Đội Ngũ Bác Sĩ</a>
+              <a href="/gioi-thieu/nguon-duoc-lieu" class="dropdown-link${aboutChildAttributes('/gioi-thieu/nguon-duoc-lieu', ['duoc-lieu'])}"><i class="fa-solid fa-leaf" aria-hidden="true"></i> Nguồn Dược Liệu YHCT</a>
             </div>
           </div>
           <div class="nav-item">
@@ -107,10 +128,10 @@ function syncSiteChrome() {
           <div class="nav-item">
             <a href="/pages/phan-hoi.html" class="nav-link${activeAttributes('feedback')}" id="articleFeedbackNav">Phản Hồi Người Bệnh <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></a>
             <div class="dropdown-menu">
-              <a href="/pages/phan-hoi-suy-gian-tinh-mach.html" class="dropdown-link"><i class="fa-solid fa-heart-pulse" aria-hidden="true"></i> Suy Giãn Tĩnh Mạch</a>
-              <a href="/pages/phan-hoi-hiem-muon.html" class="dropdown-link"><i class="fa-solid fa-baby" aria-hidden="true"></i> Hiếm Muộn Nữ Giới</a>
-              <a href="/pages/phan-hoi-xuong-khop.html" class="dropdown-link"><i class="fa-solid fa-bone" aria-hidden="true"></i> Cơ Xương Khớp</a>
-              <a href="/pages/phan-hoi-benh-u.html" class="dropdown-link"><i class="fa-solid fa-shield-virus" aria-hidden="true"></i> Hỗ Trợ Người Bệnh U</a>
+              <a href="/pages/phan-hoi-suy-gian-tinh-mach.html" class="dropdown-link${feedbackChildAttributes('phan-hoi-suy-gian-tinh-mach')}"><i class="fa-solid fa-heart-pulse" aria-hidden="true"></i> Suy Giãn Tĩnh Mạch</a>
+              <a href="/pages/phan-hoi-hiem-muon.html" class="dropdown-link${feedbackChildAttributes('phan-hoi-hiem-muon')}"><i class="fa-solid fa-baby" aria-hidden="true"></i> Hiếm Muộn Nữ Giới</a>
+              <a href="/pages/phan-hoi-xuong-khop.html" class="dropdown-link${feedbackChildAttributes('phan-hoi-xuong-khop')}"><i class="fa-solid fa-bone" aria-hidden="true"></i> Cơ Xương Khớp</a>
+              <a href="/pages/phan-hoi-benh-u.html" class="dropdown-link${feedbackChildAttributes('phan-hoi-benh-u')}"><i class="fa-solid fa-shield-virus" aria-hidden="true"></i> Hỗ Trợ Người Bệnh U</a>
             </div>
           </div>
           <div class="nav-item"><a href="/pages/tin-tuc.html" class="nav-link${activeAttributes('news')}" id="articleNewsNav">Tin Tức &amp; Bài Viết</a></div>
@@ -148,17 +169,17 @@ function syncSiteChrome() {
               <a href="/pages/dich-vu.html#hiem-muon"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i> Hiếm Muộn Nữ Giới</a>
               <a href="/pages/dich-vu.html#benh-ly-xuong-khop"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i> Bệnh Lý Xương Khớp &amp; Cột Sống</a>
               <a href="/pages/dich-vu.html#ho-tro-benh-u"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i> Hỗ Trợ Người Bệnh U</a>
-              <a href="/pages/duoc-lieu.html"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i> Sắc Thuốc Thang Đóng Túi Tiệt Trùng</a>
+              <a href="/gioi-thieu/nguon-duoc-lieu"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i> Sắc Thuốc Thang Đóng Túi Tiệt Trùng</a>
             </div>
           </div>
           <div class="footer-col">
             <h4>Thông Tin Hữu Ích</h4>
             <div class="footer-links">
-              <a href="/pages/gioi-thieu.html"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i> Về Ông Phạm Bá Tuân</a>
-              <a href="/#doi-ngu-bac-si"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i> Đội Ngũ Lương Y &amp; Thầy Thuốc</a>
+              <a href="/gioi-thieu/doi-ngu-y-khoa"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i> Về Ông Phạm Bá Tuân</a>
+              <a href="/gioi-thieu/doi-ngu-y-khoa"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i> Đội Ngũ Lương Y &amp; Thầy Thuốc</a>
               <a href="/#quy-trinh"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i> Quy Trình Khám Tứ Chẩn</a>
               <a href="/#bang-gia"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i> Bảng Giá Dịch Vụ Niêm Yết</a>
-              <a href="/pages/duoc-lieu.html"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i> Vườn Thảo Dược GACP-WHO</a>
+              <a href="/gioi-thieu/nguon-duoc-lieu"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i> Vườn Thảo Dược GACP-WHO</a>
               <a href="/pages/cam-nang.html"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i> Cẩm Nang Phòng Bệnh</a>
             </div>
           </div>
@@ -179,7 +200,7 @@ function syncSiteChrome() {
         </div>
         <div class="footer-bottom">
           <div>© 2026 <strong>Phòng Chẩn Trị YHCT Phạm Bá Tuân</strong>. Bản quyền thuộc về Hệ thống Y Học Cổ Truyền Phạm Bá Tuân.</div>
-          <div class="footer-bottom-links"><a href="/">Trang chủ</a><a href="/pages/gioi-thieu.html">Giới thiệu</a><a href="/pages/dich-vu.html">Chuyên khoa</a><a href="/pages/cam-nang.html">Cẩm nang</a><a href="/pages/phan-hoi.html">Phản hồi</a><a href="/pages/tin-tuc.html">Tin tức</a><a href="/pages/lien-he.html">Liên hệ</a></div>
+          <div class="footer-bottom-links"><a href="/">Trang chủ</a><a href="/gioi-thieu">Giới thiệu</a><a href="/pages/dich-vu.html">Chuyên khoa</a><a href="/pages/cam-nang.html">Cẩm nang</a><a href="/pages/phan-hoi.html">Phản hồi</a><a href="/pages/tin-tuc.html">Tin tức</a><a href="/pages/lien-he.html">Liên hệ</a></div>
         </div>
       </div>
     </footer>`;
@@ -246,9 +267,7 @@ function initFloatingActions() {
 
   if (!actions) {
     const hasBookingModal = Boolean(document.getElementById('bookingModal'));
-    const bookingHref = window.location.pathname.includes('/pages/')
-      ? '../index.html#dat-lich'
-      : '#dat-lich';
+    const bookingHref = '/#dat-lich';
     const bookingAction = hasBookingModal
       ? `<button class="float-btn float-book" data-modal-target="bookingModal" title="Đặt Lịch Khám" aria-label="Đặt Lịch Khám">
           <i class="fa-solid fa-calendar-days"></i>
@@ -752,6 +771,45 @@ function initFacilityCarousels() {
   });
 }
 
+/**
+ * Reveals team profiles gently as they enter the viewport. Cards remain fully
+ * visible when JavaScript, IntersectionObserver or motion is unavailable.
+ */
+function initTeamProfileReveal() {
+  const sections = document.querySelectorAll('[data-team-directory]');
+  if (!sections.length) return;
+
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const canObserve = 'IntersectionObserver' in window;
+
+  sections.forEach(section => {
+    const profiles = Array.from(section.querySelectorAll('[data-team-profile]'));
+    if (!profiles.length) return;
+
+    if (reduceMotion || !canObserve) {
+      profiles.forEach(profile => profile.classList.add('is-visible'));
+      return;
+    }
+
+    section.classList.add('is-reveal-ready');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      });
+    }, {
+      threshold: 0.12,
+      rootMargin: '0px 0px -8% 0px'
+    });
+
+    profiles.forEach((profile, index) => {
+      profile.style.setProperty('--team-reveal-delay', `${(index % 3) * 90}ms`);
+      observer.observe(profile);
+    });
+  });
+}
+
 /* ==========================================================================
    1. HEADER & NAVIGATION
    ========================================================================== */
@@ -794,18 +852,23 @@ function initHeader() {
       const submenuLinks = Array.from(navItem.querySelectorAll(':scope > .dropdown-menu > .dropdown-link'));
       const label = parentLink.textContent.trim();
       const isActive = parentLink.classList.contains('active');
+      const parentCurrent = parentLink.getAttribute('aria-current');
 
       if (!submenuLinks.length) {
-        return `<a href="${parentLink.getAttribute('href') || '#'}" class="mobile-drawer-link${isActive ? ' active' : ''}"><span>${label}</span><i class="fa-solid fa-chevron-right"></i></a>`;
+        return `<a href="${parentLink.getAttribute('href') || '#'}" class="mobile-drawer-link${isActive ? ' active' : ''}"${parentCurrent ? ` aria-current="${parentCurrent}"` : ''}><span>${label}</span><i class="fa-solid fa-chevron-right"></i></a>`;
       }
 
       const submenuId = `mobile-submenu-${index}`;
-      const children = submenuLinks.map(link =>
-        `<a href="${link.getAttribute('href') || '#'}" class="mobile-drawer-sublink${link.classList.contains('active') ? ' active' : ''}">${link.innerHTML}</a>`
-      ).join('');
+      const children = submenuLinks.map(link => {
+        const childCurrent = link.getAttribute('aria-current');
+        return `<a href="${link.getAttribute('href') || '#'}" class="mobile-drawer-sublink${link.classList.contains('active') ? ' active' : ''}"${childCurrent ? ` aria-current="${childCurrent}"` : ''}>${link.innerHTML}</a>`;
+      }).join('');
 
       return `<div class="mobile-drawer-group${isActive ? ' active' : ''}">
-        <button class="mobile-drawer-parent" type="button" aria-expanded="false" aria-controls="${submenuId}"><span>${label}</span><i class="fa-solid fa-chevron-down"></i></button>
+        <div class="mobile-drawer-parent-row">
+          <a href="${parentLink.getAttribute('href') || '#'}" class="mobile-drawer-parent-link${isActive ? ' active' : ''}"${parentCurrent ? ` aria-current="${parentCurrent}"` : ''}><span>${label}</span></a>
+          <button class="mobile-drawer-parent" type="button" aria-label="Mở các mục con của ${label}" aria-expanded="false" aria-controls="${submenuId}"><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button>
+        </div>
         <div class="mobile-drawer-submenu" id="${submenuId}" hidden>${children}</div>
       </div>`;
     }).join('');
@@ -879,6 +942,10 @@ function initHeader() {
   });
 
   document.querySelectorAll('.mobile-drawer-link').forEach(link => {
+    link.addEventListener('click', closeDrawer);
+  });
+
+  document.querySelectorAll('.mobile-drawer-parent-link').forEach(link => {
     link.addEventListener('click', closeDrawer);
   });
 
@@ -1449,13 +1516,13 @@ function initSearch() {
   const searchResults = document.getElementById('globalSearchResults');
 
   const defaultItems = [
-    { title: 'Điều Trị Suy Giãn Tĩnh Mạch Chi Dưới Không Phẫu Thuật', type: 'Chuyên khoa', link: 'pages/dich-vu.html#suy-gian-tinh-mach' },
-    { title: 'Điều Trị Hiếm Muộn Nữ Bằng Y Học Cổ Truyền', type: 'Chuyên khoa', link: 'pages/dich-vu.html#hiem-muon' },
-    { title: 'Bệnh Lý Xương Khớp, Thoát Vị Đĩa Đệm & Thoái Hóa Khớp', type: 'Chuyên khoa', link: 'pages/dich-vu.html#benh-ly-xuong-khop' },
-    { title: 'Hỗ Trợ Người Bệnh U & Bồi Bổ Miễn Dịch (Phù Chính Khu Tà)', type: 'Chuyên khoa', link: 'pages/dich-vu.html#ho-tro-benh-u' },
-    { title: 'Ông Phạm Bá Tuân - Giám Đốc Phòng Chẩn Trị YHCT', type: 'Bác sĩ', link: 'pages/gioi-thieu.html#doi-ngu-bac-si' },
-    { title: 'Quy Trình Sắc Thuốc Thang Đóng Túi Tiệt Trùng GACP', type: 'Dược liệu', link: 'pages/duoc-lieu.html' },
-    { title: 'Bảng Giá Dịch Vụ Khám & Trị Liệu Niêm Yết', type: 'Bảng giá', link: 'index.html#bang-gia' }
+    { title: 'Điều Trị Suy Giãn Tĩnh Mạch Chi Dưới Không Phẫu Thuật', type: 'Chuyên khoa', link: '/pages/dich-vu.html#suy-gian-tinh-mach' },
+    { title: 'Điều Trị Hiếm Muộn Nữ Bằng Y Học Cổ Truyền', type: 'Chuyên khoa', link: '/pages/dich-vu.html#hiem-muon' },
+    { title: 'Bệnh Lý Xương Khớp, Thoát Vị Đĩa Đệm & Thoái Hóa Khớp', type: 'Chuyên khoa', link: '/pages/dich-vu.html#benh-ly-xuong-khop' },
+    { title: 'Hỗ Trợ Người Bệnh U & Bồi Bổ Miễn Dịch (Phù Chính Khu Tà)', type: 'Chuyên khoa', link: '/pages/dich-vu.html#ho-tro-benh-u' },
+    { title: 'Ông Phạm Bá Tuân - Người Khai Sinh Phòng Chẩn Trị YHCT', type: 'Đội ngũ', link: '/gioi-thieu/doi-ngu-y-khoa' },
+    { title: 'Quy Trình Sắc Thuốc Thang Đóng Túi Tiệt Trùng GACP', type: 'Dược liệu', link: '/gioi-thieu/nguon-duoc-lieu' },
+    { title: 'Bảng Giá Dịch Vụ Khám & Trị Liệu Niêm Yết', type: 'Bảng giá', link: '/#bang-gia' }
   ];
 
   searchInput?.addEventListener('input', (e) => {
