@@ -103,6 +103,7 @@ function syncSiteChrome() {
   else if (
     normalizedPath === '/chuyen-khoa'
     || normalizedPath.startsWith('/chuyen-khoa/')
+    || pageName === 'chuyen-khoa'
     || pageName === 'dich-vu'
     || pageName.startsWith('chuyen-khoa-')
   ) activeSection = 'services';
@@ -117,7 +118,7 @@ function syncSiteChrome() {
   if (isArticlePage) activeSection = '';
 
   const isAboutOverview = normalizedPath === '/gioi-thieu' || pageName === 'gioi-thieu';
-  const isServicesOverview = normalizedPath === '/chuyen-khoa' || pageName === 'dich-vu';
+  const isServicesOverview = normalizedPath === '/chuyen-khoa' || pageName === 'chuyen-khoa' || pageName === 'dich-vu';
   const isFeedbackOverview = pageName === 'phan-hoi';
   const activeAttributes = section => {
     if (activeSection !== section) return '';

@@ -1491,7 +1491,8 @@ p:last-child {
   flex-direction: column;
 }
 
-.service-card-body h4 {
+.service-card-body h4,
+.service-card-body h3 {
   font-size: 1.18rem;
   margin-bottom: 10px;
   color: var(--primary-dark);
