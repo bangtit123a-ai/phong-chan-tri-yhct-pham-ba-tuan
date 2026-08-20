@@ -5175,6 +5175,205 @@ html, body {
 /* ==========================================================================
    INTRODUCTION DETAIL PAGES & MEDICAL TEAM DIRECTORY
    ========================================================================== */
+.about-hub-page {
+  min-height: 68vh;
+  background:
+    radial-gradient(circle at 12% 18%, rgba(198, 154, 57, 0.1), transparent 28%),
+    radial-gradient(circle at 88% 78%, rgba(13, 78, 58, 0.08), transparent 30%),
+    #FCFBF7;
+}
+
+.about-hub-hero {
+  padding: 72px 0 34px;
+  text-align: center;
+}
+
+.about-hub-hero .section-badge {
+  color: var(--gold-dark);
+  background: #FFF8E8;
+  border-color: rgba(198, 154, 57, 0.42);
+}
+
+.about-hub-hero h1 {
+  max-width: 850px;
+  margin: 14px auto 0;
+  color: var(--primary-dark);
+  font-size: clamp(2rem, 4vw, 3.25rem);
+  line-height: 1.14;
+}
+
+.about-hub-hero p {
+  margin: 14px auto 0;
+  color: var(--text-muted);
+  font-size: 1rem;
+}
+
+.about-hub-directory {
+  padding: 18px 0 84px;
+}
+
+.about-hub-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.about-hub-card {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  min-height: 230px;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: hidden;
+  padding: 26px;
+  color: var(--primary-dark);
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgba(13, 78, 58, 0.15);
+  border-radius: 22px;
+  box-shadow: 0 14px 34px rgba(7, 48, 36, 0.08);
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.about-hub-card::after {
+  content: '';
+  position: absolute;
+  right: -38px;
+  bottom: -46px;
+  width: 130px;
+  height: 130px;
+  pointer-events: none;
+  background: rgba(198, 154, 57, 0.1);
+  border-radius: 50%;
+  transition: transform 0.25s ease;
+}
+
+.about-hub-card:hover {
+  color: var(--primary-dark);
+  border-color: rgba(198, 154, 57, 0.72);
+  box-shadow: 0 18px 40px rgba(7, 48, 36, 0.14);
+  transform: translateY(-6px);
+}
+
+.about-hub-card:hover::after {
+  transform: scale(1.16);
+}
+
+.about-hub-card:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 4px;
+}
+
+.about-hub-number {
+  position: absolute;
+  top: 20px;
+  right: 22px;
+  color: rgba(13, 78, 58, 0.22);
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+
+.about-hub-icon {
+  display: grid;
+  width: 58px;
+  height: 58px;
+  place-items: center;
+  margin-bottom: 24px;
+  color: var(--gold-dark);
+  background: #FFF8E8;
+  border: 1px solid rgba(198, 154, 57, 0.38);
+  border-radius: 18px;
+  font-size: 1.35rem;
+}
+
+.about-hub-card h2 {
+  position: relative;
+  z-index: 1;
+  min-height: 3.1em;
+  margin: 0 0 18px;
+  color: var(--primary-dark);
+  font-size: 1.08rem;
+  line-height: 1.48;
+}
+
+.about-hub-action {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--primary);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.about-hub-card:hover .about-hub-action i {
+  transform: translateX(4px);
+}
+
+.about-hub-action i {
+  transition: transform 0.2s ease;
+}
+
+@media (max-width: 1023px) {
+  .about-hub-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .about-hub-hero {
+    padding: 44px 0 24px;
+  }
+
+  .about-hub-hero h1 {
+    font-size: 1.65rem;
+  }
+
+  .about-hub-hero p {
+    font-size: 0.84rem;
+  }
+
+  .about-hub-directory {
+    padding: 12px 0 54px;
+  }
+
+  .about-hub-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .about-hub-card {
+    min-height: 154px;
+    padding: 20px;
+    border-radius: 18px;
+  }
+
+  .about-hub-icon {
+    width: 46px;
+    height: 46px;
+    margin-bottom: 14px;
+    border-radius: 14px;
+    font-size: 1.05rem;
+  }
+
+  .about-hub-number {
+    top: 16px;
+    right: 18px;
+    font-size: 1.35rem;
+  }
+
+  .about-hub-card h2 {
+    min-height: 0;
+    margin-bottom: 10px;
+    font-size: 0.94rem;
+  }
+
+  .about-hub-action {
+    font-size: 0.74rem;
+  }
+}
+
 .about-detail-hero {
   padding: 68px 0 64px;
   color: #FFFFFF;
