@@ -27,10 +27,10 @@
   if (legacySearchInput) legacySearchInput.id = 'siteWideSearchInput';
 
   const searchItems = [
-    { title: 'Suy giãn tĩnh mạch chi dưới', type: 'Chuyên khoa', link: '/pages/dich-vu.html#suy-gian-tinh-mach', keywords: 'suy gian tinh mach chân phù nề nổi gân xanh đau chân tuần hoàn' },
-    { title: 'Hiếm muộn nữ giới', type: 'Chuyên khoa', link: '/pages/dich-vu.html#hiem-muon', keywords: 'hiem muon vô sinh khó mang thai điều hòa kinh nguyệt phụ khoa' },
-    { title: 'Bệnh lý cơ xương khớp và cột sống', type: 'Chuyên khoa', link: '/pages/dich-vu.html#benh-ly-xuong-khop', keywords: 'xuong khop đau lưng đau gối thoát vị đĩa đệm thoái hóa cột sống tê bì' },
-    { title: 'Hỗ trợ nâng cao thể trạng người bệnh u', type: 'Chuyên khoa', link: '/pages/dich-vu.html#ho-tro-benh-u', keywords: 'benh u ung thư miễn dịch bồi bổ phù chính khu tà nâng cao thể trạng' },
+    { title: 'Suy giãn tĩnh mạch chi dưới', type: 'Chuyên khoa', link: '/chuyen-khoa/suy-gian-tinh-mach', keywords: 'suy gian tinh mach chân phù nề nổi gân xanh đau chân tuần hoàn' },
+    { title: 'Hiếm muộn nữ giới', type: 'Chuyên khoa', link: '/chuyen-khoa/hiem-muon-nu', keywords: 'hiem muon vô sinh khó mang thai điều hòa kinh nguyệt phụ khoa' },
+    { title: 'Bệnh lý cơ xương khớp và cột sống', type: 'Chuyên khoa', link: '/chuyen-khoa/co-xuong-khop', keywords: 'xuong khop đau lưng đau gối thoát vị đĩa đệm thoái hóa cột sống tê bì' },
+    { title: 'Hỗ trợ nâng cao thể trạng người bệnh u', type: 'Chuyên khoa', link: '/chuyen-khoa/ho-tro-nguoi-benh-u', keywords: 'benh u ung thư miễn dịch bồi bổ phù chính khu tà nâng cao thể trạng' },
     { title: 'Châm cứu truyền thống', type: 'Dịch vụ', link: '/index.html#bang-gia', keywords: 'cham cuu kim châm trị liệu giảm đau đông y' },
     { title: 'Xoa bóp bấm huyệt', type: 'Dịch vụ', link: '/index.html#bang-gia', keywords: 'xoa bop bam huyet massage trị liệu đau mỏi cổ vai gáy' },
     { title: 'Cứu ngải, giác hơi và dưỡng sinh', type: 'Dịch vụ', link: '/index.html#bang-gia', keywords: 'cuu ngai giac hoi cao gio dưỡng sinh phục hồi' },
@@ -56,7 +56,11 @@
     { url: '/gioi-thieu/lich-su-ton-chi', name: 'Lịch sử & Tôn chỉ' },
     { url: '/gioi-thieu/co-so-vat-chat', name: 'Cơ sở vật chất' },
     { url: '/gioi-thieu/doi-ngu-y-khoa', name: 'Đội ngũ Y khoa' },
-    { url: '/pages/dich-vu.html', name: 'Chuyên khoa' },
+    { url: '/chuyen-khoa', name: 'Chuyên khoa' },
+    { url: '/chuyen-khoa/suy-gian-tinh-mach', name: 'Suy giãn tĩnh mạch' },
+    { url: '/chuyen-khoa/hiem-muon-nu', name: 'Hiếm muộn nữ' },
+    { url: '/chuyen-khoa/co-xuong-khop', name: 'Cơ xương khớp' },
+    { url: '/chuyen-khoa/ho-tro-nguoi-benh-u', name: 'Hỗ trợ người bệnh U' },
     { url: '/gioi-thieu/nguon-duoc-lieu', name: 'Dược liệu' },
     { url: '/pages/cam-nang.html', name: 'Cẩm nang' },
     { url: '/pages/phan-hoi.html', name: 'Phản hồi người bệnh' },

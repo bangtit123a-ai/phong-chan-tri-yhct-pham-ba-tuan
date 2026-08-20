@@ -8,4 +8,14 @@
 /gioi-thieu/co-so-vat-chat /pages/gioi-thieu-co-so-vat-chat 200
 /gioi-thieu/doi-ngu-y-khoa /pages/gioi-thieu-doi-ngu-y-khoa 200
 /gioi-thieu/nguon-duoc-lieu /pages/duoc-lieu 200
+/chuyen-khoa/ /chuyen-khoa 301
+/chuyen-khoa/suy-gian-tinh-mach/ /chuyen-khoa/suy-gian-tinh-mach 301
+/chuyen-khoa/hiem-muon-nu/ /chuyen-khoa/hiem-muon-nu 301
+/chuyen-khoa/co-xuong-khop/ /chuyen-khoa/co-xuong-khop 301
+/chuyen-khoa/ho-tro-nguoi-benh-u/ /chuyen-khoa/ho-tro-nguoi-benh-u 301
+/chuyen-khoa /pages/dich-vu 200
+/chuyen-khoa/suy-gian-tinh-mach /pages/chuyen-khoa-suy-gian-tinh-mach 200
+/chuyen-khoa/hiem-muon-nu /pages/chuyen-khoa-hiem-muon-nu 200
+/chuyen-khoa/co-xuong-khop /pages/chuyen-khoa-xuong-khop 200
+/chuyen-khoa/ho-tro-nguoi-benh-u /pages/chuyen-khoa-ho-tro-benh-u 200
 /bai-viet/* /pages/chi-tiet-tin-tuc 200
