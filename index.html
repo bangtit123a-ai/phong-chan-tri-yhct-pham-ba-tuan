@@ -16,15 +16,18 @@
   <link rel="shortcut icon" type="image/x-icon" href="/favicon.ico">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
-  <title>Phòng Chẩn Trị YHCT Phạm Bá Tuân | Tinh Hoa Y Học Cổ Truyền & Trị Liệu Chuyên Sâu</title>
+  <link rel="canonical" href="https://dongyphambatuan.com/">
+  <title>Phòng Chẩn Trị YHCT Phạm Bá Tuân | Trang Chủ</title>
   
   <!-- SEO & Meta Tags -->
-  <meta name="description" content="Phòng chẩn trị YHCT Phạm Bá Tuân - Thăm khám tỉ mỉ, biện chứng luận trị, điều trị chuyên sâu Cơ Xương Khớp, Thoát vị đĩa đệm, Thần kinh tọa, Mất ngủ, Tiêu hóa bằng thảo dược sạch GACP-WHO, Châm cứu, Cấy chỉ, Bấm huyệt.">
-  <meta name="keywords" content="phòng chẩn trị YHCT Phạm Bá Tuân, đông y phạm bá tuân, châm cứu cấy chỉ, trị thoát vị đĩa đệm đông y, đau thần kinh tọa, thuốc bắc chuẩn GACP">
-  <meta property="og:title" content="Phòng Chẩn Trị YHCT Phạm Bá Tuân - Tinh Hoa Y Học Cổ Truyền">
-  <meta property="og:description" content="Hệ thống thăm khám và điều trị Y học cổ truyền chuyên sâu, kết hợp chẩn đoán hiện đại. 100% Dược liệu sạch chuẩn GACP-WHO.">
+  <meta name="description" content="Phòng Chẩn trị YHCT Phạm Bá Tuân tại Bách Thuận, Thái Bình. Thăm khám suy giãn tĩnh mạch, hiếm muộn nữ, cơ xương khớp và hỗ trợ người bệnh u.">
+  <meta name="keywords" content="Phòng Chẩn trị YHCT Phạm Bá Tuân, Đông y Phạm Bá Tuân, suy giãn tĩnh mạch, hiếm muộn nữ, cơ xương khớp, hỗ trợ người bệnh u">
+  <meta property="og:title" content="Phòng Chẩn Trị YHCT Phạm Bá Tuân | Trang Chủ">
+  <meta property="og:description" content="Thăm khám và chăm sóc sức khỏe theo Y học cổ truyền tại Bách Thuận, Thái Bình.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1200&q=80">
+  <meta property="og:url" content="https://dongyphambatuan.com/">
+  <meta property="og:site_name" content="Phòng Chẩn trị YHCT Phạm Bá Tuân">
+  <meta property="og:image" content="https://dongyphambatuan.com/images/logo-pham-ba-tuan.png">
   
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -37,27 +40,53 @@
   <!-- Main Stylesheet -->
   <link rel="stylesheet" href="css/style.css?v=20260820-3">
 
-  <!-- Schema.org Structured Data -->
+  <!-- Schema.org Structured Data: site name, logo and clinic details -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "MedicalClinic",
-    "name": "Phòng Chẩn Trị Y Học Cổ Truyền Phạm Bá Tuân",
-    "image": "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1200&q=80",
-    "telephone": "0865 666 261",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "Xóm 3, Thôn Liên Hồng, xã Bách Thuận",
-      "addressRegion": "Thái Bình",
-      "addressCountry": "VN"
-    },
-    "openingHoursSpecification": {
-      "@type": "OpeningHoursSpecification",
-      "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
-      "opens": "08:00",
-      "closes": "17:00"
-    },
-    "priceRange": "$$"
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://dongyphambatuan.com/#website",
+        "url": "https://dongyphambatuan.com/",
+        "name": "Phòng Chẩn trị YHCT Phạm Bá Tuân",
+        "alternateName": [
+          "YHCT Phạm Bá Tuân",
+          "Đông y Phạm Bá Tuân",
+          "dongyphambatuan.com"
+        ],
+        "publisher": { "@id": "https://dongyphambatuan.com/#clinic" }
+      },
+      {
+        "@type": ["MedicalClinic", "Organization"],
+        "@id": "https://dongyphambatuan.com/#clinic",
+        "name": "Phòng Chẩn trị YHCT Phạm Bá Tuân",
+        "alternateName": "Đông y Phạm Bá Tuân",
+        "url": "https://dongyphambatuan.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://dongyphambatuan.com/images/logo-pham-ba-tuan.png",
+          "contentUrl": "https://dongyphambatuan.com/images/logo-pham-ba-tuan.png",
+          "width": 1278,
+          "height": 1230
+        },
+        "image": "https://dongyphambatuan.com/images/logo-pham-ba-tuan.png",
+        "telephone": "+84 865 666 261",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Xóm 3, Thôn Liên Hồng, xã Bách Thuận",
+          "addressLocality": "Bách Thuận",
+          "addressRegion": "Thái Bình",
+          "addressCountry": "VN"
+        },
+        "openingHoursSpecification": {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+          "opens": "08:00",
+          "closes": "17:00"
+        }
+      }
+    ]
   }
   </script>
 </head>
