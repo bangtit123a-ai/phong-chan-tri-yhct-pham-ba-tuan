@@ -174,7 +174,6 @@ function buildTelegramMessage(appointment, request, receivedAt) {
     `Họ tên: ${appointment.fullname}`,
     `Số điện thoại: ${appointment.phone}`,
     `Chuyên khoa: ${appointment.service}`,
-    `Bác sĩ / lương y yêu cầu: ${appointment.doctor || 'Không chỉ định'}`,
     `Ngày hẹn: ${appointment.date || 'Chưa chọn'}`,
     `Khung giờ: ${appointment.time || 'Chưa chọn'}`,
     `Triệu chứng / ghi chú: ${appointment.note || 'Không có'}`,
@@ -254,7 +253,6 @@ export async function onRequest(context) {
       }),
       phone: normalizePhone(data.phone),
       service: normalizeText(data.service, 'chuyên khoa', { max: 120 }) || DEFAULT_SERVICE,
-      doctor: normalizeText(data.doctor, 'bác sĩ / lương y', { max: 100 }),
       date: normalizeDate(data.date),
       time: normalizeText(data.time, 'khung giờ', { max: 80 }),
       note: normalizeText(data.note, 'triệu chứng / ghi chú', { max: 1800 })

@@ -1961,14 +1961,17 @@ p:last-child {
   grid-template-columns: repeat(4, minmax(0, 1fr));
   justify-content: center;
   gap: 16px;
-  align-items: start;
+  align-items: stretch;
   width: 100%;
   max-width: 1240px;
   margin-inline: auto;
 }
 
 .patient-story-card {
+  display: flex;
+  flex-direction: column;
   width: 100%;
+  height: 420px;
   min-width: 0;
   background: #FFFFFF;
   border: 1px solid var(--border-color);
@@ -1976,6 +1979,12 @@ p:last-child {
   border-radius: 14px;
   overflow: hidden;
   box-shadow: var(--shadow-sm);
+}
+
+.patient-story-card > .patient-story-media,
+.patient-story-card > .video-embed-wrapper {
+  flex: 0 0 auto;
+  width: 100%;
 }
 
 .patient-story-media {
@@ -2009,13 +2018,13 @@ p:last-child {
   font-size: 0.8rem;
 }
 
-.patient-story-media-note {
-  color: var(--text-muted);
-  font-size: 0.68rem;
-}
-
 .patient-story-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
   padding: 14px;
+  overflow: hidden;
 }
 
 .patient-story-head {
@@ -2045,10 +2054,14 @@ p:last-child {
 }
 
 .patient-story-name {
+  display: -webkit-box;
+  overflow: hidden;
   margin: 0 0 4px;
   color: var(--primary-dark);
   font-size: 0.92rem;
   line-height: 1.35;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
 }
 
 .patient-story-tag {
@@ -2061,14 +2074,21 @@ p:last-child {
   color: var(--primary);
   font-size: 0.68rem;
   font-weight: 700;
+  line-height: 1.35;
+  max-height: calc(2.7em + 6px);
+  overflow: hidden;
 }
 
 .patient-story-text {
+  display: -webkit-box;
+  overflow: hidden;
   margin: 0 0 11px;
   color: #334155;
   font-size: 0.8rem;
   font-style: normal;
   line-height: 1.55;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 5;
 }
 
 .patient-story-text:last-child {
@@ -2184,12 +2204,13 @@ p:last-child {
   }
 
   .patient-story-card {
+    height: 400px;
     border-radius: 12px;
   }
 
   .patient-story-media {
-    aspect-ratio: auto;
-    min-height: 100px;
+    aspect-ratio: 16 / 9;
+    min-height: 0;
     gap: 4px;
     padding: 8px;
   }
@@ -2202,10 +2223,6 @@ p:last-child {
 
   .patient-story-media strong {
     font-size: 0.72rem;
-  }
-
-  .patient-story-media-note {
-    display: none;
   }
 
   .patient-story-body {
@@ -2264,6 +2281,15 @@ p:last-child {
 
   .patient-story-card.story-expanded .patient-story-toggle i {
     transform: rotate(180deg);
+  }
+
+  .patient-story-card.story-expanded {
+    height: auto;
+    min-height: 400px;
+  }
+
+  .patient-story-card.story-expanded .patient-story-body {
+    overflow: visible;
   }
 
   .patient-story-meta {
@@ -2435,6 +2461,12 @@ p:last-child {
   line-height: 1.28;
 }
 
+.article-detail-meta {
+  display: flex;
+  justify-content: center;
+  margin-top: 10px;
+}
+
 .article-hero-image,
 .article-content-image {
   display: block;
@@ -2570,13 +2602,49 @@ p:last-child {
 }
 
 .news-grid.article-related-grid {
-  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
-  gap: 18px;
+  display: grid;
+  grid-template-columns: none;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - 42px) / 4);
+  gap: 14px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 4px 3px 12px;
+  scroll-padding-inline: 3px;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-inline: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-color: color-mix(in srgb, var(--primary) 45%, transparent) transparent;
+  scrollbar-width: thin;
+}
+
+.news-grid.article-related-grid::-webkit-scrollbar {
+  height: 6px;
+}
+
+.news-grid.article-related-grid::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--primary) 45%, transparent);
+  border-radius: 999px;
+}
+
+.news-grid.article-related-grid::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.news-grid.article-related-grid:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--gold) 70%, transparent);
+  outline-offset: 5px;
 }
 
 .related-article-link {
   color: inherit;
   text-decoration: none;
+}
+
+.related-article-card {
+  min-width: 0;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
 }
 
 .related-article-link:focus-visible {
@@ -2585,18 +2653,22 @@ p:last-child {
 }
 
 .related-article-card .news-img {
-  height: 150px;
+  height: 118px;
 }
 
 .related-article-card .news-body {
-  padding: 18px;
+  padding: 13px;
 }
 
 .related-article-card .news-body h3 {
-  margin: 8px 0 10px;
+  display: -webkit-box;
+  overflow: hidden;
+  margin: 6px 0 8px;
   color: var(--primary-dark);
-  font-size: 1rem;
-  line-height: 1.4;
+  font-size: 0.86rem;
+  line-height: 1.35;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
 }
 
 .related-article-link:hover .news-body h3,
@@ -2608,13 +2680,30 @@ p:last-child {
   display: -webkit-box;
   overflow: hidden;
   -webkit-box-orient: vertical;
-  -webkit-line-clamp: 3;
+  -webkit-line-clamp: 2;
+  font-size: 0.75rem;
+  line-height: 1.45;
+}
+
+.related-article-card .news-cat {
+  font-size: 0.65rem;
+}
+
+.related-article-card .news-readmore {
+  margin-top: 10px;
+  font-size: 0.72rem;
 }
 
 .related-article-link:hover .news-readmore,
 .related-article-link:focus-visible .news-readmore {
   color: var(--gold-dark);
   gap: 9px;
+}
+
+@media (max-width: 900px) {
+  .news-grid.article-related-grid {
+    grid-auto-columns: minmax(210px, 46%);
+  }
 }
 
 @media (max-width: 640px) {
@@ -2629,6 +2718,25 @@ p:last-child {
 
   .article-related-title {
     font-size: 1.35rem;
+  }
+
+  .article-related-header {
+    margin-bottom: 18px;
+  }
+
+  .news-grid.article-related-grid {
+    grid-auto-columns: minmax(230px, 84%);
+    gap: 12px;
+    margin-inline: -3px;
+    padding-bottom: 10px;
+  }
+
+  .related-article-card .news-img {
+    height: 122px;
+  }
+
+  .related-article-card .news-body {
+    padding: 12px;
   }
 }
 
@@ -2708,6 +2816,22 @@ p:last-child {
   justify-content: space-between;
   padding-top: 12px;
   border-top: 1px solid var(--border-color);
+}
+
+.article-view-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-left: auto;
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.article-detail-meta .article-view-count {
+  margin-left: 0;
+  font-size: 0.84rem;
 }
 
 .news-youtube-link {
@@ -3949,13 +4073,6 @@ html, body {
   background: var(--primary);
 }
 
-.facility-gallery-hint {
-  margin: 7px 0 0;
-  color: var(--text-muted);
-  font-size: 0.72rem;
-  text-align: center;
-}
-
 .facility-gallery-status {
   position: absolute;
   width: 1px;
@@ -3968,8 +4085,7 @@ html, body {
   border: 0;
 }
 
-.facility-gallery-shell:not(.is-overflowing) .facility-gallery-controls,
-.facility-gallery-shell:not(.is-overflowing) .facility-gallery-hint {
+.facility-gallery-shell:not(.is-overflowing) .facility-gallery-controls {
   display: none;
 }
 
@@ -4007,15 +4123,293 @@ html, body {
     right: 8px;
   }
 
-  .facility-gallery-hint {
-    margin-top: 5px;
-    font-size: 0.67rem;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .pharmacy-gallery.facility-gallery {
     scroll-behavior: auto;
+  }
+}
+
+/* Keep the varicose-vein specialty visual compact and clearly landscape. */
+#suy-gian-tinh-mach .specialty-media-landscape {
+  width: 100%;
+  max-width: 640px;
+  aspect-ratio: 16 / 9;
+  justify-self: center;
+  overflow: hidden;
+  border: 2px solid var(--gold);
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface-alt);
+  box-shadow: var(--shadow-xl);
+}
+
+#suy-gian-tinh-mach .specialty-media-landscape img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+@media (max-width: 767px) {
+  #suy-gian-tinh-mach .specialty-media-landscape {
+    max-width: 520px;
+    border-radius: var(--radius-md);
+  }
+}
+
+/* ==========================================================================
+   COMMON PHONE HARDENING (320px–767px)
+   Keeps the shared shell and content usable across common Android/iOS sizes.
+   ========================================================================== */
+@media (max-width: 767px) {
+  html {
+    font-size: 15px;
+    scroll-padding-top: 72px;
+  }
+
+  body {
+    min-width: 0;
+  }
+
+  .container {
+    width: 100%;
+    max-width: 100%;
+    padding-left: max(12px, env(safe-area-inset-left));
+    padding-right: max(12px, env(safe-area-inset-right));
+  }
+
+  .site-header .header-inner {
+    min-width: 0;
+    padding-left: max(10px, env(safe-area-inset-left));
+    padding-right: max(10px, env(safe-area-inset-right));
+  }
+
+  .brand-logo {
+    flex: 1 1 auto;
+    overflow: hidden;
+  }
+
+  .logo-clinic-name {
+    flex: 1 1 auto;
+    max-width: none;
+  }
+
+  .header-actions {
+    flex: 0 0 auto;
+  }
+
+  .section-padding {
+    padding-top: 34px;
+    padding-bottom: 34px;
+  }
+
+  .section-header {
+    margin-bottom: 24px;
+  }
+
+  .section-title {
+    font-size: clamp(1.35rem, 6vw, 1.7rem);
+  }
+
+  .section-subtitle,
+  body > .site-header + section p {
+    max-width: 100%;
+    font-size: 0.86rem !important;
+    line-height: 1.6;
+  }
+
+  .hero-content,
+  .booking-card,
+  .news-toolbar,
+  .contact-form-card,
+  .contact-info-card,
+  .article-detail-card,
+  .article-related-section,
+  .cta-banner-section {
+    max-width: 100%;
+  }
+
+  .booking-card,
+  .news-toolbar,
+  .contact-form-card,
+  .contact-info-card,
+  .article-detail-card,
+  .article-related-section {
+    border-radius: 14px;
+  }
+
+  .booking-grid,
+  .contact-grid,
+  .services-grid,
+  .doctors-grid,
+  .testimonials-grid,
+  .news-grid,
+  .workflow-grid,
+  .footer-grid {
+    min-width: 0;
+  }
+
+  .patient-story-compact-grid,
+  .video-testimonials-grid {
+    width: 100%;
+    max-width: 320px;
+    grid-template-columns: minmax(0, 1fr);
+    margin-inline: auto;
+  }
+
+  .patient-story-card,
+  .video-testimonial-card,
+  .news-card,
+  .service-card,
+  .doctor-card,
+  .testimonial-card {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .patient-story-card {
+    height: 400px;
+  }
+
+  .patient-story-card > .patient-story-media,
+  .patient-story-card > .video-embed-wrapper {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+  }
+
+  .patient-story-tag {
+    max-width: 100%;
+  }
+
+  .news-cat-filters,
+  .pricing-cat-buttons {
+    scrollbar-width: thin;
+    touch-action: pan-x;
+  }
+
+  .news-filter-pill,
+  .price-filter-btn {
+    overflow-wrap: normal;
+    word-break: normal;
+  }
+
+  .daily-tips-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .modal-overlay {
+    align-items: flex-start;
+    overflow-y: auto;
+    padding-top: max(10px, env(safe-area-inset-top));
+    padding-bottom: max(10px, env(safe-area-inset-bottom));
+  }
+
+  .modal-dialog {
+    max-height: calc(100dvh - 20px);
+    overflow-y: auto;
+  }
+
+  .site-footer {
+    padding-bottom: calc(88px + env(safe-area-inset-bottom));
+  }
+
+  .floating-actions {
+    right: auto;
+    bottom: max(8px, env(safe-area-inset-bottom));
+    left: 50%;
+    max-width: calc(100vw - 16px);
+    flex-direction: row;
+    gap: 6px;
+    padding: 6px;
+    border: 1px solid rgba(13, 78, 58, 0.14);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.94);
+    box-shadow: var(--shadow-lg);
+    backdrop-filter: blur(10px);
+    transform: translateX(-50%);
+  }
+
+  .float-btn,
+  .float-scroll-top.visible {
+    width: 44px;
+    height: 44px;
+    min-height: 44px;
+    flex: 0 0 44px;
+    padding: 0;
+    font-size: 1rem;
+    transform: none;
+  }
+
+  .zalo-mark {
+    width: 34px;
+    height: 34px;
+  }
+
+  .float-btn:hover {
+    transform: none;
+  }
+
+  .float-scroll-top:not(.visible) {
+    display: none;
+  }
+}
+
+@media (max-width: 359px) {
+  .site-header .header-inner {
+    gap: 6px;
+  }
+
+  .brand-logo {
+    gap: 5px;
+  }
+
+  .logo-symbol {
+    width: 32px;
+    height: 32px;
+  }
+
+  .logo-clinic-name-top {
+    font-size: 0.54rem;
+  }
+
+  .logo-clinic-name-main {
+    font-size: 0.78rem;
+  }
+
+  .header-actions {
+    gap: 4px;
+  }
+
+  .search-toggle-btn,
+  .mobile-menu-toggle {
+    width: 36px;
+    height: 36px;
+    min-height: 36px;
+  }
+
+  .container {
+    padding-left: max(10px, env(safe-area-inset-left));
+    padding-right: max(10px, env(safe-area-inset-right));
+  }
+
+  .patient-story-compact-grid,
+  .video-testimonials-grid {
+    max-width: 100%;
+  }
+
+  .floating-actions {
+    gap: 4px;
+    padding: 5px;
+  }
+
+  .float-btn,
+  .float-scroll-top.visible {
+    width: 40px;
+    height: 40px;
+    min-height: 40px;
+    flex-basis: 40px;
   }
 }
 

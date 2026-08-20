@@ -36,6 +36,8 @@ function syncSiteChrome() {
   const pathname = window.location.pathname.replace(/\/{2,}/g, '/').toLowerCase();
   const normalizedPath = pathname === '/' ? '/' : pathname.replace(/\/+$/, '');
   const pageName = (normalizedPath.split('/').pop() || 'index').replace(/\.html$/, '');
+  const chromeSearchParams = new URLSearchParams(window.location.search);
+  const isNewsOnlyPage = pageName === 'tin-tuc' && chromeSearchParams.get('loai') === 'tin-tuc';
   if (pageName === 'doi-ngu-bac-si') return;
 
   const isArticlePage = normalizedPath.includes('/bai-viet/') || pageName === 'chi-tiet-tin-tuc';
@@ -77,6 +79,14 @@ function syncSiteChrome() {
   const feedbackChildAttributes = childPage => (
     pageName === childPage ? ' active" aria-current="page' : ''
   );
+  const isArticleHubSection = activeSection === 'guide' || activeSection === 'news';
+  const articleHubParentAttributes = isArticleHubSection ? ' active' : '';
+  const articleHubChildAttributes = section => {
+    const isCurrent = section === 'news'
+      ? activeSection === 'news' && isNewsOnlyPage
+      : activeSection === section;
+    return isCurrent ? ' active" aria-current="page' : '';
+  };
   const hasBookingModal = Boolean(document.getElementById('bookingModal'));
   const bookingAction = hasBookingModal
     ? `<button type="button" class="btn btn-gold btn-sm" data-modal-target="bookingModal">
@@ -124,7 +134,6 @@ function syncSiteChrome() {
               <a href="/pages/dich-vu.html#ho-tro-benh-u" class="dropdown-link"><i class="fa-solid fa-shield-virus" aria-hidden="true"></i> Hỗ Trợ Người Bệnh U</a>
             </div>
           </div>
-          <div class="nav-item"><a href="/pages/cam-nang.html" class="nav-link${activeAttributes('guide')}" id="articleGuideNav">Cẩm Nang Sức Khỏe</a></div>
           <div class="nav-item">
             <a href="/pages/phan-hoi.html" class="nav-link${activeAttributes('feedback')}" id="articleFeedbackNav">Phản Hồi Người Bệnh <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></a>
             <div class="dropdown-menu">
@@ -134,7 +143,13 @@ function syncSiteChrome() {
               <a href="/pages/phan-hoi-benh-u.html" class="dropdown-link${feedbackChildAttributes('phan-hoi-benh-u')}"><i class="fa-solid fa-shield-virus" aria-hidden="true"></i> Hỗ Trợ Người Bệnh U</a>
             </div>
           </div>
-          <div class="nav-item"><a href="/pages/tin-tuc.html" class="nav-link${activeAttributes('news')}" id="articleNewsNav">Tin Tức &amp; Bài Viết</a></div>
+          <div class="nav-item">
+            <a href="/pages/tin-tuc.html" class="nav-link${articleHubParentAttributes}" id="articleContentNav">Tin Tức &amp; Bài Viết <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></a>
+            <div class="dropdown-menu">
+              <a href="/pages/cam-nang.html" class="dropdown-link${articleHubChildAttributes('guide')}" id="articleGuideNav"><i class="fa-solid fa-book-open" aria-hidden="true"></i> Cẩm Nang Sức Khỏe</a>
+              <a href="/pages/tin-tuc.html?loai=tin-tuc" class="dropdown-link${articleHubChildAttributes('news')}" id="articleNewsNav"><i class="fa-regular fa-newspaper" aria-hidden="true"></i> Tin Tức</a>
+            </div>
+          </div>
           <div class="nav-item"><a href="/pages/lien-he.html" class="nav-link${activeAttributes('contact')}">Liên Hệ</a></div>
           <div class="nav-item"><a href="/pages/tuyen-dung.html" class="nav-link${activeAttributes('recruitment')}">Tuyển Dụng</a></div>
         </nav>
@@ -607,11 +622,6 @@ function initFacilityCarousels() {
     controls.append(previousButton, nextButton);
     viewport.appendChild(controls);
     shell.appendChild(dots);
-
-    const hint = document.createElement('p');
-    hint.className = 'facility-gallery-hint';
-    hint.innerHTML = '<i class="fa-solid fa-arrows-left-right" aria-hidden="true"></i> Vuốt hoặc kéo ngang để xem thêm ảnh';
-    shell.appendChild(hint);
 
     const status = document.createElement('p');
     status.className = 'facility-gallery-status';
@@ -1116,9 +1126,7 @@ function initModals() {
       
       // If service pre-selected
       const serviceName = trigger.getAttribute('data-service');
-      const doctorName = trigger.getAttribute('data-doctor');
       if (targetModal) {
-        const bookingForm = targetModal.querySelector('form');
         const serviceSelect = targetModal.querySelector('[name="service"]');
 
         if (serviceSelect) {
@@ -1140,16 +1148,6 @@ function initModals() {
           }
         }
 
-        if (bookingForm) {
-          let doctorInput = bookingForm.elements.doctor;
-          if (!doctorInput) {
-            doctorInput = document.createElement('input');
-            doctorInput.type = 'hidden';
-            doctorInput.name = 'doctor';
-            bookingForm.appendChild(doctorInput);
-          }
-          doctorInput.value = doctorName || '';
-        }
       }
 
       if (targetModal) {
@@ -1240,7 +1238,6 @@ function initBookingForms() {
       fullname,
       phone,
       service: String(data.service || 'Khám & Tư Vấn YHCT').trim(),
-      doctor: String(data.doctor || '').trim(),
       date: String(data.date || '').trim(),
       time: String(data.time || '').trim(),
       note: String(data.note || data.symptoms || '').trim(),
@@ -1286,7 +1283,6 @@ function initBookingForms() {
         fullname: payload.fullname,
         phone: payload.phone,
         service: payload.service,
-        doctor: payload.doctor,
         date: payload.date,
         time: payload.time,
         id: result.appointmentId,
@@ -1487,7 +1483,6 @@ function initPatientLookup() {
             <p style="margin-bottom: 4px; font-size: 0.88rem;"><strong>Bệnh nhân:</strong> ${matched.fullname || 'Quý khách'}</p>
             <p style="margin-bottom: 4px; font-size: 0.88rem;"><strong>Số điện thoại:</strong> ${matched.phone}</p>
             <p style="margin-bottom: 4px; font-size: 0.88rem;"><strong>Chuyên khoa:</strong> ${matched.service || 'Khám tổng quát YHCT'}</p>
-            <p style="margin-bottom: 4px; font-size: 0.88rem;"><strong>Bác sĩ phụ trách:</strong> ${matched.doctor || 'Ông Phạm Bá Tuân'}</p>
             <p style="margin-bottom: 0; font-size: 0.88rem;"><strong>Thời gian hẹn:</strong> ${matched.date || 'Sớm nhất'} (${matched.time || 'Buổi sáng'})</p>
           </div>
         `;
@@ -1632,7 +1627,7 @@ const DEFAULT_NEWS_ARTICLES = [
     category: 'Suy Giãn Tĩnh Mạch',
     categorySlug: 'suy-gian-tinh-mach',
     contentType: 'news',
-    image: 'images/articles/suy-gian-tinh-mach-yhct/anh-bia.png',
+    image: 'images/articles/suy-gian-tinh-mach-yhct/anh-bia-v2.jpg',
     summary: 'Tìm hiểu suy giãn tĩnh mạch dưới góc nhìn Y học cổ truyền, các biểu hiện thường gặp và cách vận động, chăm sóc chân phù hợp tại nhà.',
     contentHtml: `
       <p class="article-lead">Suy giãn tĩnh mạch thường biểu hiện bằng cảm giác chân nặng mỏi, tê bì, chuột rút về đêm, phù mắt cá hoặc những đường tĩnh mạch xanh tím nổi rõ dưới da.</p>
@@ -1732,7 +1727,6 @@ const DEFAULT_NEWS_ARTICLES = [
       <p>Thay vì tự áp dụng một bài thuốc hoặc mẹo dân gian trong thời gian dài, người có triệu chứng thường xuyên nên được thăm khám và đánh giá cụ thể.</p>
       <div class="article-cta"><strong>Đặt lịch thăm khám và tư vấn</strong><p>Tại Phòng Chẩn trị YHCT Phạm Bá Tuân, người bệnh có thể được thăm khám tình trạng, đánh giá các biểu hiện theo YHCT và tư vấn hướng chăm sóc phù hợp.</p><a href="tel:0865666261" class="btn btn-gold"><i class="fa-solid fa-phone"></i> Gọi 0865.666.261</a></div>
     `,
-    views: '1',
     isDefault: true
   },
   {
@@ -1740,7 +1734,7 @@ const DEFAULT_NEWS_ARTICLES = [
     title: 'Chân Nặng Mỏi Cuối Ngày Nên Chườm Nóng Hay Chườm Lạnh?',
     category: 'Suy Giãn Tĩnh Mạch',
     categorySlug: 'suy-gian-tinh-mach',
-    image: 'images/articles/chan-nang-moi/anh-bia.png',
+    image: 'images/articles/chan-nang-moi/anh-bia-v2.jpg',
     summary: 'Chân nặng mỏi cuối ngày nên chườm nóng hay chườm lạnh? Tìm hiểu khi nào nên chườm ấm, khi nào có thể chườm mát và những dấu hiệu cần lưu ý.',
     contentHtml: `
       <p class="article-lead">Sau một ngày đứng lâu, ngồi nhiều hoặc vận động liên tục, nhiều người có thể thấy chân nặng mỏi, căng tức, đặc biệt là vùng bắp chân hoặc mắt cá. Chườm nóng hay chườm lạnh là cách chăm sóc tại nhà thường được nghĩ tới, nhưng hai phương pháp không giống nhau và không phải trường hợp nào cũng phù hợp để chườm nóng.</p>
@@ -1816,7 +1810,6 @@ const DEFAULT_NEWS_ARTICLES = [
       <h3>Khi nào nặng mỏi chân cần đi khám?</h3>
       <p>Nên kiểm tra nếu triệu chứng kéo dài, thường xuyên tái diễn hoặc đi kèm phù chân, tĩnh mạch nổi ngoằn ngoèo, đau hay thay đổi da vùng cẳng chân. Nếu một chân đột ngột sưng, đau, nóng hoặc đỏ, cần được đánh giá y tế sớm.</p>
     `,
-    views: '1',
     isDefault: true
   },
   {
@@ -1834,7 +1827,6 @@ Video ghi lại cảm nhận trực tiếp của cô Uyên về những thay đ�
 
 Phòng Chẩn trị Y học Cổ truyền Phạm Bá Tuân khuyến nghị người có biểu hiện đau, nặng chân, phù, chuột rút hoặc nổi tĩnh mạch nên được thăm khám để xác định tình trạng cụ thể và nhận tư vấn phù hợp. Hiệu quả chăm sóc có thể khác nhau tùy cơ địa, mức độ bệnh và quá trình tuân thủ của mỗi người.`,
     youtubeUrl: 'https://youtu.be/Nep0B4HqH8o?si=j_5nlRRPmp3ajik4',
-    views: '1',
     isDefault: true
   },
   {
@@ -1850,7 +1842,6 @@ Cô Liễu kể lại quá trình tìm hiểu và sử dụng Cao Tuần Mạch 
 
 Đây là trải nghiệm cá nhân được cô Liễu chia sẻ trực tiếp. Người có biểu hiện đau, nặng chân, phù, chuột rút hoặc nổi tĩnh mạch nên thăm khám để được đánh giá tình trạng và tư vấn phù hợp. Hiệu quả có thể khác nhau tùy cơ địa và mức độ bệnh của mỗi người.`,
     youtubeUrl: 'https://youtu.be/zEXE40EyIUQ?si=1kKRPXpbTz0PgRAP',
-    views: '1',
     isDefault: true
   },
   {
@@ -1866,7 +1857,6 @@ Thầy chia sẻ những khó khăn gặp phải trong sinh hoạt, lý do lựa
 
 Nội dung video là cảm nhận thực tế của người sử dụng, được đăng tải nhằm cung cấp thêm thông tin tham khảo. Mỗi trường hợp cần được thăm khám và tư vấn riêng; kết quả có thể khác nhau tùy tình trạng sức khỏe và quá trình tuân thủ.`,
     youtubeUrl: 'https://youtu.be/JCM9sD2S6gk?si=6adlk38nMjjoJFvA',
-    views: '1',
     isDefault: true
   },
   {
@@ -1882,7 +1872,6 @@ Những chia sẻ trong video giúp người xem hiểu thêm về góc nhìn c�
 
 Đây là chia sẻ mang tính trải nghiệm cá nhân, không thay thế cho chẩn đoán hoặc hướng dẫn điều trị. Người có dấu hiệu bất thường ở tĩnh mạch nên đến cơ sở y tế để được thăm khám và tư vấn phù hợp.`,
     youtubeUrl: 'https://youtu.be/EFlUTz0b1y0',
-    views: '1',
     isDefault: true
   },
   {
@@ -1890,7 +1879,7 @@ Những chia sẻ trong video giúp người xem hiểu thêm về góc nhìn c�
     title: '5 Huyệt Vàng Giảm Đau Cổ Vai Gáy & Cột Sống Ngay Tại Nhà Chỉ Với 10 Phút Mỗi Ngày',
     category: 'Cơ Xương Khớp',
     categorySlug: 'co-xuong-khop',
-    image: 'https://images.unsplash.com/photo-1519823551278-64ac92734fb1?auto=format&fit=crop&w=600&q=80',
+    image: 'images/articles/5-huyet-vang-co-vai-gay/anh-bia-v2.jpg',
     summary: 'Hướng dẫn xác định chính xác vị trí các huyệt Phong Trì, Kiên Tỉnh, Hợp Cốc và kỹ thuật day ấn đúng cách giúp giải tỏa co thắt cơ, thông kinh hoạt lạc cho người đau mỏi vai gáy.',
     contentHtml: `
       <p class="article-lead">Đau cổ vai gáy, căng cứng vùng cổ hoặc nặng mỏi hai vai là tình trạng thường gặp ở người ngồi máy tính lâu, sử dụng điện thoại nhiều hoặc thường xuyên duy trì một tư thế. Trong Y học cổ truyền, <strong>bấm huyệt cổ vai gáy</strong> là một phương pháp không dùng thuốc thường được sử dụng nhằm hỗ trợ thư giãn cơ và giảm cảm giác đau mỏi.</p>
@@ -2002,7 +1991,6 @@ Những chia sẻ trong video giúp người xem hiểu thêm về góc nhìn c�
       <p>Bấm huyệt có thể là một phương pháp hỗ trợ chăm sóc cổ vai gáy, nhưng <strong>đau tái diễn chính là điều cần được quan tâm</strong>. Nếu thường xuyên đau cổ vai gáy, cứng cổ hoặc đau lan xuống vai hay cánh tay, nên thăm khám thay vì liên tục tự xử lý triệu chứng tại nhà.</p>
       <div class="article-cta"><strong>Thăm khám và tư vấn tình trạng cổ vai gáy</strong><p>Phòng Chẩn trị YHCT Phạm Bá Tuân thực hiện thăm khám và tư vấn theo Y học cổ truyền, từ đó cân nhắc phương pháp chăm sóc phù hợp với tình trạng cụ thể của từng người.</p><a href="tel:0865666261" class="btn btn-gold"><i class="fa-solid fa-phone"></i> Gọi 0865.666.261</a></div>
     `,
-    views: '1.420',
     isDefault: true
   },
   {
@@ -2010,7 +1998,7 @@ Những chia sẻ trong video giúp người xem hiểu thêm về góc nhìn c�
     title: 'Chân Nổi Gân Xanh Có Nên Chườm Ngải Cứu Rang Muối?',
     category: 'Mẹo Dân Gian',
     categorySlug: 'suy-gian-tinh-mach',
-    image: 'images/chuyen-khoa-suy-gian-tinh-mach.png',
+    image: 'images/chuyen-khoa-suy-gian-tinh-mach-v2.jpg',
     summary: 'Chân nổi gân xanh có nên chườm ngải cứu rang muối? Tìm hiểu cách chườm đúng, thời gian thực hiện và những trường hợp không nên chườm nóng.',
     contentHtml: `
       <p>Chân nổi gân xanh kèm <strong>nặng mỏi, căng tức vào cuối ngày</strong> khiến nhiều người tìm đến các mẹo dân gian như chườm ngải cứu rang muối. Đây là cách chăm sóc quen thuộc, sử dụng hơi ấm từ ngải cứu và muối rang để tạo cảm giác thư giãn.</p>
@@ -2068,7 +2056,6 @@ Những chia sẻ trong video giúp người xem hiểu thêm về góc nhìn c�
       <p>Ngải cứu rang muối có thể được sử dụng với mục đích làm ấm và thư giãn vùng cơ mỏi. Nhưng với người có tĩnh mạch nổi rõ hoặc suy giãn tĩnh mạch, điều quan trọng là <strong>không chườm quá nóng, không tác động mạnh lên búi tĩnh mạch và không xem đây là phương pháp điều trị bệnh</strong>.</p>
       <div class="article-cta"><strong>Thăm khám và tư vấn tình trạng suy giãn tĩnh mạch</strong><p>Nếu chân thường xuyên nặng mỏi, phù, căng tức hoặc tĩnh mạch ngày càng nổi rõ, Phòng Chẩn trị YHCT Phạm Bá Tuân có thể thăm khám và tư vấn hướng chăm sóc phù hợp theo từng trường hợp.</p><a href="tel:0865666261" class="btn btn-gold"><i class="fa-solid fa-phone"></i> Gọi 0865.666.261</a></div>
     `,
-    views: '2.180',
     isDefault: true
   },
   {
@@ -2088,7 +2075,6 @@ Những chia sẻ trong video giúp người xem hiểu thêm về góc nhìn c�
       <h2>Lưu ý khi dưỡng sinh tại nhà</h2>
       <p>Ngâm chân mang tính hỗ trợ thư giãn, không thay thế việc thăm khám hoặc điều trị khi có triệu chứng kéo dài hay bất thường.</p>
     `,
-    views: '1',
     isDefault: true
   }
 ];
@@ -2101,6 +2087,21 @@ function initNewsSystem() {
   const publishForm = document.getElementById('publishNewsForm');
   const filterPills = document.querySelectorAll('.news-filter-pill');
   const searchInput = document.getElementById('newsSearchInput');
+  const newsHubParams = new URLSearchParams(window.location.search);
+  const isNewsOnlyView = newsHubParams.get('loai') === 'tin-tuc';
+  const newsHubBadge = document.getElementById('newsHubBadge');
+  const newsHubTitle = document.getElementById('newsHubTitle');
+  const newsHubIntro = document.getElementById('newsHubIntro');
+  const allNewsFilter = document.querySelector('.news-filter-pill[data-filter="all"]');
+  const hubOnlyFilters = document.querySelectorAll('[data-article-hub-only]');
+
+  if (isNewsOnlyView) {
+    if (newsHubBadge) newsHubBadge.textContent = 'Tin Tức';
+    if (newsHubTitle) newsHubTitle.textContent = 'Tin Tức Phòng Chẩn Trị';
+    if (newsHubIntro) newsHubIntro.textContent = 'Theo dõi các thông báo, hoạt động và tin tức mới nhất từ Phòng Chẩn Trị YHCT Phạm Bá Tuân.';
+    if (allNewsFilter) allNewsFilter.textContent = 'Tất Cả Tin Tức';
+    hubOnlyFilters.forEach(filter => { filter.hidden = true; });
+  }
 
 
   // Load posts from localStorage or initialize with defaults
@@ -2111,6 +2112,79 @@ function initNewsSystem() {
     return `/${path.replace(/^\.\//, '')}`;
   };
   const articleUrl = article => `/bai-viet/${toArticleSlug(article.title)}/`;
+  const ARTICLE_VIEW_ENDPOINT = '/api/article-views';
+  const ARTICLE_VIEW_REPEAT_WINDOW_MS = 12 * 60 * 60 * 1000;
+  const articleViewId = article => toArticleSlug(article.title);
+  const formatArticleViews = count => new Intl.NumberFormat('vi-VN').format(
+    Math.max(0, Number(count) || 0)
+  );
+  const articleViewMarkup = article => `
+    <span class="article-view-count" data-article-view="${articleViewId(article)}">
+      <i class="fa-regular fa-eye" aria-hidden="true"></i>
+      <span class="article-view-number">—</span> lượt đọc
+    </span>
+  `;
+  const applyArticleViewCounts = counts => {
+    if (!counts || typeof counts !== 'object') return;
+
+    document.querySelectorAll('[data-article-view]').forEach(element => {
+      const articleId = element.dataset.articleView;
+      if (!Object.prototype.hasOwnProperty.call(counts, articleId)) return;
+
+      const numberElement = element.querySelector('.article-view-number');
+      if (numberElement) numberElement.textContent = formatArticleViews(counts[articleId]);
+    });
+  };
+  const loadArticleViewCounts = async articles => {
+    const articleIds = [...new Set((articles || []).map(articleViewId).filter(Boolean))];
+    if (!articleIds.length) return;
+
+    try {
+      const response = await fetch(`${ARTICLE_VIEW_ENDPOINT}?ids=${encodeURIComponent(articleIds.join(','))}`, {
+        credentials: 'same-origin',
+        headers: { Accept: 'application/json' }
+      });
+      const payload = await response.json();
+      if (response.ok && payload?.ok) applyArticleViewCounts(payload.counts);
+    } catch {
+      // Giữ dấu “—” khi bộ đếm tạm thời không truy cập được; tuyệt đối không hiện số giả.
+    }
+  };
+  const registerArticleView = async article => {
+    const articleId = articleViewId(article);
+    if (!articleId) return;
+
+    const storageKey = `yhct_article_read_${articleId}`;
+    try {
+      const lastReadAt = Number(localStorage.getItem(storageKey) || 0);
+      if (Date.now() - lastReadAt < ARTICLE_VIEW_REPEAT_WINDOW_MS) return;
+    } catch {
+      // Trình duyệt chặn localStorage: vẫn ghi nhận một lượt cho lần tải trang hiện tại.
+    }
+
+    try {
+      const response = await fetch(ARTICLE_VIEW_ENDPOINT, {
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: {
+          Accept: 'application/json',
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ articleId })
+      });
+      const payload = await response.json();
+      if (!response.ok || !payload?.ok) return;
+
+      applyArticleViewCounts({ [articleId]: payload.views });
+      try {
+        localStorage.setItem(storageKey, String(Date.now()));
+      } catch {
+        // Số đọc đã được ghi nhận; không cần làm hỏng trang chỉ vì localStorage bị chặn.
+      }
+    } catch {
+      // Không tăng số trên giao diện nếu máy chủ chưa xác nhận lưu thành công.
+    }
+  };
   const isPatientStory = article => {
     const category = (article.category || '').toLowerCase();
     const categorySlug = (article.categorySlug || '').toLowerCase();
@@ -2165,6 +2239,7 @@ function initNewsSystem() {
     return aliases[rawTopic] || rawTopic;
   };
   const getRelatedArticles = currentArticle => {
+    const relatedArticleLimit = 4;
     const relatedArticles = [];
     const currentKey = toArticleSlug(currentArticle.title);
     const currentTopic = getArticleTopic(currentArticle);
@@ -2190,31 +2265,45 @@ function initNewsSystem() {
     }
 
     // Sau đó lấy thêm bài cùng chủ đề, kể cả khi nằm ở khu vực nội dung khác.
-    if (currentTopic && relatedArticles.length < 3) {
+    if (currentTopic && relatedArticles.length < relatedArticleLimit) {
       allArticles
         .filter(candidate => getArticleTopic(candidate) === currentTopic)
         .forEach(addArticle);
     }
 
     // Nếu vẫn chưa đủ, bổ sung bài trong cùng khu vực Cẩm nang, Tin tức hoặc Phản hồi.
-    if (relatedArticles.length < 3) {
+    if (relatedArticles.length < relatedArticleLimit) {
       allArticles
         .filter(candidate => getArticleSection(candidate) === currentSection)
         .forEach(addArticle);
     }
 
-    return relatedArticles.slice(0, 3);
+    // Luôn cố gắng đủ bốn thẻ bằng các bài có nội dung ở khu vực khác.
+    if (relatedArticles.length < relatedArticleLimit) {
+      allArticles.forEach(addArticle);
+    }
+
+    return relatedArticles.slice(0, relatedArticleLimit);
   };
 
   // Render function for News Page
   const renderNews = (filter = 'all', query = '') => {
     if (!newsContainer) return;
 
-    // Tin tức, cẩm nang và phản hồi là ba khu vực độc lập.
-    let filtered = allArticles.filter(isNewsArticle);
+    // Mục cha hiển thị chung Cẩm nang + Tin tức; mục con Tin tức chỉ lấy tin.
+    let filtered = allArticles.filter(article => (
+      !isPatientStory(article)
+      && (isNewsOnlyView ? isNewsArticle(article) : (isHealthGuide(article) || isNewsArticle(article)))
+    ));
 
     if (filter !== 'all') {
-      filtered = filtered.filter(p => p.categorySlug === filter || p.category.toLowerCase().includes(filter.toLowerCase()));
+      if (filter === 'cam-nang') {
+        filtered = filtered.filter(isHealthGuide);
+      } else if (filter === 'tin-tuc') {
+        filtered = filtered.filter(isNewsArticle);
+      } else {
+        filtered = filtered.filter(p => p.categorySlug === filter || p.category.toLowerCase().includes(filter.toLowerCase()));
+      }
     }
 
     if (query) {
@@ -2225,7 +2314,7 @@ function initNewsSystem() {
       newsContainer.innerHTML = `
         <div style="grid-column: 1 / -1; text-align: center; padding: 60px 20px; background: #FFF; border-radius: 12px; border: 1px solid var(--border-color);">
           <i class="fa-solid fa-newspaper" style="font-size: 3rem; color: #CBD5E1; margin-bottom: 16px;"></i>
-          <h4 style="color: var(--primary-dark); margin-bottom: 8px;">${query || filter !== 'all' ? 'Không tìm thấy tin tức phù hợp' : 'Chưa có tin tức mới'}</h4>
+          <h4 style="color: var(--primary-dark); margin-bottom: 8px;">${query || filter !== 'all' ? 'Không tìm thấy bài viết phù hợp' : 'Chưa có bài viết mới'}</h4>
           <p style="color: var(--text-muted);">${query || filter !== 'all' ? 'Quý khách vui lòng thử từ khóa hoặc chuyên mục khác.' : 'Các thông báo và hoạt động mới của phòng khám sẽ được cập nhật tại đây.'}</p>
         </div>
       `;
@@ -2256,7 +2345,7 @@ function initNewsSystem() {
                 <i class="fa-brands fa-youtube"></i> Xem video
               </a>
             ` : ''}
-            <span style="font-size: 0.78rem; color: var(--text-muted);"><i class="fa-regular fa-eye"></i> ${article.views || '1.2k'} lượt xem</span>
+            ${articleViewMarkup(article)}
             ${isAdmin && !article.isDefault ? `
               <button class="news-delete-btn" onclick="deleteArticle('${article.id}')" title="Xóa bài viết (Admin)">
                 <i class="fa-solid fa-trash-can"></i> Xóa
@@ -2266,6 +2355,7 @@ function initNewsSystem() {
         </div>
       </div>
     `).join('');
+    loadArticleViewCounts(filtered);
   };
 
   // Render on Homepage (show top 3 recent)
@@ -2372,7 +2462,6 @@ function initNewsSystem() {
       summary: data.summary ? data.summary.trim() : data.content.substring(0, 150) + '...',
       content: data.content.trim(),
       youtubeUrl: data.youtubeUrl ? data.youtubeUrl.trim() : '',
-      views: '1',
       isDefault: false
     };
 
@@ -2438,18 +2527,47 @@ function initNewsSystem() {
     const guideNav = document.getElementById('articleGuideNav');
     const feedbackNav = document.getElementById('articleFeedbackNav');
     const newsNav = document.getElementById('articleNewsNav');
+    const articleContentNav = document.getElementById('articleContentNav');
     const backLink = document.getElementById('articleBackLink');
     const articleSection = getArticleSection(article);
+    const isArticleHubArticle = articleSection === 'guide' || articleSection === 'news';
 
     guideNav?.classList.toggle('active', articleSection === 'guide');
     feedbackNav?.classList.toggle('active', articleSection === 'feedback');
     newsNav?.classList.toggle('active', articleSection === 'news');
+    articleContentNav?.classList.toggle('active', isArticleHubArticle);
+
+    [
+      [guideNav, articleSection === 'guide'],
+      [newsNav, articleSection === 'news']
+    ].forEach(([link, isCurrent]) => {
+      if (!link) return;
+      if (isCurrent) link.setAttribute('aria-current', 'page');
+      else link.removeAttribute('aria-current');
+    });
+
+    const mobileArticleParent = document.querySelector('.mobile-drawer-parent-link[href="/pages/tin-tuc.html"]');
+    const mobileArticleGroup = mobileArticleParent?.closest('.mobile-drawer-group');
+    const mobileGuideNav = document.querySelector('.mobile-drawer-sublink[href="/pages/cam-nang.html"]');
+    const mobileNewsNav = document.querySelector('.mobile-drawer-sublink[href="/pages/tin-tuc.html?loai=tin-tuc"]');
+
+    mobileArticleGroup?.classList.toggle('active', isArticleHubArticle);
+    mobileArticleParent?.classList.toggle('active', isArticleHubArticle);
+    [
+      [mobileGuideNav, articleSection === 'guide'],
+      [mobileNewsNav, articleSection === 'news']
+    ].forEach(([link, isCurrent]) => {
+      if (!link) return;
+      link.classList.toggle('active', isCurrent);
+      if (isCurrent) link.setAttribute('aria-current', 'page');
+      else link.removeAttribute('aria-current');
+    });
 
     if (backLink) {
       const destinations = {
-        guide: { href: 'cam-nang.html', label: 'Quay Lại Cẩm Nang Sức Khỏe' },
-        feedback: { href: 'phan-hoi.html', label: 'Quay Lại Phản Hồi Người Bệnh' },
-        news: { href: 'tin-tuc.html', label: 'Quay Lại Tin Tức & Bài Viết' }
+        guide: { href: '/pages/cam-nang.html', label: 'Quay Lại Cẩm Nang Sức Khỏe' },
+        feedback: { href: '/pages/phan-hoi.html', label: 'Quay Lại Phản Hồi Người Bệnh' },
+        news: { href: '/pages/tin-tuc.html?loai=tin-tuc', label: 'Quay Lại Tin Tức' }
       };
       const destination = destinations[articleSection];
       backLink.href = destination.href;
@@ -2468,7 +2586,7 @@ function initNewsSystem() {
           <span class="article-related-eyebrow"><i class="fa-solid fa-book-open-reader"></i> Đọc thêm</span>
           <h2 class="article-related-title" id="relatedArticlesTitle">Bài Viết Liên Quan</h2>
         </div>
-        <div class="news-grid article-related-grid">
+        <div class="news-grid article-related-grid" role="region" aria-label="Các bài viết liên quan" tabindex="0">
           ${relatedArticles.map((relatedArticle, index) => `
             <a class="news-card related-article-card related-article-link" href="${articleUrl(relatedArticle)}" aria-labelledby="relatedArticleTitle${index}">
               <div class="news-img">
@@ -2492,11 +2610,31 @@ function initNewsSystem() {
       <header class="article-detail-header">
         <span class="news-cat">${article.category}</span>
         <h1>${article.title}</h1>
+        <div class="article-detail-meta">${articleViewMarkup(article)}</div>
       </header>
       <img class="article-hero-image" src="${resolveArticleAsset(article.image)}" alt="${article.title}">
       <div class="article-detail-content">${article.contentHtml || plainContent}</div>
       ${relatedArticlesHtml}
     `;
+
+    loadArticleViewCounts([article, ...relatedArticles]);
+
+    const recordReadAfterEngagement = () => {
+      window.setTimeout(() => {
+        if (document.visibilityState === 'visible') registerArticleView(article);
+      }, 2500);
+    };
+
+    if (document.visibilityState === 'visible') {
+      recordReadAfterEngagement();
+    } else {
+      const handleVisibilityChange = () => {
+        if (document.visibilityState !== 'visible') return;
+        document.removeEventListener('visibilitychange', handleVisibilityChange);
+        recordReadAfterEngagement();
+      };
+      document.addEventListener('visibilitychange', handleVisibilityChange);
+    }
 
     document.title = `${article.title} | YHCT Phạm Bá Tuân`;
   };

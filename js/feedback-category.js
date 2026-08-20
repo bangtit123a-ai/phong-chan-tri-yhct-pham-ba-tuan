@@ -40,7 +40,15 @@
     'hiem-muon': {
       title: 'Phản Hồi Người Bệnh Hiếm Muộn Nữ Giới',
       description: 'Câu chuyện người bệnh thuộc nhóm hỗ trợ hiếm muộn nữ giới.',
-      icon: 'fa-baby', badgeLabel: 'Hiếm Muộn Nữ Giới', feedbacks: []
+      icon: 'fa-baby',
+      badgeLabel: 'Hiếm Muộn Nữ Giới',
+      feedbacks: [{
+        videoId: 'a-jSbPSmweQ',
+        videoTitle: 'Chị Hoa – Có em bé sau 4 năm hiếm muộn',
+        name: 'Chị Hoa – TP. Thái Nguyên',
+        label: 'Điều trị tắc vòi trứng, có em bé sau 4 năm hiếm muộn',
+        text: 'Bị tắc hai bên vòi trứng và chưa có con suốt 4 năm cưới, chị Hoa đã quyết định hủy lịch mổ cắt vòi trứng để uống thuốc Đông y. Chỉ sau khi uống 3 thang thuốc và được tư vấn thử que, chị bất ngờ đón nhận kết quả 2 vạch. Hiện em bé đã 4 tuổi và chị mong muốn làm “minh chứng sống” để nhắn gửi các gia đình nên kiên trì, tin tưởng điều trị.'
+      }]
     },
     'xuong-khop': {
       title: 'Phản Hồi Người Bệnh Cơ Xương Khớp',
@@ -73,7 +81,7 @@
           <article class="patient-story-card">
             ${feedback.videoId
               ? `<div class="video-embed-wrapper"><iframe src="https://www.youtube-nocookie.com/embed/${feedback.videoId}" title="${feedback.videoTitle || feedback.name}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>`
-              : `<div class="patient-story-media"><span class="patient-story-video-icon"><i class="fa-brands fa-youtube"></i></span><strong>Video phản hồi sẽ được cập nhật</strong><span class="patient-story-media-note">Khung video YouTube của người bệnh</span></div>`}
+              : `<div class="patient-story-media"><span class="patient-story-video-icon"><i class="fa-brands fa-youtube"></i></span><strong>Video phản hồi sẽ được cập nhật</strong></div>`}
             <div class="patient-story-body">
               <div class="patient-story-head">
                 <div class="patient-story-avatar"><i class="fa-solid fa-person-walking"></i></div>
