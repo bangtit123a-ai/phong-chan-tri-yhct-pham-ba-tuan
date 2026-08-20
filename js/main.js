@@ -5,6 +5,7 @@
 
 document.addEventListener('DOMContentLoaded', () => {
   syncSiteChrome();
+  arrangeHomePageSections();
   initFeedbackMenu();
   initHeader();
   initHeroSlider();
@@ -26,6 +27,27 @@ document.addEventListener('DOMContentLoaded', () => {
   initVideoTestimonialPagination();
   initClickableNewsCards();
 });
+
+/**
+ * Keeps the homepage story first, followed by the live specialty banner and
+ * the four disease cards. The appointment form then stays directly below the
+ * disease choices.
+ */
+function arrangeHomePageSections() {
+  const normalizedPath = window.location.pathname.replace(/\/+$/, '') || '/';
+  const pageName = (normalizedPath.split('/').pop() || 'index').replace(/\.html$/, '');
+  if (normalizedPath !== '/' && pageName !== 'index') return;
+
+  const aboutSection = document.getElementById('gioi-thieu');
+  const heroSection = document.querySelector('.hero-section');
+  const servicesSection = document.getElementById('dich-vu');
+  const bookingSection = document.getElementById('dat-lich');
+  if (!aboutSection || !heroSection || !servicesSection) return;
+
+  heroSection.before(aboutSection);
+  heroSection.after(servicesSection);
+  if (bookingSection) servicesSection.after(bookingSection);
+}
 
 /**
  * Keeps the shared top bar, header and footer identical across every real page.
