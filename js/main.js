@@ -9,6 +9,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initFeedbackMenu();
   initHeader();
   initHeroSlider();
+  initHeroSlideLinks();
   initFacilityCarousels();
   initTeamProfileReveal();
   initServiceTabs();
@@ -29,9 +30,8 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 /**
- * Keeps the homepage story first, followed by the live specialty banner and
- * the four disease cards. The appointment form then stays directly below the
- * disease choices.
+ * Keeps the homepage story first, followed by the four disease cards, the
+ * appointment form and finally the live specialty banner.
  */
 function arrangeHomePageSections() {
   const normalizedPath = window.location.pathname.replace(/\/+$/, '') || '/';
@@ -45,8 +45,34 @@ function arrangeHomePageSections() {
   if (!aboutSection || !heroSection || !servicesSection) return;
 
   heroSection.before(aboutSection);
-  heroSection.after(servicesSection);
+  aboutSection.after(servicesSection);
   if (bookingSection) servicesSection.after(bookingSection);
+}
+
+/**
+ * Makes each live specialty slide open its dedicated disease page without
+ * interfering with the slider controls or links inside the slide.
+ */
+function initHeroSlideLinks() {
+  document.querySelectorAll('.hero-slide[data-specialty-url]').forEach(slide => {
+    const destination = slide.dataset.specialtyUrl;
+    if (!destination) return;
+
+    slide.classList.add('hero-slide-clickable');
+    slide.setAttribute('role', 'link');
+    slide.setAttribute('tabindex', '0');
+
+    slide.addEventListener('click', event => {
+      if (event.target.closest('a, button')) return;
+      window.location.href = destination;
+    });
+
+    slide.addEventListener('keydown', event => {
+      if (event.target !== slide || (event.key !== 'Enter' && event.key !== ' ')) return;
+      event.preventDefault();
+      window.location.href = destination;
+    });
+  });
 }
 
 /**

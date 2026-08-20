@@ -803,6 +803,15 @@ p:last-child {
   visibility: visible;
 }
 
+.hero-slide-clickable {
+  cursor: pointer;
+}
+
+.hero-slide-clickable:focus-visible {
+  outline: 3px solid var(--gold-light);
+  outline-offset: -5px;
+}
+
 .hero-slide-1 {
   background: linear-gradient(90deg, rgba(5, 35, 25, 0.92) 0%, rgba(7, 48, 34, 0.78) 44%, rgba(5, 28, 21, 0.16) 72%, rgba(5, 28, 21, 0.08) 100%),
               url('../images/banner-suy-gian-tinh-mach.png') center/cover no-repeat;
