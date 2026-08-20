@@ -38,7 +38,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   
   <!-- Main Stylesheet -->
-  <link rel="stylesheet" href="css/style.css?v=20260820-3">
+  <link rel="stylesheet" href="css/style.css?v=20260820-4">
 
   <!-- Schema.org Structured Data: site name, logo and clinic details -->
   <script type="application/ld+json">
@@ -629,9 +629,6 @@
             <a href="pages/gioi-thieu.html" class="btn btn-primary">
               <i class="fa-solid fa-circle-info"></i> Tìm Hiểu Chi Tiết
             </a>
-            <button class="btn btn-outline-gold" data-modal-target="bookingModal">
-              <i class="fa-solid fa-calendar-check"></i> Đặt Lịch Thăm Khám
-            </button>
           </div>
         </div>
       </div>
@@ -706,113 +703,30 @@
         </div>
       </div>
 
-      <div style="text-align: center; margin-top: 48px;">
-        <button class="btn btn-gold btn-lg" data-modal-target="bookingModal">
-          <i class="fa-solid fa-stethoscope"></i> Trải Nghiệm Thăm Khám Tứ Chẩn Ngay
-        </button>
-      </div>
     </div>
   </section>
 
   <!-- ==========================================================================
        SERVICES & SPECIALTIES SECTION (INTERACTIVE TABS)
        ========================================================================== -->
-  <section class="section-padding" id="dich-vu">
+  <section class="section-padding home-disease-shortcuts" id="dich-vu">
     <div class="container">
       <div class="section-header">
-        <span class="section-badge">4 Nhóm Bệnh Chăm Sóc Bằng Đông Y</span>
-        <h2 class="section-title">Biện Chứng & Chăm Sóc Theo Y Học Cổ Truyền</h2>
-        <p class="section-subtitle">
-          Mỗi trường hợp được xem xét bằng tứ chẩn và biện chứng thể bệnh trước khi lựa chọn phép trị, huyệt vị, bài thuốc và phương pháp dưỡng sinh phù hợp.
-        </p>
+        <h2 class="section-title">Chọn Nhóm Bệnh Cần Xem</h2>
       </div>
 
-      <!-- Services Grid: 4 Core Conditions -->
-      <div class="services-grid">
-        <!-- Bệnh 1: Suy Giãn Tĩnh Mạch -->
-        <div class="service-card" data-category="suy-gian-tinh-mach">
-          <div class="service-card-img">
-            <img src="images/chuyen-khoa-suy-gian-tinh-mach-v2.jpg" alt="Điều trị Suy Giãn Tĩnh Mạch" width="1448" height="1086" loading="lazy" decoding="async">
-            <span class="service-card-badge" style="background: var(--primary);">Chuyên Khoa Mũi Nhọn</span>
-          </div>
-          <div class="service-card-body">
-            <h4>Điều Trị Suy Giãn Tĩnh Mạch</h4>
-            <p>
-              Chăm sóc các trường hợp chân nặng mỏi, căng tức, phù mắt cá, chuột rút về đêm hoặc tĩnh mạch nổi rõ dưới da theo nguyên tắc biện chứng luận trị.
-            </p>
-            <div class="service-card-footer">
-              <span class="text-gold" style="font-weight: 700; font-size: 0.85rem;"><i class="fa-solid fa-check"></i> Hoạt huyết thông lạc</span>
-              <a href="/chuyen-khoa/suy-gian-tinh-mach" class="service-link">
-                Xem trang bệnh <i class="fa-solid fa-arrow-right"></i>
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <!-- Bệnh 2: Hiếm Muộn Nữ -->
-        <div class="service-card" data-category="hiem-muon">
-          <div class="service-card-img" style="background: #FFFFFF; display: flex; align-items: center; justify-content: center;">
-            <img src="images/chuyen-khoa-hiem-muon-nu-v2.jpg" alt="Điều trị Hiếm Muộn Nữ Giới" width="1672" height="941" loading="lazy" decoding="async" style="object-fit: cover; object-position: center; padding: 0; max-height: 100%;">
-            <span class="service-card-badge" style="background: #9333EA;">Hỗ Trợ Sinh Sản Nữ</span>
-          </div>
-          <div class="service-card-body">
-            <h4>Điều Trị Hiếm Muộn (Nữ Giới)</h4>
-            <p>
-              Thăm khám sức khỏe nữ giới khi kinh nguyệt chưa đều, cơ thể hàn lạnh, khí huyết suy nhược hoặc đang cần được tư vấn chăm sóc thể trạng trước thai kỳ.
-            </p>
-            <div class="service-card-footer">
-              <span class="text-gold" style="font-weight: 700; font-size: 0.85rem;"><i class="fa-solid fa-check"></i> Ôn kinh dưỡng huyết</span>
-              <a href="/chuyen-khoa/hiem-muon-nu" class="service-link">
-                Xem trang bệnh <i class="fa-solid fa-arrow-right"></i>
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <!-- Bệnh 3: Bệnh Lý Xương Khớp -->
-        <div class="service-card" data-category="xuong-khop">
-          <div class="service-card-img">
-            <img src="images/chuyen-khoa-xuong-khop-v2.png" alt="Điều trị Bệnh Lý Xương Khớp" width="1672" height="941" loading="lazy" decoding="async">
-            <span class="service-card-badge" style="background: var(--gold-dark);">Kinh Nghiệm Nhiều Đời</span>
-          </div>
-          <div class="service-card-body">
-            <h4>Điều Trị Bệnh Lý Xương Khớp</h4>
-            <p>
-              Chăm sóc tình trạng đau mỏi cổ vai gáy, đau lưng, tê mỏi tay chân, đau khớp gối hoặc vận động khó khăn dựa trên vị trí đau và thể bệnh cụ thể.
-            </p>
-            <div class="service-card-footer">
-              <span class="text-gold" style="font-weight: 700; font-size: 0.85rem;"><i class="fa-solid fa-check"></i> Thư cân hoạt lạc</span>
-              <a href="/chuyen-khoa/co-xuong-khop" class="service-link">
-                Xem trang bệnh <i class="fa-solid fa-arrow-right"></i>
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <!-- Bệnh 4: Hỗ Trợ Người Bệnh U -->
-        <div class="service-card" data-category="ho-tro-u">
-          <div class="service-card-img">
-            <img src="images/chuyen-khoa-ho-tro-u.png" alt="Hỗ Trợ Người Bệnh U (Phù Chính Khu Tà)">
-            <span class="service-card-badge" style="background: #0284C7;">Chăm Sóc Toàn Diện</span>
-          </div>
-          <div class="service-card-body">
-            <h4>Hỗ Trợ Người Bệnh U (Phù Chính Khu Tà)</h4>
-            <p>
-              Chăm sóc thể trạng cho người bệnh thường mệt mỏi, ăn ngủ kém, khí huyết suy nhược hoặc cần được nâng đỡ sức khỏe trong quá trình phục hồi.
-            </p>
-            <div class="service-card-footer">
-              <span class="text-gold" style="font-weight: 700; font-size: 0.85rem;"><i class="fa-solid fa-check"></i> Nâng cao thể trạng</span>
-              <a href="/chuyen-khoa/ho-tro-nguoi-benh-u" class="service-link">
-                Xem trang bệnh <i class="fa-solid fa-arrow-right"></i>
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div style="text-align: center; margin-top: 48px;">
-        <a href="/chuyen-khoa" class="btn btn-primary btn-lg">
-          <i class="fa-solid fa-list-check"></i> Xem Chi Tiết Phác Đồ 4 Bệnh Lý
+      <div class="home-disease-grid" aria-label="Bốn nhóm bệnh chuyên khoa">
+        <a class="home-disease-tile" href="/chuyen-khoa/suy-gian-tinh-mach">
+          <span>Suy Giãn Tĩnh Mạch</span>
+        </a>
+        <a class="home-disease-tile" href="/chuyen-khoa/hiem-muon-nu">
+          <span>Hiếm Muộn Nữ Giới</span>
+        </a>
+        <a class="home-disease-tile" href="/chuyen-khoa/co-xuong-khop">
+          <span>Cơ Xương Khớp</span>
+        </a>
+        <a class="home-disease-tile" href="/chuyen-khoa/ho-tro-nguoi-benh-u">
+          <span>Hỗ Trợ Người Bệnh U</span>
         </a>
       </div>
     </div>
@@ -1149,9 +1063,6 @@
             </p>
           </div>
           <div class="cta-banner-actions">
-            <button class="btn btn-gold btn-lg" data-modal-target="bookingModal">
-              <i class="fa-solid fa-calendar-check"></i> Đặt Lịch Khám
-            </button>
             <a href="tel:0865666261" class="btn btn-outline-white btn-lg">
               <i class="fa-solid fa-phone"></i> Gọi Hotline 0865.666.261
             </a>

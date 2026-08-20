@@ -1529,6 +1529,93 @@ p:last-child {
   gap: 10px;
 }
 
+/* Compact disease shortcuts on the homepage */
+.home-disease-shortcuts {
+  padding-top: 30px;
+  padding-bottom: 30px;
+  background: var(--bg-surface-alt);
+  border-top: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.home-disease-shortcuts .section-header {
+  margin-bottom: 18px;
+}
+
+.home-disease-shortcuts .section-title {
+  font-size: clamp(1.3rem, 2.5vw, 1.75rem);
+}
+
+.home-disease-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.home-disease-tile {
+  min-width: 0;
+  min-height: 82px;
+  padding: 14px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: var(--primary-dark);
+  background: #FFFFFF;
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  box-shadow: var(--shadow-sm);
+  font-size: 0.92rem;
+  font-weight: 700;
+  line-height: 1.35;
+  transition: transform var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast), color var(--transition-fast);
+}
+
+.home-disease-tile:hover {
+  color: var(--primary);
+  border-color: var(--gold);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+.home-disease-tile:focus-visible {
+  outline: 3px solid rgba(198, 154, 57, 0.45);
+  outline-offset: 3px;
+}
+
+@media (max-width: 900px) {
+  .home-disease-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .home-disease-shortcuts {
+    padding-top: 22px;
+    padding-bottom: 22px;
+  }
+
+  .home-disease-shortcuts .section-header {
+    margin-bottom: 14px;
+  }
+
+  .home-disease-shortcuts .section-title {
+    font-size: 1.15rem;
+  }
+
+  .home-disease-grid {
+    gap: 8px;
+  }
+
+  .home-disease-tile {
+    min-height: 68px;
+    padding: 10px 8px;
+    border-radius: 12px;
+    font-size: 0.78rem;
+  }
+}
+
 /* ==========================================================================
    DOCTORS SECTION
    ========================================================================== */
