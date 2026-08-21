@@ -513,7 +513,8 @@ function initConsentGatedEmbeds() {
       <p>${isVideo ? 'Video từ YouTube' : 'Bản đồ từ Google Maps'} chỉ được tải khi bạn đồng ý đo lường hoặc chủ động yêu cầu.</p>
       <button type="button" class="btn btn-gold btn-sm" data-load-external-embed>${isVideo ? 'Tải video' : 'Tải bản đồ'}</button>
     `;
-    placeholder.querySelector('[data-load-external-embed]')?.addEventListener('click', () => {
+    placeholder.querySelector('[data-load-external-embed]')?.addEventListener('click', (e) => {
+      e.preventDefault();
       activateExternalEmbedFrame(frame, 'explicit');
     });
     shell.appendChild(placeholder);
@@ -1412,65 +1413,71 @@ function initPriceFilter() {
    5. MODAL SYSTEM
    ========================================================================== */
 function initModals() {
-  const modalTriggers = document.querySelectorAll('[data-modal-target]');
-  const closeBtns = document.querySelectorAll('.modal-close-btn, [data-modal-close]');
   const overlays = document.querySelectorAll('.modal-overlay');
 
-  modalTriggers.forEach(trigger => {
-    trigger.addEventListener('click', (e) => {
-      e.preventDefault();
+  document.addEventListener('click', (e) => {
+    const trigger = e.target.closest('[data-modal-target]');
+    if (trigger) {
       const targetId = trigger.getAttribute('data-modal-target');
       const targetModal = document.getElementById(targetId);
-      
-      // If service pre-selected
-      const serviceName = trigger.getAttribute('data-service');
-      if (targetModal) {
-        const serviceSelect = targetModal.querySelector('[name="service"]');
 
-        if (serviceSelect) {
-          const contextualOption = serviceSelect.querySelector('[data-contextual-service]');
-          if (contextualOption) contextualOption.remove();
-
-          const requestedService = serviceName || 'Khám & Tư Vấn Tổng Quát YHCT';
-          if (requestedService) {
-            const existingOption = Array.from(serviceSelect.options)
-              .find((option) => option.value === requestedService);
-            if (!existingOption) {
-              const option = new Option(requestedService, requestedService);
-              option.dataset.contextualService = 'true';
-              serviceSelect.add(option);
-            }
-            serviceSelect.value = requestedService;
-          } else {
-            serviceSelect.selectedIndex = 0;
-          }
+      if (!targetModal) {
+        if (targetId === 'bookingModal') {
+          e.preventDefault();
+          window.location.href = '/index.html#dat-lich';
+          return;
         }
-
+        if (targetId === 'searchModal') {
+          e.preventDefault();
+          window.location.href = '/pages/tin-tuc.html';
+          return;
+        }
+        return;
       }
 
-      if (targetModal) {
-        targetModal.classList.add('active');
-        document.body.style.overflow = 'hidden';
-      }
-    });
-  });
+      e.preventDefault();
+      const serviceName = trigger.getAttribute('data-service');
+      const serviceSelect = targetModal.querySelector('[name="service"]');
 
-  closeBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
+      if (serviceSelect) {
+        const contextualOption = serviceSelect.querySelector('[data-contextual-service]');
+        if (contextualOption) contextualOption.remove();
+
+        const requestedService = serviceName || 'Khám & Tư Vấn Tổng Quát YHCT';
+        if (requestedService) {
+          const existingOption = Array.from(serviceSelect.options)
+            .find((option) => option.value === requestedService);
+          if (!existingOption) {
+            const option = new Option(requestedService, requestedService);
+            option.dataset.contextualService = 'true';
+            serviceSelect.add(option);
+          }
+          serviceSelect.value = requestedService;
+        } else {
+          serviceSelect.selectedIndex = 0;
+        }
+      }
+
+      targetModal.classList.add('active');
+      document.body.style.overflow = 'hidden';
+      return;
+    }
+
+    const closeBtn = e.target.closest('.modal-close-btn, [data-modal-close]');
+    if (closeBtn) {
+      e.preventDefault();
       overlays.forEach(modal => modal.classList.remove('active'));
       document.body.style.overflow = '';
-    });
+      return;
+    }
+
+    if (e.target.classList && e.target.classList.contains('modal-overlay')) {
+      e.target.classList.remove('active');
+      document.body.style.overflow = '';
+    }
   });
 
-  overlays.forEach(overlay => {
-    overlay.addEventListener('click', (e) => {
-      if (e.target === overlay) {
-        overlay.classList.remove('active');
-        document.body.style.overflow = '';
-      }
-    });
-  });
-
+  // Close with Escape key
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
       overlays.forEach(modal => modal.classList.remove('active'));

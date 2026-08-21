@@ -4149,12 +4149,14 @@ p:last-child {
   z-index: 1000;
   opacity: 0;
   visibility: hidden;
+  pointer-events: none;
   transition: all var(--transition-normal);
 }
 
 .modal-overlay.active {
   opacity: 1;
   visibility: visible;
+  pointer-events: auto;
 }
 
 .modal-dialog {
@@ -6379,4 +6381,23 @@ html, body {
 .cf-turnstile,
 iframe[src*="challenges.cloudflare.com"] {
   display: none !important;
+}
+
+
+/* Mobile Touch & Click Optimization */
+button,
+a,
+.btn,
+.float-btn,
+.mobile-menu-toggle,
+.mobile-drawer-close,
+.mobile-drawer-parent,
+.modal-close-btn,
+.search-toggle-btn,
+.disease-tab,
+.service-tab-btn,
+.price-filter-btn {
+  touch-action: manipulation;
+  cursor: pointer;
+  -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
 }
