@@ -1,6 +1,7 @@
 tmp/
 dist/
 .wrangler/
+_worker.bundle
 .dev.vars*
 .env*
 .DS_Store

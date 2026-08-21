@@ -1,0 +1,12 @@
+/*
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  X-XSS-Protection: 0
+
+https://phong-chan-tri-yhct-pham-ba-tuan.pages.dev/*
+  X-Robots-Tag: noindex
+
+https://:version.phong-chan-tri-yhct-pham-ba-tuan.pages.dev/*
+  X-Robots-Tag: noindex

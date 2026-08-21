@@ -35,7 +35,7 @@
     { title: 'Xoa bóp bấm huyệt', type: 'Dịch vụ', link: '/index.html#bang-gia', keywords: 'xoa bop bam huyet massage trị liệu đau mỏi cổ vai gáy' },
     { title: 'Cứu ngải, giác hơi và dưỡng sinh', type: 'Dịch vụ', link: '/index.html#bang-gia', keywords: 'cuu ngai giac hoi cao gio dưỡng sinh phục hồi' },
     { title: 'Bốc thuốc Đông y và sắc thuốc thang', type: 'Dịch vụ', link: '/gioi-thieu/nguon-duoc-lieu', keywords: 'boc thuoc đông y thuốc nam thuốc bắc thang thuốc sắc thuốc đóng túi' },
-    { title: 'Dược liệu Y học cổ truyền', type: 'Dược liệu', link: '/gioi-thieu/nguon-duoc-lieu', keywords: 'duoc lieu thảo dược thuốc nam vị thuốc nguồn dược liệu gacp who' },
+    { title: 'Dược liệu Y học cổ truyền', type: 'Dược liệu', link: '/gioi-thieu/nguon-duoc-lieu', keywords: 'duoc lieu thảo dược thuốc nam vị thuốc nguồn dược liệu' },
     { title: 'Bảng giá khám và trị liệu', type: 'Thông tin', link: '/index.html#bang-gia', keywords: 'bang gia chi phí giá khám giá dịch vụ niêm yết' },
     { title: 'Quy trình khám chữa bệnh YHCT', type: 'Thông tin', link: '/index.html#quy-trinh', keywords: 'quy trinh khám tứ chẩn vọng văn vấn thiết bắt mạch' },
     { title: 'Đội ngũ bác sĩ và thầy thuốc', type: 'Bác sĩ', link: '/gioi-thieu/doi-ngu-y-khoa', keywords: 'bac si y sĩ lương y thầy thuốc phạm bá tuân phạm bá lin phạm bá lịch' },
@@ -78,13 +78,6 @@
       .replace(/Đ/g, 'D')
       .toLowerCase()
       .trim();
-  };
-
-  const articleSlug = function (title) {
-    return normalize(title)
-      .replace(/&/g, ' va ')
-      .replace(/[^a-z0-9]+/g, '-')
-      .replace(/^-+|-+$/g, '');
   };
 
   const escapeHtml = function (value) {
@@ -216,24 +209,10 @@
         return;
       }
 
-      let customPosts = [];
-      try {
-        customPosts = JSON.parse(localStorage.getItem('yhct_news_posts') || '[]').map(function (post) {
-          return {
-            title: post.title,
-            type: 'Tin tức - ' + (post.category || 'Bài viết'),
-            link: '/bai-viet/' + articleSlug(post.title) + '/',
-            keywords: [post.category, post.summary].filter(Boolean).join(' ')
-          };
-        });
-      } catch (error) {
-        customPosts = [];
-      }
-
       const fullTextItems = await buildFullTextIndex();
       if (normalize(document.getElementById('siteWideSearchInput')?.value) !== query) return;
 
-      const matches = searchItems.concat(customPosts, fullTextItems).filter(function (item) {
+      const matches = searchItems.concat(fullTextItems).filter(function (item) {
         return normalize([item.title, item.type, item.keywords].join(' ')).includes(query);
       }).sort(function (first, second) {
         const firstTitleMatch = normalize(first.title).includes(query) ? 1 : 0;

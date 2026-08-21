@@ -8,3 +8,9 @@ binding = "ARTICLE_VIEWS_DB"
 database_name = "phong-chan-tri-article-views"
 database_id = "db580301-1a7e-4d43-8da4-f2116d7ed7f9"
 migrations_dir = "./migrations"
+
+[[d1_databases]]
+binding = "LEADS_DB"
+database_name = "phong-chan-tri-leads"
+database_id = "eb5452ea-2103-4be2-8342-05b1bbb65659"
+migrations_dir = "./migrations-leads"

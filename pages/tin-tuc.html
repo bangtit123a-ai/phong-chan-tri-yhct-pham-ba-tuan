@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
+  <script src="/js/consent-mode.js?v=20260821-1"></script>
   <!-- Google Tag Manager -->
   <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
   new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -23,12 +24,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <link rel="stylesheet" href="../css/style.css?v=20260820-8">
+  <link rel="stylesheet" href="../css/style.css?v=20260821-2">
 </head>
-<body>
+<body class="content-hub-page news-hub-page">
   <!-- Google Tag Manager (noscript) -->
-  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NRRK8CDW"
-  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- End Google Tag Manager (noscript) -->
 
   <!-- Top Bar -->
@@ -41,7 +40,7 @@
         </div>
         <div class="top-bar-item">
           <i class="fa-solid fa-location-dot"></i>
-          <span>Địa chỉ: Xóm 3, Thôn Liên Hồng, xã Bách Thuận, Thái Bình</span>
+          <span>Địa chỉ: Xóm 3, thôn Liên Hồng, xã Tân Thuận, tỉnh Hưng Yên</span>
         </div>
       </div>
       <div class="top-bar-actions">
@@ -110,11 +109,11 @@
   </header>
 
   <!-- Banner -->
-  <section style="background: linear-gradient(135deg, #083427 0%, #0D4E3A 100%); padding: 65px 0; color: #FFF; text-align: center;">
+  <section class="content-hub-hero" style="background: linear-gradient(135deg, #083427 0%, #0D4E3A 100%); padding: 65px 0; color: #FFF; text-align: center;">
     <div class="container">
       <span class="section-badge" id="newsHubBadge" style="background: rgba(198,154,57,0.25); color: var(--gold-light); border-color: var(--gold);">Cẩm Nang &amp; Tin Tức</span>
-      <h1 id="newsHubTitle" style="color: #FFF; margin-top: 10px; font-size: 2.4rem;">Tin Tức &amp; Bài Viết</h1>
-      <p id="newsHubIntro" style="color: #D1E5DE; max-width: 720px; margin: 12px auto 0 auto; font-size: 1.02rem; line-height: 1.6;">
+      <h1 class="content-hub-title" id="newsHubTitle" style="color: #FFF; margin-top: 10px; font-size: 2.4rem;">Tin Tức &amp; Bài Viết</h1>
+      <p class="content-hub-intro" id="newsHubIntro" style="color: #D1E5DE; max-width: 720px; margin: 12px auto 0 auto; font-size: 1.02rem; line-height: 1.6;">
         Tổng hợp bài viết Cẩm nang sức khỏe, kiến thức Y học cổ truyền và tin tức mới nhất từ Phòng Chẩn Trị YHCT Phạm Bá Tuân.
       </p>
     </div>
@@ -126,24 +125,24 @@
       
       <!-- Toolbar Filters & Search -->
       <div class="news-toolbar">
-        <div class="news-cat-filters">
-          <button class="news-filter-pill active" data-filter="all">Tất Cả Bài Viết</button>
-          <button class="news-filter-pill" data-filter="cam-nang" data-article-hub-only>Cẩm Nang</button>
-          <button class="news-filter-pill" data-filter="tin-tuc" data-article-hub-only>Tin Tức</button>
-          <button class="news-filter-pill" data-filter="suy-gian-tinh-mach">Suy Giãn Tĩnh Mạch</button>
-          <button class="news-filter-pill" data-filter="hiem-muon">Hiếm Muộn</button>
-          <button class="news-filter-pill" data-filter="co-xuong-khop">Cơ Xương Khớp</button>
-          <button class="news-filter-pill" data-filter="ho-tro-u">Hỗ Trợ Bệnh U</button>
-          <button class="news-filter-pill" data-filter="tin-phong-kham">Tin Phòng Khám</button>
+        <div class="news-filter-groups">
+          <nav class="news-cat-filters news-type-filters" aria-label="Loại bài viết">
+            <a href="/pages/tin-tuc" class="news-filter-pill active" data-news-type="all">Tất Cả Bài Viết</a>
+            <a href="/pages/tin-tuc?loai=cam-nang" class="news-filter-pill" data-news-type="cam-nang">Cẩm Nang</a>
+            <a href="/pages/tin-tuc?loai=tin-tuc" class="news-filter-pill" data-news-type="tin-tuc" aria-expanded="false" aria-controls="newsDiseaseFilters">Tin Tức</a>
+          </nav>
+          <nav class="news-cat-filters news-disease-filters" id="newsDiseaseFilters" aria-label="Nhóm bệnh của Tin tức" hidden>
+            <a href="/pages/tin-tuc?loai=tin-tuc&amp;nhom=suy-gian-tinh-mach" class="news-filter-pill news-disease-pill active" data-news-topic="suy-gian-tinh-mach">Suy Giãn Tĩnh Mạch</a>
+            <a href="/pages/tin-tuc?loai=tin-tuc&amp;nhom=hiem-muon" class="news-filter-pill news-disease-pill" data-news-topic="hiem-muon">Hiếm Muộn Nữ</a>
+            <a href="/pages/tin-tuc?loai=tin-tuc&amp;nhom=co-xuong-khop" class="news-filter-pill news-disease-pill" data-news-topic="co-xuong-khop">Cơ Xương Khớp</a>
+            <a href="/pages/tin-tuc?loai=tin-tuc&amp;nhom=ho-tro-u" class="news-filter-pill news-disease-pill" data-news-topic="ho-tro-u">Hỗ Trợ Người Bệnh U</a>
+          </nav>
         </div>
         <div class="news-search-group">
           <div class="news-search-input">
             <i class="fa-solid fa-magnifying-glass"></i>
             <input type="text" id="newsSearchInput" placeholder="Tìm kiếm bài viết...">
           </div>
-          <button class="btn btn-gold btn-sm" data-modal-target="publishNewsModal" style="display: none;" id="adminPublishBtn">
-            <i class="fa-solid fa-plus"></i> Đăng Bài Mới
-          </button>
         </div>
       </div>
 
@@ -173,12 +172,12 @@
             </span>
           </div>
           <p>
-            Phòng Chẩn Trị Y Học Cổ Truyền Phạm Bá Tuân là cơ sở khám chữa bệnh được Sở Y Tế cấp phép hoạt động chính thức. Nơi hội tụ các danh y đầu ngành, tận tâm gìn giữ và phát huy tinh hoa y học dân tộc vì sức khỏe cộng đồng.
+            Phòng Chẩn trị Y học Cổ truyền Phạm Bá Tuân tiếp nhận thăm khám, tư vấn và chăm sóc sức khỏe theo phạm vi chuyên môn. Thông tin trên website mang tính tham khảo và không thay thế chẩn đoán hoặc chỉ định của người hành nghề có thẩm quyền.
           </p>
           <div class="footer-contact-list">
             <div class="footer-contact-item">
               <i class="fa-solid fa-location-dot"></i>
-              <span><strong>Địa chỉ:</strong> <a href="https://maps.app.goo.gl/YcEXzSeFVz9KftD2A" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: underline;">Xóm 3, Thôn Liên Hồng, xã Bách Thuận, Thái Bình</a></span>
+              <span><strong>Địa chỉ:</strong> <a href="https://maps.app.goo.gl/YcEXzSeFVz9KftD2A" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: underline;">Xóm 3, thôn Liên Hồng, xã Tân Thuận, tỉnh Hưng Yên</a></span>
             </div>
             <div class="footer-contact-item">
               <i class="fa-solid fa-phone-volume"></i>
@@ -199,7 +198,7 @@
             <a href="/chuyen-khoa/hiem-muon-nu"><i class="fa-solid fa-chevron-right"></i> Hiếm Muộn Nữ Giới</a>
             <a href="/chuyen-khoa/co-xuong-khop"><i class="fa-solid fa-chevron-right"></i> Bệnh Lý Xương Khớp & Cột Sống</a>
             <a href="/chuyen-khoa/ho-tro-nguoi-benh-u"><i class="fa-solid fa-chevron-right"></i> Hỗ Trợ Người Bệnh U</a>
-            <a href="duoc-lieu.html"><i class="fa-solid fa-chevron-right"></i> Sắc Thuốc Thang Đóng Túi Tiệt Trùng</a>
+            <a href="duoc-lieu.html"><i class="fa-solid fa-chevron-right"></i> Quy Trình Sắc Thuốc Thang</a>
           </div>
         </div>
 
@@ -211,28 +210,22 @@
             <a href="../index.html#doi-ngu-bac-si"><i class="fa-solid fa-chevron-right"></i> Đội Ngũ Lương Y & Thầy Thuốc</a>
             <a href="../index.html#quy-trinh"><i class="fa-solid fa-chevron-right"></i> Quy Trình Khám Tứ Chẩn</a>
             <a href="../index.html#bang-gia"><i class="fa-solid fa-chevron-right"></i> Bảng Giá Dịch Vụ Niêm Yết</a>
-            <a href="duoc-lieu.html"><i class="fa-solid fa-chevron-right"></i> Vườn Thảo Dược GACP-WHO</a>
+            <a href="duoc-lieu.html"><i class="fa-solid fa-chevron-right"></i> Nguồn Dược Liệu YHCT</a>
             <a href="cam-nang.html"><i class="fa-solid fa-chevron-right"></i> Cẩm Nang Phòng Bệnh</a>
           </div>
         </div>
 
         <!-- Col 4 -->
         <div class="footer-col">
-          <h4>Đăng Ký Nhận Bản Tin</h4>
-          <p style="color: #A2B9B1; font-size: 0.88rem;">
-            Nhận các bài thuốc dưỡng sinh, kiến thức chăm sóc sức khỏe theo mùa từ các chuyên gia YHCT.
-          </p>
-          <form class="newsletter-form" onsubmit="event.preventDefault(); showToast('Đăng ký nhận bản tin thành công!', 'success'); this.reset();">
-            <div class="newsletter-input-group">
-              <input type="email" placeholder="Nhập địa chỉ email của bạn..." required>
-              <button type="submit">Gửi</button>
-            </div>
-          </form>
+          <h4>Cần Hỗ Trợ?</h4>
+          <p style="color: #A2B9B1; font-size: 0.88rem;">Liên hệ trực tiếp để được giải đáp thông tin và xác nhận lịch thăm khám.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 20px;" aria-label="Kênh liên hệ hỗ trợ">
+            <a href="tel:0865666261" class="btn btn-gold btn-sm"><i class="fa-solid fa-phone" aria-hidden="true"></i> Gọi 0865.666.261</a>
+            <a href="https://zalo.me/0865666261" target="_blank" rel="noopener noreferrer" class="btn btn-outline-gold btn-sm"><i class="fa-solid fa-comment-dots" aria-hidden="true"></i> Nhắn Zalo</a>
+          </div>
           <div class="social-links">
-            <a href="#" class="social-btn" title="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
-            <a href="#" class="social-btn" title="Youtube"><i class="fa-brands fa-youtube"></i></a>
-            <a href="#" class="social-btn" title="Zalo Official"><i class="fa-solid fa-comment-dots"></i></a>
-            <a href="#" class="social-btn" title="TikTok Y Khoa"><i class="fa-brands fa-tiktok"></i></a>
+            <a href="https://www.facebook.com/profile.php?id=61589364804475" target="_blank" rel="noopener noreferrer" class="social-btn" title="Facebook" aria-label="Facebook"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a>
+            <a href="https://zalo.me/0865666261" target="_blank" rel="noopener noreferrer" class="social-btn" title="Zalo" aria-label="Zalo"><i class="fa-solid fa-comment-dots" aria-hidden="true"></i></a>
           </div>
           <div style="margin-top: 24px; padding: 14px; background: rgba(255,255,255,0.05); border-radius: 8px; border: 1px solid rgba(255,255,255,0.1);">
             <span style="font-size: 0.8rem; color: var(--gold-light); font-weight: 700; display: block; margin-bottom: 4px;">GIỜ LÀM VIỆC:</span>
@@ -300,7 +293,7 @@
   </div>
 
   <div class="toast-container" id="toastContainer"></div>
-<script src="../js/search-modal.js?v=20260820-1"></script>
-  <script src="../js/main.js?v=20260820-4"></script>
+<script src="../js/search-modal.js?v=20260821-1"></script>
+  <script src="../js/main.js?v=20260821-3"></script>
 </body>
 </html>

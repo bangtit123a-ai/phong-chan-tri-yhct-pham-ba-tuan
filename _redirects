@@ -11,11 +11,37 @@
 /chuyen-khoa/ /chuyen-khoa 301
 /chuyen-khoa/suy-gian-tinh-mach/ /chuyen-khoa/suy-gian-tinh-mach 301
 /chuyen-khoa/hiem-muon-nu/ /chuyen-khoa/hiem-muon-nu 301
+/chuyen-khoa/xuong-khop/ /chuyen-khoa/co-xuong-khop 301
+/chuyen-khoa/xuong-khop /chuyen-khoa/co-xuong-khop 301
 /chuyen-khoa/co-xuong-khop/ /chuyen-khoa/co-xuong-khop 301
+/chuyen-khoa/ho-tro-benh-u/ /chuyen-khoa/ho-tro-nguoi-benh-u 301
+/chuyen-khoa/ho-tro-benh-u /chuyen-khoa/ho-tro-nguoi-benh-u 301
 /chuyen-khoa/ho-tro-nguoi-benh-u/ /chuyen-khoa/ho-tro-nguoi-benh-u 301
 /chuyen-khoa /pages/chuyen-khoa 200
 /chuyen-khoa/suy-gian-tinh-mach /pages/chuyen-khoa-suy-gian-tinh-mach 200
 /chuyen-khoa/hiem-muon-nu /pages/chuyen-khoa-hiem-muon-nu 200
 /chuyen-khoa/co-xuong-khop /pages/chuyen-khoa-xuong-khop 200
 /chuyen-khoa/ho-tro-nguoi-benh-u /pages/chuyen-khoa-ho-tro-benh-u 200
+/chinh-sach-quyen-rieng-tu /pages/chinh-sach-bao-mat 301
+/pages/chinh-sach-quyen-rieng-tu /pages/chinh-sach-bao-mat 301
+# BEGIN GENERATED ARTICLE ROUTES
+/bai-viet/suy-gian-tinh-mach-duoi-goc-nhin-y-hoc-co-truyen-nguyen-nhan-bieu-hien-va-cach-cham-soc /bai-viet/suy-gian-tinh-mach-duoi-goc-nhin-y-hoc-co-truyen-nguyen-nhan-bieu-hien-va-cach-cham-soc/ 301
+/bai-viet/suy-gian-tinh-mach-duoi-goc-nhin-y-hoc-co-truyen-nguyen-nhan-bieu-hien-va-cach-cham-soc/ /pages/bai-viet-suy-gian-tinh-mach-duoi-goc-nhin-y-hoc-co-truyen-nguyen-nhan-bieu-hien-va-cach-cham-soc 200
+/bai-viet/chan-nang-moi-cuoi-ngay-nen-chuom-nong-hay-chuom-lanh /bai-viet/chan-nang-moi-cuoi-ngay-nen-chuom-nong-hay-chuom-lanh/ 301
+/bai-viet/chan-nang-moi-cuoi-ngay-nen-chuom-nong-hay-chuom-lanh/ /pages/bai-viet-chan-nang-moi-cuoi-ngay-nen-chuom-nong-hay-chuom-lanh 200
+/bai-viet/co-pham-thi-uyen-thai-binh-chia-se-hanh-trinh-cai-thien-suy-gian-tinh-mach /bai-viet/co-pham-thi-uyen-thai-binh-chia-se-hanh-trinh-cai-thien-suy-gian-tinh-mach/ 301
+/bai-viet/co-pham-thi-uyen-thai-binh-chia-se-hanh-trinh-cai-thien-suy-gian-tinh-mach/ /pages/bai-viet-co-pham-thi-uyen-thai-binh-chia-se-hanh-trinh-cai-thien-suy-gian-tinh-mach 200
+/bai-viet/co-pham-thi-lieu-hai-phong-chia-se-trai-nghiem-voi-cao-tuan-mach-linh /bai-viet/co-pham-thi-lieu-hai-phong-chia-se-trai-nghiem-voi-cao-tuan-mach-linh/ 301
+/bai-viet/co-pham-thi-lieu-hai-phong-chia-se-trai-nghiem-voi-cao-tuan-mach-linh/ /pages/bai-viet-co-pham-thi-lieu-hai-phong-chia-se-trai-nghiem-voi-cao-tuan-mach-linh 200
+/bai-viet/thay-thich-dam-sen-chua-thien-phuc-thai-binh-chia-se-ve-suy-gian-tinh-mach /bai-viet/thay-thich-dam-sen-chua-thien-phuc-thai-binh-chia-se-ve-suy-gian-tinh-mach/ 301
+/bai-viet/thay-thich-dam-sen-chua-thien-phuc-thai-binh-chia-se-ve-suy-gian-tinh-mach/ /pages/bai-viet-thay-thich-dam-sen-chua-thien-phuc-thai-binh-chia-se-ve-suy-gian-tinh-mach 200
+/bai-viet/nsnd-lan-huong-chia-se-ly-do-lua-chon-cao-tuan-mach-linh /bai-viet/nsnd-lan-huong-chia-se-ly-do-lua-chon-cao-tuan-mach-linh/ 301
+/bai-viet/nsnd-lan-huong-chia-se-ly-do-lua-chon-cao-tuan-mach-linh/ /pages/bai-viet-nsnd-lan-huong-chia-se-ly-do-lua-chon-cao-tuan-mach-linh 200
+/bai-viet/5-huyet-vang-giam-dau-co-vai-gay-va-cot-song-ngay-tai-nha-chi-voi-10-phut-moi-ngay /bai-viet/5-huyet-vang-giam-dau-co-vai-gay-va-cot-song-ngay-tai-nha-chi-voi-10-phut-moi-ngay/ 301
+/bai-viet/5-huyet-vang-giam-dau-co-vai-gay-va-cot-song-ngay-tai-nha-chi-voi-10-phut-moi-ngay/ /pages/bai-viet-5-huyet-vang-giam-dau-co-vai-gay-va-cot-song-ngay-tai-nha-chi-voi-10-phut-moi-ngay 200
+/bai-viet/chan-noi-gan-xanh-co-nen-chuom-ngai-cuu-rang-muoi /bai-viet/chan-noi-gan-xanh-co-nen-chuom-ngai-cuu-rang-muoi/ 301
+/bai-viet/chan-noi-gan-xanh-co-nen-chuom-ngai-cuu-rang-muoi/ /pages/bai-viet-chan-noi-gan-xanh-co-nen-chuom-ngai-cuu-rang-muoi 200
+/bai-viet/bi-quyet-ngam-chan-thao-duoc-hoang-cung-dan-hoa-quy-nguyen /bai-viet/bi-quyet-ngam-chan-thao-duoc-hoang-cung-dan-hoa-quy-nguyen/ 301
+/bai-viet/bi-quyet-ngam-chan-thao-duoc-hoang-cung-dan-hoa-quy-nguyen/ /pages/bai-viet-bi-quyet-ngam-chan-thao-duoc-hoang-cung-dan-hoa-quy-nguyen 200
+# END GENERATED ARTICLE ROUTES
 /bai-viet/* /pages/chi-tiet-tin-tuc 200

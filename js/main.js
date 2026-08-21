@@ -1,10 +1,54 @@
 /**
  * PHÒNG CHẨN TRỊ Y HỌC CỔ TRUYỀN PHẠM BÁ TUÂN
- * Core Interactive Scripts, Booking, Modal & Dynamic News/Publishing System
+ * Core interactive scripts, booking, modal and news rendering system
  */
+
+/**
+ * Starts a browser reload at the top without changing normal back/forward
+ * scroll restoration or in-page anchor navigation.
+ */
+function resetScrollOnReload() {
+  const navigationEntry = performance.getEntriesByType?.('navigation')?.[0];
+  const isReload = navigationEntry
+    ? navigationEntry.type === 'reload'
+    : performance.navigation?.type === 1;
+
+  if (!isReload) return;
+
+  const previousScrollRestoration = 'scrollRestoration' in history
+    ? history.scrollRestoration
+    : null;
+
+  if (previousScrollRestoration !== null) {
+    history.scrollRestoration = 'manual';
+  }
+
+  const jumpToTop = () => {
+    const root = document.documentElement;
+    const previousScrollBehavior = root.style.scrollBehavior;
+    root.style.scrollBehavior = 'auto';
+    window.scrollTo(0, 0);
+    root.style.scrollBehavior = previousScrollBehavior;
+  };
+
+  jumpToTop();
+  window.addEventListener('pageshow', () => {
+    jumpToTop();
+    requestAnimationFrame(() => {
+      jumpToTop();
+      if (previousScrollRestoration !== null) {
+        history.scrollRestoration = previousScrollRestoration;
+      }
+    });
+  }, { once: true });
+}
+
+resetScrollOnReload();
 
 document.addEventListener('DOMContentLoaded', () => {
   syncSiteChrome();
+  initConsentPreferences();
+  initConsentGatedEmbeds();
   arrangeHomePageSections();
   initFeedbackMenu();
   initHeader();
@@ -16,9 +60,9 @@ document.addEventListener('DOMContentLoaded', () => {
   initPriceFilter();
   initFloatingActions();
   initModals();
+  initPrivacySafeTracking();
   initBookingForms();
   initRecruitmentForm();
-  initPatientLookup();
   initSearch();
   initScrollTop();
   initFaqAccordion();
@@ -163,7 +207,7 @@ function syncSiteChrome() {
       <div class="container top-bar-inner">
         <div class="top-bar-info">
           <div class="top-bar-item"><i class="fa-solid fa-phone-volume" aria-hidden="true"></i><span>Hotline: <a href="tel:0865666261"><strong>0865.666.261</strong></a></span></div>
-          <div class="top-bar-item"><i class="fa-solid fa-location-dot" aria-hidden="true"></i><span>Địa chỉ: Xóm 3, Thôn Liên Hồng, xã Bách Thuận, Thái Bình</span></div>
+          <div class="top-bar-item"><i class="fa-solid fa-location-dot" aria-hidden="true"></i><span>Địa chỉ: Xóm 3, thôn Liên Hồng, xã Tân Thuận, tỉnh Hưng Yên</span></div>
         </div>
         <div class="top-bar-actions"><span style="font-size: 0.8rem; color: #D1E5DE;"><i class="fa-regular fa-clock" aria-hidden="true"></i> Khám chữa bệnh: 08:00 - 17:00 (Hàng ngày)</span></div>
       </div>
@@ -183,7 +227,7 @@ function syncSiteChrome() {
             <div class="dropdown-menu">
               <a href="/gioi-thieu/lich-su-ton-chi" class="dropdown-link${aboutChildAttributes('/gioi-thieu/lich-su-ton-chi', ['gioi-thieu-lich-su-ton-chi'])}"><i class="fa-solid fa-landmark" aria-hidden="true"></i> Lịch Sử &amp; Tôn Chỉ Y Đức</a>
               <a href="/gioi-thieu/co-so-vat-chat" class="dropdown-link${aboutChildAttributes('/gioi-thieu/co-so-vat-chat', ['gioi-thieu-co-so-vat-chat'])}"><i class="fa-solid fa-hospital" aria-hidden="true"></i> Không Gian &amp; Cơ Sở Vật Chất</a>
-              <a href="/gioi-thieu/doi-ngu-y-khoa" class="dropdown-link${aboutChildAttributes('/gioi-thieu/doi-ngu-y-khoa', ['gioi-thieu-doi-ngu-y-khoa', 'doi-ngu-bac-si'])}"><i class="fa-solid fa-user-doctor" aria-hidden="true"></i> Đội Ngũ Bác Sĩ</a>
+              <a href="/gioi-thieu/doi-ngu-y-khoa" class="dropdown-link${aboutChildAttributes('/gioi-thieu/doi-ngu-y-khoa', ['gioi-thieu-doi-ngu-y-khoa', 'doi-ngu-bac-si'])}"><i class="fa-solid fa-user-doctor" aria-hidden="true"></i> Đội Ngũ Y Khoa</a>
               <a href="/gioi-thieu/nguon-duoc-lieu" class="dropdown-link${aboutChildAttributes('/gioi-thieu/nguon-duoc-lieu', ['duoc-lieu'])}"><i class="fa-solid fa-leaf" aria-hidden="true"></i> Nguồn Dược Liệu YHCT</a>
             </div>
           </div>
@@ -232,9 +276,9 @@ function syncSiteChrome() {
               <div class="logo-symbol" style="border-color: var(--gold);"><img src="/images/logo-pham-ba-tuan.png" alt="Logo Phòng Chẩn trị YHCT Phạm Bá Tuân"></div>
               <span class="logo-clinic-name" style="color: #FFFFFF;"><span class="logo-clinic-name-top" style="color: #D1E5DE;">Phòng Chẩn trị Y học cổ truyền</span><span class="logo-clinic-name-main" style="color: #FFFFFF;">Phạm Bá Tuân</span></span>
             </div>
-            <p>Phòng Chẩn Trị Y Học Cổ Truyền Phạm Bá Tuân là cơ sở khám chữa bệnh được Sở Y Tế cấp phép hoạt động chính thức. Nơi hội tụ các danh y đầu ngành, tận tâm gìn giữ và phát huy tinh hoa y học dân tộc vì sức khỏe cộng đồng.</p>
+            <p>Phòng Chẩn trị Y học Cổ truyền Phạm Bá Tuân tiếp nhận thăm khám, tư vấn và chăm sóc sức khỏe theo phạm vi chuyên môn. Thông tin trên website mang tính tham khảo và không thay thế chẩn đoán hoặc chỉ định của người hành nghề có thẩm quyền.</p>
             <div class="footer-contact-list">
-              <div class="footer-contact-item"><i class="fa-solid fa-location-dot" aria-hidden="true"></i><span><strong>Địa chỉ:</strong> <a href="https://maps.app.goo.gl/YcEXzSeFVz9KftD2A" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: underline;">Xóm 3, Thôn Liên Hồng, xã Bách Thuận, Thái Bình</a></span></div>
+              <div class="footer-contact-item"><i class="fa-solid fa-location-dot" aria-hidden="true"></i><span><strong>Địa chỉ:</strong> <a href="https://maps.app.goo.gl/YcEXzSeFVz9KftD2A" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: underline;">Xóm 3, thôn Liên Hồng, xã Tân Thuận, tỉnh Hưng Yên</a></span></div>
               <div class="footer-contact-item"><i class="fa-solid fa-phone-volume" aria-hidden="true"></i><span><strong>Hotline 24/7:</strong> <a href="tel:0865666261">0865.666.261</a></span></div>
               <div class="footer-contact-item"><i class="fa-solid fa-envelope" aria-hidden="true"></i><span><strong>Email:</strong> <a href="mailto:dongyphambatuan@gmail.com">dongyphambatuan@gmail.com</a></span></div>
             </div>
@@ -242,11 +286,11 @@ function syncSiteChrome() {
           <div class="footer-col">
             <h4>4 Chuyên Khoa Điều Trị</h4>
             <div class="footer-links">
-              <a href="/chuyen-khoa/suy-gian-tinh-mach"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i> Suy Giãn Tĩnh Mạch</a>
-              <a href="/chuyen-khoa/hiem-muon-nu"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i> Hiếm Muộn Nữ Giới</a>
-              <a href="/chuyen-khoa/co-xuong-khop"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i> Bệnh Lý Xương Khớp &amp; Cột Sống</a>
-              <a href="/chuyen-khoa/ho-tro-nguoi-benh-u"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i> Hỗ Trợ Người Bệnh U</a>
-              <a href="/gioi-thieu/nguon-duoc-lieu"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i> Sắc Thuốc Thang Đóng Túi Tiệt Trùng</a>
+              <a href="/chuyen-khoa/suy-gian-tinh-mach"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i> Điều Trị Suy Giãn Tĩnh Mạch</a>
+              <a href="/chuyen-khoa/hiem-muon-nu"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i> Hỗ Trợ Điều Trị Hiếm Muộn Nữ</a>
+              <a href="/chuyen-khoa/co-xuong-khop"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i> Điều Trị Cơ Xương Khớp</a>
+              <a href="/chuyen-khoa/ho-tro-nguoi-benh-u"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i> Hỗ Trợ Điều Trị Người Bệnh U</a>
+              <a href="/gioi-thieu/nguon-duoc-lieu"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i> Quy Trình Sắc Thuốc Thang</a>
             </div>
           </div>
           <div class="footer-col">
@@ -256,28 +300,43 @@ function syncSiteChrome() {
               <a href="/gioi-thieu/doi-ngu-y-khoa"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i> Đội Ngũ Lương Y &amp; Thầy Thuốc</a>
               <a href="/#quy-trinh"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i> Quy Trình Khám Tứ Chẩn</a>
               <a href="/#bang-gia"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i> Bảng Giá Dịch Vụ Niêm Yết</a>
-              <a href="/gioi-thieu/nguon-duoc-lieu"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i> Vườn Thảo Dược GACP-WHO</a>
+              <a href="/gioi-thieu/nguon-duoc-lieu"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i> Nguồn Dược Liệu YHCT</a>
               <a href="/pages/cam-nang.html"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i> Cẩm Nang Phòng Bệnh</a>
+              <a href="/pages/tin-tuc.html"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i> Tin Tức &amp; Bài Viết</a>
+              <a href="/pages/phan-hoi.html"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i> Phản Hồi Người Bệnh</a>
             </div>
           </div>
           <div class="footer-col">
-            <h4>Đăng Ký Nhận Bản Tin</h4>
-            <p style="color: #A2B9B1; font-size: 0.88rem;">Nhận các bài thuốc dưỡng sinh, kiến thức chăm sóc sức khỏe theo mùa từ các chuyên gia YHCT.</p>
-            <form class="newsletter-form" onsubmit="event.preventDefault(); showToast('Đăng ký nhận bản tin thành công!', 'success'); this.reset();">
-              <div class="newsletter-input-group"><input type="email" id="siteNewsletterEmail" aria-label="Địa chỉ email" placeholder="Nhập địa chỉ email của bạn..." autocomplete="email" required><button type="submit">Gửi</button></div>
-            </form>
+            <h4>Cần Hỗ Trợ?</h4>
+            <p style="color: #A2B9B1; font-size: 0.88rem;">Liên hệ trực tiếp để được giải đáp thông tin và xác nhận lịch thăm khám.</p>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 20px;" aria-label="Kênh liên hệ hỗ trợ">
+              <a href="tel:0865666261" class="btn btn-gold btn-sm"><i class="fa-solid fa-phone" aria-hidden="true"></i> Gọi 0865.666.261</a>
+              <a href="https://zalo.me/0865666261" target="_blank" rel="noopener noreferrer" class="btn btn-outline-gold btn-sm"><i class="fa-solid fa-comment-dots" aria-hidden="true"></i> Nhắn Zalo</a>
+            </div>
             <div class="social-links">
               <a href="https://www.facebook.com/profile.php?id=61589364804475" target="_blank" rel="noopener noreferrer" class="social-btn" title="Facebook" aria-label="Facebook"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a>
-              <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" class="social-btn" title="YouTube" aria-label="YouTube"><i class="fa-brands fa-youtube" aria-hidden="true"></i></a>
               <a href="https://zalo.me/0865666261" target="_blank" rel="noopener noreferrer" class="social-btn" title="Zalo" aria-label="Zalo"><i class="fa-solid fa-comment-dots" aria-hidden="true"></i></a>
-              <a href="#" class="social-btn" title="TikTok" aria-label="TikTok"><i class="fa-brands fa-tiktok" aria-hidden="true"></i></a>
             </div>
             <div style="margin-top: 24px; padding: 14px; background: rgba(255,255,255,0.05); border-radius: 8px; border: 1px solid rgba(255,255,255,0.1);"><span style="font-size: 0.8rem; color: var(--gold-light); font-weight: 700; display: block; margin-bottom: 4px;">GIỜ LÀM VIỆC:</span><span style="font-size: 0.85rem; color: #FFFFFF;">Thứ Hai - Chủ Nhật: 08:00 - 17:00</span></div>
           </div>
         </div>
+        <section class="footer-license" id="giay-phep-hoat-dong" aria-labelledby="footerLicenseTitle">
+          <div class="footer-license-heading">
+            <span class="footer-license-icon" aria-hidden="true"><i class="fa-solid fa-file-shield"></i></span>
+            <div>
+              <span class="footer-license-kicker">Pháp lý hoạt động</span>
+              <h4 id="footerLicenseTitle">Giấy phép hoạt động khám bệnh, chữa bệnh</h4>
+            </div>
+          </div>
+          <ul class="footer-license-list">
+            <li>Luật Khám bệnh, chữa bệnh số 15/2023/QH15;</li>
+            <li>Nghị định số 96/2023/NĐ-CP ngày 30/12/2023 của Chính phủ;</li>
+            <li><strong>Giấy phép hoạt động khám bệnh, chữa bệnh số: 595/HY-GPHN</strong> do Sở Y tế tỉnh Hưng Yên cấp ngày 20/08/2025.</li>
+          </ul>
+        </section>
         <div class="footer-bottom">
           <div>© 2026 <strong>Phòng Chẩn Trị YHCT Phạm Bá Tuân</strong>. Bản quyền thuộc về Hệ thống Y Học Cổ Truyền Phạm Bá Tuân.</div>
-          <div class="footer-bottom-links"><a href="/">Trang chủ</a><a href="/gioi-thieu">Giới thiệu</a><a href="/chuyen-khoa">Chuyên khoa</a><a href="/pages/cam-nang.html">Cẩm nang</a><a href="/pages/phan-hoi.html">Phản hồi</a><a href="/pages/tin-tuc.html">Tin tức</a><a href="/pages/lien-he.html">Liên hệ</a></div>
+          <div class="footer-bottom-links"><a href="/">Trang chủ</a><a href="/gioi-thieu">Giới thiệu</a><a href="/chuyen-khoa">Chuyên khoa</a><a href="/pages/tin-tuc.html">Tin tức</a><a href="/pages/lien-he.html">Liên hệ</a><a href="#giay-phep-hoat-dong">Giấy phép hoạt động</a><a href="/pages/dieu-khoan-su-dung.html">Điều khoản</a><a href="/pages/chinh-sach-bao-mat.html">Bảo mật</a><a href="/pages/quy-dinh-tham-kham.html">Quy định thăm khám</a><button type="button" class="footer-cookie-settings" data-consent-settings>Cài đặt cookie</button></div>
         </div>
       </div>
     </footer>`;
@@ -308,6 +367,183 @@ function syncSiteChrome() {
     const main = document.querySelector('main');
     if (main) main.insertAdjacentElement('afterend', syncedFooter);
     else document.body.appendChild(syncedFooter);
+  }
+}
+
+function initConsentPreferences() {
+  const consentApi = window.PBTConsent;
+  if (!consentApi?.setChoice || !consentApi?.getChoice) return;
+
+  let returnFocusTarget = null;
+  let banner = document.getElementById('siteConsentBanner');
+
+  if (!banner) {
+    banner = document.createElement('section');
+    banner.id = 'siteConsentBanner';
+    banner.className = 'consent-banner';
+    banner.hidden = true;
+    banner.setAttribute('role', 'dialog');
+    banner.setAttribute('aria-modal', 'false');
+    banner.setAttribute('aria-labelledby', 'consentBannerTitle');
+    banner.setAttribute('aria-describedby', 'consentBannerDescription');
+    banner.innerHTML = `
+      <div class="consent-banner-inner">
+        <span class="consent-banner-icon" aria-hidden="true"><i class="fa-solid fa-shield-halved"></i></span>
+        <div class="consent-banner-copy">
+          <h2 id="consentBannerTitle">Quyền riêng tư và cookie</h2>
+          <p id="consentBannerDescription">Website luôn dùng lưu trữ cần thiết cho bảo mật và chức năng cơ bản. Chỉ khi bạn đồng ý, các thẻ phân tích và quảng cáo mới được cấp quyền lưu trữ, sử dụng dữ liệu quảng cáo hoặc cá nhân hóa quảng cáo.</p>
+          <a href="/pages/chinh-sach-bao-mat.html#cookie-va-do-luong">Xem Chính sách bảo mật</a>
+        </div>
+        <div class="consent-banner-actions">
+          <button type="button" class="btn btn-outline-gold btn-sm" data-consent-choice="necessary">Chỉ cần thiết</button>
+          <button type="button" class="btn btn-gold btn-sm" data-consent-choice="all">Đồng ý</button>
+        </div>
+      </div>`;
+    document.body.appendChild(banner);
+  }
+
+  const showBanner = (shouldFocus = false) => {
+    banner.hidden = false;
+    banner.classList.add('is-visible');
+    if (shouldFocus) banner.querySelector('[data-consent-choice="necessary"]')?.focus();
+  };
+
+  const hideBanner = () => {
+    banner.classList.remove('is-visible');
+    banner.hidden = true;
+    if (returnFocusTarget?.isConnected) returnFocusTarget.focus();
+    returnFocusTarget = null;
+  };
+
+  banner.querySelectorAll('[data-consent-choice]').forEach(button => {
+    button.addEventListener('click', () => {
+      if (consentApi.setChoice(button.dataset.consentChoice)) hideBanner();
+    });
+  });
+
+  document.addEventListener('click', event => {
+    const trigger = event.target.closest?.('[data-consent-settings]');
+    if (!trigger) return;
+    event.preventDefault();
+    returnFocusTarget = trigger;
+    showBanner(true);
+  });
+
+  window.addEventListener('pbt:consent-updated', () => {
+    if (!banner.hidden) hideBanner();
+  });
+
+  if (!consentApi.getChoice()) showBanner(false);
+}
+
+function isAllowedExternalEmbedSource(source) {
+  try {
+    const url = new URL(String(source || ''), window.location.origin);
+    if (url.protocol !== 'https:') return false;
+    if (url.hostname === 'www.youtube-nocookie.com') {
+      return /^\/embed\/[A-Za-z0-9_-]{6,20}\/?$/.test(url.pathname);
+    }
+    return url.hostname === 'maps.google.com' && url.pathname === '/maps';
+  } catch {
+    return false;
+  }
+}
+
+function activateExternalEmbedFrame(frame, loadMode) {
+  if (!frame || frame.dataset.externalLoaded === 'true') return false;
+  const source = String(frame.dataset.externalSrc || '').trim();
+  if (!isAllowedExternalEmbedSource(source)) return false;
+
+  frame.src = source;
+  frame.hidden = false;
+  frame.removeAttribute('aria-hidden');
+  frame.dataset.externalLoaded = 'true';
+  frame.dataset.externalLoadMode = loadMode === 'explicit' ? 'explicit' : 'consent';
+  const placeholder = frame.parentElement?.querySelector('[data-external-embed-placeholder]');
+  if (placeholder) placeholder.hidden = true;
+  return true;
+}
+
+function initConsentGatedEmbeds() {
+  if (window.PBTExternalEmbeds?.apiVersion === '1') return;
+
+  const hasMeasurementConsent = () => (
+    window.PBTConsent?.hasMeasurementConsent?.() === true
+  );
+  const getFrames = root => {
+    const frames = [];
+    if (root?.matches?.('iframe[data-external-src]')) frames.push(root);
+    root?.querySelectorAll?.('iframe[data-external-src]').forEach(frame => frames.push(frame));
+    return frames;
+  };
+  const unloadConsentFrame = frame => {
+    if (frame.dataset.externalLoadMode !== 'consent') return;
+    frame.removeAttribute('src');
+    frame.hidden = true;
+    frame.setAttribute('aria-hidden', 'true');
+    delete frame.dataset.externalLoaded;
+    delete frame.dataset.externalLoadMode;
+    const placeholder = frame.parentElement?.querySelector('[data-external-embed-placeholder]');
+    if (placeholder) placeholder.hidden = false;
+  };
+  const enhanceFrame = frame => {
+    if (frame.dataset.externalEmbedEnhanced === 'true') return;
+    const source = String(frame.dataset.externalSrc || '').trim();
+    if (!isAllowedExternalEmbedSource(source)) return;
+
+    const isVideo = source.includes('youtube-nocookie.com');
+    const shell = frame.parentElement;
+    if (!shell) return;
+    shell.classList.add('external-embed-shell');
+    frame.classList.add('external-embed-frame');
+    frame.hidden = true;
+    frame.setAttribute('aria-hidden', 'true');
+    frame.dataset.externalEmbedEnhanced = 'true';
+
+    const placeholder = document.createElement('div');
+    placeholder.className = 'external-embed-placeholder';
+    placeholder.dataset.externalEmbedPlaceholder = 'true';
+    placeholder.setAttribute('role', 'group');
+    placeholder.setAttribute(
+      'aria-label',
+      isVideo ? 'Video bên ngoài chưa được tải' : 'Bản đồ bên ngoài chưa được tải'
+    );
+    placeholder.innerHTML = `
+      <i class="fa-solid ${isVideo ? 'fa-circle-play' : 'fa-map-location-dot'}" aria-hidden="true"></i>
+      <p>${isVideo ? 'Video từ YouTube' : 'Bản đồ từ Google Maps'} chỉ được tải khi bạn đồng ý đo lường hoặc chủ động yêu cầu.</p>
+      <button type="button" class="btn btn-gold btn-sm" data-load-external-embed>${isVideo ? 'Tải video' : 'Tải bản đồ'}</button>
+    `;
+    placeholder.querySelector('[data-load-external-embed]')?.addEventListener('click', () => {
+      activateExternalEmbedFrame(frame, 'explicit');
+    });
+    shell.appendChild(placeholder);
+
+    if (hasMeasurementConsent()) activateExternalEmbedFrame(frame, 'consent');
+  };
+  const enhance = root => getFrames(root).forEach(enhanceFrame);
+  const applyConsent = () => {
+    enhance(document);
+    getFrames(document).forEach(frame => {
+      if (hasMeasurementConsent()) activateExternalEmbedFrame(frame, 'consent');
+      else unloadConsentFrame(frame);
+    });
+  };
+
+  window.PBTExternalEmbeds = Object.freeze({
+    apiVersion: '1',
+    enhance,
+    loadFrame: frame => activateExternalEmbedFrame(frame, 'explicit')
+  });
+  applyConsent();
+  window.addEventListener('pbt:consent-updated', applyConsent);
+
+  if (typeof MutationObserver === 'function' && document.documentElement) {
+    const observer = new MutationObserver(records => {
+      records.forEach(record => record.addedNodes.forEach(node => {
+        if (node.nodeType === 1) enhance(node);
+      }));
+    });
+    observer.observe(document.documentElement, { childList: true, subtree: true });
   }
 }
 
@@ -383,7 +619,7 @@ function initFloatingActions() {
 
 /**
  * Makes complete article and condition cards open their detail pages, while
- * preserving independent actions such as YouTube links and admin buttons.
+ * preserving independent actions such as YouTube links and form buttons.
  */
 function initClickableNewsCards() {
   const cardSelector = '.news-card, .service-card';
@@ -419,7 +655,7 @@ function initClickableNewsCards() {
     openCard(card);
   });
 
-  // News cards are re-rendered when filtering or publishing an article.
+  // News cards are re-rendered when the visitor changes filters.
   new MutationObserver(mutations => {
     mutations.forEach(mutation => mutation.addedNodes.forEach(node => {
       if (node.nodeType === Node.ELEMENT_NODE) {
@@ -1244,6 +1480,380 @@ function initModals() {
 }
 
 /* ==========================================================================
+   PRIVACY-SAFE MEASUREMENT
+   Only sends page context and broad specialty categories to GTM. Names,
+   telephone numbers, notes and other health details are never included.
+   ========================================================================== */
+function getSafeSpecialtyKey(value = '') {
+  const normalized = String(value).normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/đ/g, 'd')
+    .replace(/Đ/g, 'D')
+    .toLowerCase();
+
+  if (normalized.includes('tinh mach')) return 'suy_gian_tinh_mach';
+  if (normalized.includes('hiem muon') || normalized.includes('sinh san')) return 'hiem_muon_nu';
+  if (normalized.includes('xuong khop') || normalized.includes('cot song')) return 'co_xuong_khop';
+  if (normalized.includes('benh u') || normalized.includes('ung thu') || normalized.includes('ho tro u')) return 'ho_tro_nguoi_benh_u';
+  return 'yhct_tong_quat';
+}
+
+function getPageSpecialtyKey() {
+  const path = window.location.pathname.toLowerCase();
+  if (path.includes('suy-gian-tinh-mach')) return 'suy_gian_tinh_mach';
+  if (path.includes('hiem-muon')) return 'hiem_muon_nu';
+  if (path.includes('xuong-khop') || path.includes('co-xuong-khop')) return 'co_xuong_khop';
+  if (path.includes('benh-u') || path.includes('ho-tro-nguoi-benh-u')) return 'ho_tro_nguoi_benh_u';
+  return '';
+}
+
+function getSafeFormType(form) {
+  const knownTypes = {
+    quickBookingForm: 'quick_booking',
+    modalBookingForm: 'modal_booking',
+    consultationForm: 'specialty_consultation',
+    contactPageForm: 'contact_booking'
+  };
+  return knownTypes[form?.id] || 'booking_form';
+}
+
+const FORM_PRIVACY_POLICY_VERSION = '2026-08-21';
+const DEFAULT_TURNSTILE_SITE_KEY = '0x4AAAAAAEXLlfGx2T_qoq2O';
+const ATTRIBUTION_FIELDS = [
+  'utm_source',
+  'utm_medium',
+  'utm_campaign',
+  'utm_content',
+  'utm_term',
+  'gclid',
+  'fbclid'
+];
+const ATTRIBUTION_STORAGE_KEY = 'yhct_attribution_v1';
+let cachedAttribution;
+let turnstileApiPromise;
+
+function sanitizeAttributionValue(value) {
+  const normalized = String(value || '').trim().slice(0, 180);
+  if (!normalized || !/^[A-Za-z0-9._~-]+$/.test(normalized)) return '';
+
+  // Campaign parameters are never allowed to carry email addresses or common
+  // Vietnamese mobile-number formats into the measurement layer.
+  if (normalized.includes('@') || /(?:^|\D)(?:\+?84|0)(?:3|5|7|8|9)\d{8}(?:\D|$)/.test(normalized)) {
+    return '';
+  }
+
+  return normalized;
+}
+
+function getPrivacySafeAttribution() {
+  const canUseMeasurementStorage = window.PBTConsent?.hasMeasurementConsent?.() === true;
+  if (cachedAttribution) {
+    if (canUseMeasurementStorage && Object.keys(cachedAttribution).length) {
+      try {
+        window.sessionStorage.setItem(ATTRIBUTION_STORAGE_KEY, JSON.stringify(cachedAttribution));
+      } catch {
+        // Measurement must never block page interactions when storage is disabled.
+      }
+    }
+    return { ...cachedAttribution };
+  }
+
+  let stored = {};
+  if (canUseMeasurementStorage) {
+    try {
+      const parsed = JSON.parse(window.sessionStorage.getItem(ATTRIBUTION_STORAGE_KEY) || '{}');
+      if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) stored = parsed;
+    } catch {
+      stored = {};
+    }
+  } else {
+    try {
+      window.sessionStorage.removeItem(ATTRIBUTION_STORAGE_KEY);
+    } catch {
+      // A blocked storage API already prevents persistence.
+    }
+  }
+
+  const query = new URLSearchParams(window.location.search);
+  const attribution = {};
+  ATTRIBUTION_FIELDS.forEach(field => {
+    const currentValue = sanitizeAttributionValue(query.get(field));
+    const storedValue = sanitizeAttributionValue(stored[field]);
+    const value = currentValue || storedValue;
+    if (value) attribution[field] = value;
+  });
+
+  cachedAttribution = attribution;
+  try {
+    if (canUseMeasurementStorage && Object.keys(attribution).length) {
+      window.sessionStorage.setItem(ATTRIBUTION_STORAGE_KEY, JSON.stringify(attribution));
+    }
+  } catch {
+    // Measurement must never block page interactions when storage is disabled.
+  }
+
+  return { ...attribution };
+}
+
+function createIdempotencyKey() {
+  if (window.crypto?.randomUUID) return window.crypto.randomUUID();
+
+  if (window.crypto?.getRandomValues) {
+    const bytes = new Uint8Array(16);
+    window.crypto.getRandomValues(bytes);
+    bytes[6] = (bytes[6] & 0x0f) | 0x40;
+    bytes[8] = (bytes[8] & 0x3f) | 0x80;
+    const hex = Array.from(bytes, byte => byte.toString(16).padStart(2, '0'));
+    return `${hex.slice(0, 4).join('')}-${hex.slice(4, 6).join('')}-${hex.slice(6, 8).join('')}-${hex.slice(8, 10).join('')}-${hex.slice(10).join('')}`;
+  }
+
+  return '';
+}
+
+function getTurnstileSiteKey() {
+  const configuredKey = window.PBT_TURNSTILE_SITE_KEY
+    || document.querySelector('meta[name="turnstile-site-key"]')?.content
+    || DEFAULT_TURNSTILE_SITE_KEY;
+  const normalized = String(configuredKey || '').trim();
+  return /^[A-Za-z0-9_-]{10,100}$/.test(normalized) ? normalized : '';
+}
+
+function loadTurnstileApi() {
+  if (window.turnstile?.render) return Promise.resolve(window.turnstile);
+  if (turnstileApiPromise) return turnstileApiPromise;
+
+  turnstileApiPromise = new Promise((resolve, reject) => {
+    const resolveApi = () => {
+      if (window.turnstile?.render) resolve(window.turnstile);
+      else reject(new Error('TURNSTILE_API_UNAVAILABLE'));
+    };
+    const rejectApi = () => reject(new Error('TURNSTILE_SCRIPT_FAILED'));
+    const existingScript = document.querySelector('script[data-pbt-turnstile-api]');
+
+    if (existingScript) {
+      existingScript.addEventListener('load', resolveApi, { once: true });
+      existingScript.addEventListener('error', rejectApi, { once: true });
+      return;
+    }
+
+    const script = document.createElement('script');
+    script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+    script.async = true;
+    script.defer = true;
+    script.dataset.pbtTurnstileApi = 'true';
+    script.addEventListener('load', resolveApi, { once: true });
+    script.addEventListener('error', rejectApi, { once: true });
+    document.head.appendChild(script);
+  });
+
+  return turnstileApiPromise;
+}
+
+function addTurnstileContainer(form, index) {
+  const existing = form.querySelector('[data-booking-turnstile]');
+  if (existing) return existing;
+
+  const container = document.createElement('div');
+  container.id = `bookingTurnstile-${form.id || index + 1}`;
+  container.dataset.bookingTurnstile = 'true';
+  container.style.margin = '14px 0';
+  container.setAttribute('aria-label', 'Xác minh chống gửi tự động');
+  container.innerHTML = '<span style="font-size:.82rem;color:var(--text-muted);">Đang tải bước xác minh an toàn…</span>';
+
+  const submitButton = form.querySelector('button[type="submit"], input[type="submit"]');
+  const anchor = submitButton?.closest('.form-group, .booking-submit-wrap') || submitButton;
+  if (anchor?.parentNode) anchor.parentNode.insertBefore(container, anchor);
+  else form.appendChild(container);
+
+  return container;
+}
+
+function setTurnstileLoadError(container) {
+  container.innerHTML = '<span role="alert" style="font-size:.82rem;color:#B42318;">Chưa tải được bước xác minh. Vui lòng tải lại trang hoặc gọi 0865.666.261.</span>';
+}
+
+function renderTurnstileWidget(api, form, container, sitekey, action) {
+  if (form.dataset.turnstileWidgetId) return;
+
+  try {
+    container.innerHTML = '';
+    const widgetId = api.render(container, {
+      sitekey,
+      action,
+      theme: 'auto',
+      size: 'flexible',
+      'response-field': false,
+      callback: token => {
+        const normalized = String(token || '');
+        if (normalized && normalized.length <= 2048) form.dataset.turnstileToken = normalized;
+        else delete form.dataset.turnstileToken;
+      },
+      'error-callback': () => {
+        delete form.dataset.turnstileToken;
+      },
+      'expired-callback': () => {
+        delete form.dataset.turnstileToken;
+      },
+      'timeout-callback': () => {
+        delete form.dataset.turnstileToken;
+      }
+    });
+    form.dataset.turnstileWidgetId = String(widgetId);
+  } catch {
+    setTurnstileLoadError(container);
+  }
+}
+
+function renderTurnstileForBookingForms(forms) {
+  const sitekey = getTurnstileSiteKey();
+  if (!sitekey || !forms.length) return;
+
+  const containers = forms.map((form, index) => ({
+    form,
+    container: addTurnstileContainer(form, index)
+  }));
+
+  void loadTurnstileApi().then(api => {
+    containers.forEach(({ form, container }) => {
+      renderTurnstileWidget(api, form, container, sitekey, 'appointment');
+    });
+  }).catch(() => {
+    containers.forEach(({ container }) => {
+      setTurnstileLoadError(container);
+    });
+  });
+}
+
+function addRecruitmentTurnstileContainer(form) {
+  const existing = form.querySelector('[data-recruitment-turnstile]');
+  if (existing) return existing;
+
+  const container = document.createElement('div');
+  container.id = 'recruitmentTurnstile';
+  container.dataset.recruitmentTurnstile = 'true';
+  container.style.margin = '14px 0';
+  container.setAttribute('aria-label', 'Xác minh chống gửi tự động');
+  container.innerHTML = '<span style="font-size:.82rem;color:var(--text-muted);">Đang tải bước xác minh an toàn…</span>';
+
+  const submitButton = form.querySelector('button[type="submit"], input[type="submit"]');
+  if (submitButton?.parentNode) submitButton.parentNode.insertBefore(container, submitButton);
+  else form.appendChild(container);
+
+  return container;
+}
+
+function renderTurnstileForRecruitmentForm(form) {
+  const sitekey = getTurnstileSiteKey();
+  if (!sitekey || !form) return;
+
+  const container = addRecruitmentTurnstileContainer(form);
+  void loadTurnstileApi().then(api => {
+    renderTurnstileWidget(api, form, container, sitekey, 'recruitment');
+  }).catch(() => {
+    setTurnstileLoadError(container);
+  });
+}
+
+function getTurnstileToken(form) {
+  const callbackToken = String(form.dataset.turnstileToken || '');
+  if (callbackToken && callbackToken.length <= 2048) return callbackToken;
+
+  const widgetId = form.dataset.turnstileWidgetId;
+  if (!widgetId || !window.turnstile?.getResponse) return '';
+
+  try {
+    const responseToken = String(window.turnstile.getResponse(widgetId) || '');
+    return responseToken.length <= 2048 ? responseToken : '';
+  } catch {
+    return '';
+  }
+}
+
+function resetTurnstileForForm(form) {
+  delete form.dataset.turnstileToken;
+  const widgetId = form.dataset.turnstileWidgetId;
+  if (!widgetId || !window.turnstile?.reset) return;
+
+  try {
+    window.turnstile.reset(widgetId);
+  } catch {
+    // A form retry must remain possible even if the third-party widget was removed.
+  }
+}
+
+function pushPrivacySafeEvent(eventName, parameters = {}) {
+  if (!eventName) return;
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push({
+    event: eventName,
+    ...(window.PBTConsent?.hasMeasurementConsent?.() ? getPrivacySafeAttribution() : {}),
+    ...parameters
+  });
+}
+
+function getFormSpecialtyKey(form) {
+  const pageSpecialty = getPageSpecialtyKey();
+  if (pageSpecialty) return pageSpecialty;
+  return getSafeSpecialtyKey(form?.elements?.service?.value || '');
+}
+
+function initPrivacySafeTracking() {
+  const pageSpecialty = getPageSpecialtyKey();
+  window.addEventListener('pbt:consent-updated', event => {
+    if (event.detail?.choice === 'all') {
+      getPrivacySafeAttribution();
+      return;
+    }
+
+    cachedAttribution = undefined;
+    try {
+      window.sessionStorage.removeItem(ATTRIBUTION_STORAGE_KEY);
+    } catch {
+      // A blocked storage API already prevents persistence.
+    }
+    clearArticleViewStorage();
+  });
+
+  if (window.PBTConsent?.hasMeasurementConsent?.() !== true) {
+    clearArticleViewStorage();
+  }
+
+  if (pageSpecialty && window.location.pathname.includes('/chuyen-khoa')) {
+    pushPrivacySafeEvent('view_specialty', { specialty: pageSpecialty });
+  }
+
+  document.addEventListener('click', event => {
+    const link = event.target.closest('a[href]');
+    if (!link) return;
+    const href = link.getAttribute('href') || '';
+    const location = link.closest('.site-header')
+      ? 'header'
+      : link.closest('.site-footer')
+        ? 'footer'
+        : link.closest('.floating-actions')
+          ? 'floating_actions'
+          : 'content';
+
+    if (/^tel:/i.test(href)) {
+      pushPrivacySafeEvent('click_phone', { link_location: location, specialty: pageSpecialty || 'yhct_tong_quat' });
+    } else if (/zalo\.me|zaloapp\.com/i.test(href)) {
+      pushPrivacySafeEvent('click_zalo', { link_location: location, specialty: pageSpecialty || 'yhct_tong_quat' });
+    }
+  });
+
+  const startedForms = new WeakSet();
+  document.addEventListener('focusin', event => {
+    const form = event.target.closest('#quickBookingForm, #modalBookingForm, #consultationForm, #contactPageForm');
+    if (!form || startedForms.has(form)) return;
+    startedForms.add(form);
+    pushPrivacySafeEvent('start_form', {
+      form_type: getSafeFormType(form),
+      specialty: getFormSpecialtyKey(form)
+    });
+  });
+}
+
+/* ==========================================================================
    6. APPOINTMENT BOOKING FORMS
    ========================================================================== */
 function initBookingForms() {
@@ -1257,6 +1867,7 @@ function initBookingForms() {
     consultationForm,
     contactPageForm
   ].filter(Boolean);
+  if (!bookingForms.length) return;
 
   const addSpamTrap = (form) => {
     if (form.elements.website) return;
@@ -1274,6 +1885,25 @@ function initBookingForms() {
     form.appendChild(honeypot);
   };
 
+  const addPrivacyConsent = (form, index) => {
+    if (form.elements.privacyConsent) return;
+
+    const consentId = `privacyConsent-${form.id || 'booking'}-${index + 1}`;
+    const consent = document.createElement('div');
+    consent.className = 'privacy-consent';
+    consent.innerHTML = `
+      <label for="${consentId}">
+        <input type="checkbox" id="${consentId}" name="privacyConsent" value="accepted" required>
+        <span>Tôi đồng ý để Phòng Chẩn trị sử dụng thông tin đã cung cấp nhằm liên hệ tư vấn và sắp xếp lịch khám theo <a href="/pages/chinh-sach-bao-mat.html" target="_blank" rel="noopener">Chính sách bảo mật</a>.</span>
+      </label>
+    `;
+
+    const submitButton = form.querySelector('button[type="submit"], input[type="submit"]');
+    const anchor = submitButton?.closest('.form-group, .booking-submit-wrap') || submitButton;
+    if (anchor?.parentNode) anchor.parentNode.insertBefore(consent, anchor);
+    else form.appendChild(consent);
+  };
+
   const handleBooking = async (form, e) => {
     e.preventDefault();
 
@@ -1283,9 +1913,22 @@ function initBookingForms() {
     const data = Object.fromEntries(formData.entries());
     const fullname = String(data.fullname || '').trim();
     const phone = String(data.phone || '').trim();
+    const privacyConsent = data.privacyConsent === 'accepted';
+    const honeypotValue = String(data.website || '').trim();
+
+    if (honeypotValue) {
+      form.reset();
+      return;
+    }
 
     if (!fullname || !phone) {
       showToast('Vui lòng điền đầy đủ Họ tên và Số điện thoại!', 'error');
+      return;
+    }
+
+    if (!privacyConsent) {
+      showToast('Vui lòng xác nhận đồng ý với Chính sách bảo mật trước khi gửi.', 'error');
+      form.elements.privacyConsent?.focus();
       return;
     }
 
@@ -1296,6 +1939,15 @@ function initBookingForms() {
       return;
     }
 
+    const turnstileToken = getTurnstileToken(form);
+    if (getTurnstileSiteKey() && !turnstileToken) {
+      showToast('Vui lòng hoàn tất bước xác minh chống gửi tự động rồi thử lại.', 'error');
+      return;
+    }
+
+    const idempotencyKey = form.dataset.idempotencyKey || createIdempotencyKey();
+    form.dataset.idempotencyKey = idempotencyKey;
+
     const payload = {
       fullname,
       phone,
@@ -1303,7 +1955,13 @@ function initBookingForms() {
       date: String(data.date || '').trim(),
       time: String(data.time || '').trim(),
       note: String(data.note || data.symptoms || '').trim(),
-      website: String(data.website || '')
+      privacyConsent,
+      privacyConsentAt: new Date().toISOString(),
+      privacyPolicyVersion: FORM_PRIVACY_POLICY_VERSION,
+      idempotencyKey,
+      attribution: getPrivacySafeAttribution(),
+      turnstileToken,
+      website: honeypotValue
     };
 
     const submitButton = form.querySelector('button[type="submit"], input[type="submit"]');
@@ -1311,7 +1969,7 @@ function initBookingForms() {
       ? (submitButton.tagName === 'INPUT' ? submitButton.value : submitButton.innerHTML)
       : '';
     const controller = new AbortController();
-    const requestTimeout = window.setTimeout(() => controller.abort(), 15000);
+    const requestTimeout = window.setTimeout(() => controller.abort(), 30000);
 
     form.dataset.submitting = 'true';
     if (submitButton) {
@@ -1324,50 +1982,74 @@ function initBookingForms() {
       }
     }
 
+    let serverErrorMessage = '';
     try {
+      const requestHeaders = {
+        'Content-Type': 'application/json',
+        Accept: 'application/json'
+      };
+      if (idempotencyKey) requestHeaders['Idempotency-Key'] = idempotencyKey;
+
       const response = await fetch('/api/appointments', {
         method: 'POST',
         credentials: 'same-origin',
-        headers: {
-          'Content-Type': 'application/json',
-          Accept: 'application/json'
-        },
+        headers: requestHeaders,
         body: JSON.stringify(payload),
         signal: controller.signal
       });
       const result = await response.json().catch(() => ({}));
 
-      if (!response.ok || !result.ok || !result.appointmentId) {
+      if (result.pending) {
+        const pendingReference = result.appointmentId
+          ? ` mã ${String(result.appointmentId).slice(0, 80)}`
+          : '';
+        showToast(
+          `Yêu cầu${pendingReference} đã được ghi nhận và đang chờ xử lý. Vui lòng không gửi lại; nếu cần hỗ trợ, hãy gọi 0865.666.261.`,
+          'warning',
+          9000
+        );
+        form.reset();
+        delete form.dataset.idempotencyKey;
+
+        const modal = form.closest('.modal-overlay');
+        if (modal) {
+          modal.classList.remove('active');
+          document.body.style.overflow = '';
+        }
+        return;
+      }
+
+      if (!response.ok || !result.ok) {
+        serverErrorMessage = typeof result.message === 'string'
+          ? result.message.trim().slice(0, 300)
+          : '';
         throw new Error('APPOINTMENT_DELIVERY_FAILED');
       }
 
-      const newAppointment = {
-        fullname: payload.fullname,
-        phone: payload.phone,
-        service: payload.service,
-        date: payload.date,
-        time: payload.time,
-        id: result.appointmentId,
-        createdAt: new Date().toISOString(),
-        status: 'Chờ xác nhận'
-      };
-
-      try {
-        const storedAppointments = JSON.parse(localStorage.getItem('yhct_appointments') || '[]');
-        const appointments = Array.isArray(storedAppointments) ? storedAppointments : [];
-        appointments.push(newAppointment);
-        localStorage.setItem('yhct_appointments', JSON.stringify(appointments));
-      } catch {
-        // Lịch hẹn đã được gửi; lỗi bộ nhớ trình duyệt không làm gián đoạn kết quả.
+      if (result.suppressed) {
+        form.reset();
+        delete form.dataset.idempotencyKey;
+        return;
       }
 
+      if (!result.appointmentId) throw new Error('APPOINTMENT_DELIVERY_FAILED');
+
       showToast(
-        `Đăng ký thành công! Mã hẹn khám của Quý khách là ${newAppointment.id}. Phòng khám sẽ liên hệ xác nhận trong 15 phút.`,
+        `Đã tiếp nhận yêu cầu! Mã tiếp nhận của Quý khách là ${result.appointmentId}. Phòng Chẩn trị sẽ liên hệ để xác nhận lịch.`,
         'success',
         7000
       );
 
+      if (!result.duplicate) {
+        pushPrivacySafeEvent('generate_lead', {
+          appointment_id: String(result.appointmentId).slice(0, 80),
+          form_type: getSafeFormType(form),
+          specialty: getFormSpecialtyKey(form)
+        });
+      }
+
       form.reset();
+      delete form.dataset.idempotencyKey;
 
       const modal = form.closest('.modal-overlay');
       if (modal) {
@@ -1376,13 +2058,14 @@ function initBookingForms() {
       }
     } catch {
       showToast(
-        'Chưa gửi được lịch hẹn. Vui lòng thử lại hoặc gọi hotline 0865.666.261.',
+        serverErrorMessage || 'Chưa gửi được lịch hẹn. Vui lòng thử lại hoặc gọi hotline 0865.666.261.',
         'error',
         7000
       );
     } finally {
       window.clearTimeout(requestTimeout);
       delete form.dataset.submitting;
+      resetTurnstileForForm(form);
 
       if (submitButton) {
         submitButton.disabled = false;
@@ -1396,10 +2079,19 @@ function initBookingForms() {
     }
   };
 
-  bookingForms.forEach((form) => {
+  bookingForms.forEach((form, index) => {
     addSpamTrap(form);
+    addPrivacyConsent(form, index);
+    ['note', 'symptoms'].forEach(fieldName => {
+      const field = form.elements.namedItem(fieldName);
+      if (field && 'maxLength' in field) field.maxLength = 1800;
+    });
+    form.addEventListener('input', () => {
+      if (form.dataset.submitting !== 'true') delete form.dataset.idempotencyKey;
+    });
     form.addEventListener('submit', (event) => void handleBooking(form, event));
   });
+  renderTurnstileForBookingForms(bookingForms);
 }
 
 /* ==========================================================================
@@ -1423,6 +2115,28 @@ function initRecruitmentForm() {
     form.appendChild(honeypot);
   }
 
+  if (!form.elements.privacyConsent) {
+    const consent = document.createElement('div');
+    consent.className = 'privacy-consent';
+    consent.innerHTML = `
+      <label for="recruitmentPrivacyConsent">
+        <input type="checkbox" id="recruitmentPrivacyConsent" name="privacyConsent" value="accepted" required>
+        <span>Tôi đồng ý để Phòng Chẩn trị sử dụng thông tin hồ sơ nhằm liên hệ về tuyển dụng theo <a href="/pages/chinh-sach-bao-mat.html" target="_blank" rel="noopener">Chính sách bảo mật</a>.</span>
+      </label>
+    `;
+    const submitButton = form.querySelector('button[type="submit"]');
+    if (submitButton) form.insertBefore(consent, submitButton);
+    else form.appendChild(consent);
+  }
+
+  renderTurnstileForRecruitmentForm(form);
+  form.addEventListener('input', () => {
+    if (form.dataset.submitting !== 'true') {
+      delete form.dataset.idempotencyKey;
+      delete form.dataset.privacyConsentAt;
+    }
+  });
+
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
     if (form.dataset.submitting === 'true') return;
@@ -1432,9 +2146,16 @@ function initRecruitmentForm() {
     const fullname = String(data.fullname || '').trim();
     const phone = String(data.phone || '').trim();
     const position = String(data.position || '').trim();
+    const privacyConsent = data.privacyConsent === 'accepted';
 
     if (!fullname || !phone || !position) {
       showToast('Vui lòng điền đầy đủ họ tên, số điện thoại và vị trí ứng tuyển.', 'error');
+      return;
+    }
+
+    if (!privacyConsent) {
+      showToast('Vui lòng xác nhận đồng ý với Chính sách bảo mật trước khi gửi.', 'error');
+      form.elements.privacyConsent?.focus();
       return;
     }
 
@@ -1445,19 +2166,39 @@ function initRecruitmentForm() {
       return;
     }
 
+    const turnstileToken = getTurnstileToken(form);
+    if (getTurnstileSiteKey() && !turnstileToken) {
+      showToast('Vui lòng hoàn tất bước xác minh chống gửi tự động rồi thử lại.', 'error');
+      return;
+    }
+
+    const idempotencyKey = form.dataset.idempotencyKey || createIdempotencyKey();
+    if (!idempotencyKey) {
+      showToast('Trình duyệt chưa hỗ trợ tạo mã gửi an toàn. Vui lòng tải lại bằng trình duyệt mới hoặc gọi 0865.666.261.', 'error');
+      return;
+    }
+    form.dataset.idempotencyKey = idempotencyKey;
+    const privacyConsentAt = form.dataset.privacyConsentAt || new Date().toISOString();
+    form.dataset.privacyConsentAt = privacyConsentAt;
+
     const payload = {
       fullname,
       phone,
       email: String(data.email || '').trim(),
       position,
       experience: String(data.experience || '').trim(),
+      privacyConsent,
+      privacyConsentAt,
+      privacyPolicyVersion: FORM_PRIVACY_POLICY_VERSION,
+      turnstileToken,
       website: String(data.website || '')
     };
+    payload.idempotencyKey = idempotencyKey;
 
     const submitButton = form.querySelector('button[type="submit"]');
     const originalButtonContent = submitButton?.innerHTML || '';
     const controller = new AbortController();
-    const requestTimeout = window.setTimeout(() => controller.abort(), 15000);
+    const requestTimeout = window.setTimeout(() => controller.abort(), 30000);
 
     form.dataset.submitting = 'true';
     if (submitButton) {
@@ -1466,106 +2207,74 @@ function initRecruitmentForm() {
       submitButton.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Đang gửi thông tin...';
     }
 
+    let serverErrorMessage = '';
     try {
+      const requestHeaders = {
+        'Content-Type': 'application/json',
+        Accept: 'application/json'
+      };
+      requestHeaders['Idempotency-Key'] = idempotencyKey;
+
       const response = await fetch('/api/recruitment', {
         method: 'POST',
         credentials: 'same-origin',
-        headers: {
-          'Content-Type': 'application/json',
-          Accept: 'application/json'
-        },
+        headers: requestHeaders,
         body: JSON.stringify(payload),
         signal: controller.signal
       });
       const result = await response.json().catch(() => ({}));
 
-      if (!response.ok || !result.ok || !result.applicationId) {
+      if (result.pending && result.applicationId) {
+        showToast(
+          `Hồ sơ mã ${String(result.applicationId).slice(0, 80)} đã được ghi nhận và đang chờ xử lý. Vui lòng không gửi lại; Phòng Chẩn trị sẽ chủ động liên hệ.`,
+          'warning',
+          9000
+        );
+        form.reset();
+        delete form.dataset.idempotencyKey;
+        delete form.dataset.privacyConsentAt;
+        return;
+      }
+
+      if (!response.ok || !result.ok) {
+        serverErrorMessage = typeof result.message === 'string'
+          ? result.message.trim().slice(0, 300)
+          : '';
         throw new Error('RECRUITMENT_DELIVERY_FAILED');
       }
 
+      if (result.suppressed) {
+        form.reset();
+        delete form.dataset.idempotencyKey;
+        delete form.dataset.privacyConsentAt;
+        return;
+      }
+
+      if (!result.applicationId) throw new Error('RECRUITMENT_DELIVERY_FAILED');
+
       showToast(
-        `Gửi thông tin ứng tuyển thành công! Mã hồ sơ: ${result.applicationId}. Phòng khám sẽ sớm liên hệ với bạn.`,
+        `Gửi thông tin ứng tuyển thành công! Mã hồ sơ: ${String(result.applicationId).slice(0, 80)}. Phòng Chẩn trị sẽ sớm liên hệ với bạn.`,
         'success',
         7000
       );
       form.reset();
+      delete form.dataset.idempotencyKey;
+      delete form.dataset.privacyConsentAt;
     } catch {
       showToast(
-        'Chưa gửi được thông tin ứng tuyển. Vui lòng thử lại hoặc gọi hotline 0865.666.261.',
+        serverErrorMessage || 'Chưa gửi được thông tin ứng tuyển. Vui lòng thử lại hoặc gọi hotline 0865.666.261.',
         'error',
         7000
       );
     } finally {
       window.clearTimeout(requestTimeout);
       delete form.dataset.submitting;
+      resetTurnstileForForm(form);
 
       if (submitButton) {
         submitButton.disabled = false;
         submitButton.removeAttribute('aria-busy');
         submitButton.innerHTML = originalButtonContent;
-      }
-    }
-  });
-}
-
-/* ==========================================================================
-   8. PATIENT RECORD LOOKUP
-   ========================================================================== */
-function initPatientLookup() {
-  const lookupForm = document.getElementById('patientLookupForm');
-  const resultContainer = document.getElementById('lookupResultContainer');
-
-  lookupForm?.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const codeInput = document.getElementById('lookupCodeInput').value.trim().toUpperCase();
-    const phoneInput = document.getElementById('lookupPhoneInput').value.trim();
-
-    if (!codeInput || !phoneInput) {
-      showToast('Vui lòng nhập Mã bệnh nhân / Mã hẹn và Số điện thoại!', 'error');
-      return;
-    }
-
-    const appointments = JSON.parse(localStorage.getItem('yhct_appointments') || '[]');
-    const matched = appointments.find(a => a.id === codeInput || a.phone.includes(phoneInput));
-
-    if (resultContainer) {
-      resultContainer.style.display = 'block';
-      if (matched) {
-        resultContainer.innerHTML = `
-          <div style="background: #EAF3EF; padding: 18px; border-radius: 10px; border: 1px solid #166B50; margin-top: 18px;">
-            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;">
-              <h5 style="color: #083427; margin: 0; font-size: 1.05rem;">
-                <i class="fa-solid fa-circle-check" style="color: #16A34A; margin-right: 6px;"></i>
-                Thông Tin Lịch Khám: ${matched.id}
-              </h5>
-              <span style="background: #C69A39; color: #FFF; padding: 2px 8px; border-radius: 20px; font-size: 0.75rem; font-weight: 700;">
-                ${matched.status}
-              </span>
-            </div>
-            <p style="margin-bottom: 4px; font-size: 0.88rem;"><strong>Bệnh nhân:</strong> ${matched.fullname || 'Quý khách'}</p>
-            <p style="margin-bottom: 4px; font-size: 0.88rem;"><strong>Số điện thoại:</strong> ${matched.phone}</p>
-            <p style="margin-bottom: 4px; font-size: 0.88rem;"><strong>Chuyên khoa:</strong> ${matched.service || 'Khám tổng quát YHCT'}</p>
-            <p style="margin-bottom: 0; font-size: 0.88rem;"><strong>Thời gian hẹn:</strong> ${matched.date || 'Sớm nhất'} (${matched.time || 'Buổi sáng'})</p>
-          </div>
-        `;
-      } else {
-        resultContainer.innerHTML = `
-          <div style="background: #EAF3EF; padding: 18px; border-radius: 10px; border: 1px solid #166B50; margin-top: 18px;">
-            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;">
-              <h5 style="color: #083427; margin: 0; font-size: 1.05rem;">
-                <i class="fa-solid fa-file-medical" style="color: #0D4E3A; margin-right: 6px;"></i>
-                Hồ Sơ Bệnh Án YHCT: ${codeInput}
-              </h5>
-              <span style="background: #16A34A; color: #FFF; padding: 2px 8px; border-radius: 20px; font-size: 0.75rem; font-weight: 700;">
-                Đang Điều Trị
-              </span>
-            </div>
-            <p style="margin-bottom: 4px; font-size: 0.88rem;"><strong>Chẩn đoán:</strong> Thể Khí Huyết Lưỡng Hư - Thoái hóa đốt sống cổ C5-C6 & Thoát vị đĩa đệm nhẹ.</p>
-            <p style="margin-bottom: 4px; font-size: 0.88rem;"><strong>Phác đồ:</strong> Cấy chỉ ngũ hành kết hợp Bài thuốc Độc Hoạt Ký Sinh Thang (10 thang sắc sẵn).</p>
-            <p style="margin-bottom: 4px; font-size: 0.88rem;"><strong>Bác sĩ chủ trị:</strong> Ông Phạm Bá Tuân</p>
-            <p style="margin-bottom: 0; font-size: 0.88rem;"><strong>Lịch tái khám:</strong> Thứ Bảy tuần tới (08:30 sáng)</p>
-          </div>
-        `;
       }
     }
   });
@@ -1584,7 +2293,7 @@ function initSearch() {
     { title: 'Bệnh Lý Xương Khớp, Thoát Vị Đĩa Đệm & Thoái Hóa Khớp', type: 'Chuyên khoa', link: '/chuyen-khoa/co-xuong-khop' },
     { title: 'Hỗ Trợ Người Bệnh U & Nâng Cao Thể Trạng', type: 'Chuyên khoa', link: '/chuyen-khoa/ho-tro-nguoi-benh-u' },
     { title: 'Ông Phạm Bá Tuân - Người Khai Sinh Phòng Chẩn Trị YHCT', type: 'Đội ngũ', link: '/gioi-thieu/doi-ngu-y-khoa' },
-    { title: 'Quy Trình Sắc Thuốc Thang Đóng Túi Tiệt Trùng GACP', type: 'Dược liệu', link: '/gioi-thieu/nguon-duoc-lieu' },
+    { title: 'Quy Trình Sắc Thuốc Thang Và Đóng Túi', type: 'Dược liệu', link: '/gioi-thieu/nguon-duoc-lieu' },
     { title: 'Bảng Giá Dịch Vụ Khám & Trị Liệu Niêm Yết', type: 'Bảng giá', link: '/#bang-gia' }
   ];
 
@@ -1595,16 +2304,7 @@ function initSearch() {
       return;
     }
 
-    // Include custom published posts
-    const customPosts = JSON.parse(localStorage.getItem('yhct_news_posts') || '[]');
-    const customSearchables = customPosts.map(p => ({
-      title: p.title,
-      type: `Tin tức - ${p.category}`,
-      link: `/bai-viet/${toArticleSlug(p.title)}/`
-    }));
-
-    const allSearchable = [...defaultItems, ...customSearchables];
-    const matches = allSearchable.filter(item => item.title.toLowerCase().includes(query) || item.type.toLowerCase().includes(query));
+    const matches = defaultItems.filter(item => item.title.toLowerCase().includes(query) || item.type.toLowerCase().includes(query));
 
     if (searchResults) {
       if (matches.length > 0) {
@@ -1668,7 +2368,7 @@ function initFaqAccordion() {
 }
 
 /* ==========================================================================
-   11. DYNAMIC NEWS & ARTICLE PUBLISHING SYSTEM
+   11. NEWS & ARTICLE RENDERING SYSTEM
    ========================================================================== */
 function toArticleSlug(title) {
   return String(title || '')
@@ -1879,7 +2579,7 @@ const DEFAULT_NEWS_ARTICLES = [
     title: 'Cô Phạm Thị Uyên (Thái Bình) Chia Sẻ Hành Trình Cải Thiện Suy Giãn Tĩnh Mạch',
     category: 'Câu Chuyện Bệnh Nhân',
     categorySlug: 'cau-chuyen-benh-nhan',
-    image: 'https://img.youtube.com/vi/Nep0B4HqH8o/hqdefault.jpg',
+    image: '/images/video-thumbnails/Nep0B4HqH8o.jpg',
     summary: 'Cô Phạm Thị Uyên tại Thái Bình chia sẻ trải nghiệm chăm sóc sức khỏe và những thay đổi của đôi chân trong quá trình sử dụng Cao Tuần Mạch Linh.',
     content: `Trong video, cô Phạm Thị Uyên tại Thái Bình chia sẻ câu chuyện thực tế của mình trong quá trình chăm sóc tình trạng suy giãn tĩnh mạch.
 
@@ -1896,7 +2596,7 @@ Phòng Chẩn trị Y học Cổ truyền Phạm Bá Tuân khuyến nghị ngư�
     title: 'Cô Phạm Thị Liễu (Hải Phòng) Chia Sẻ Trải Nghiệm Với Cao Tuần Mạch Linh',
     category: 'Câu Chuyện Bệnh Nhân',
     categorySlug: 'cau-chuyen-benh-nhan',
-    image: 'https://img.youtube.com/vi/zEXE40EyIUQ/hqdefault.jpg',
+    image: '/images/video-thumbnails/zEXE40EyIUQ.jpg',
     summary: 'Cô Phạm Thị Liễu tại Hải Phòng chia sẻ trải nghiệm cá nhân trong quá trình chăm sóc tình trạng suy giãn tĩnh mạch với Cao Tuần Mạch Linh.',
     content: `Trong video, cô Phạm Thị Liễu tại Hải Phòng chia sẻ về tình trạng suy giãn tĩnh mạch và những ảnh hưởng của các biểu hiện ở chân đối với sinh hoạt thường ngày.
 
@@ -1911,7 +2611,7 @@ Cô Liễu kể lại quá trình tìm hiểu và sử dụng Cao Tuần Mạch 
     title: 'Thầy Thích Đàm Sen (Chùa Thiên Phúc, Thái Bình) Chia Sẻ Về Suy Giãn Tĩnh Mạch',
     category: 'Câu Chuyện Bệnh Nhân',
     categorySlug: 'cau-chuyen-benh-nhan',
-    image: 'https://img.youtube.com/vi/JCM9sD2S6gk/hqdefault.jpg',
+    image: '/images/video-thumbnails/JCM9sD2S6gk.jpg',
     summary: 'Thầy Thích Đàm Sen tại chùa Thiên Phúc, Thái Bình chia sẻ trải nghiệm chăm sóc suy giãn tĩnh mạch và quá trình sử dụng Cao Tuần Mạch Linh.',
     content: `Video ghi lại chia sẻ của thầy Thích Đàm Sen tại chùa Thiên Phúc, Thái Bình về tình trạng suy giãn tĩnh mạch và quá trình chăm sóc sức khỏe của bản thân.
 
@@ -1926,7 +2626,7 @@ Nội dung video là cảm nhận thực tế của người sử dụng, đư�
     title: 'NSND Lan Hương Chia Sẻ Lý Do Lựa Chọn Cao Tuần Mạch Linh',
     category: 'Câu Chuyện Bệnh Nhân',
     categorySlug: 'cau-chuyen-benh-nhan',
-    image: 'https://img.youtube.com/vi/EFlUTz0b1y0/hqdefault.jpg',
+    image: '/images/video-thumbnails/EFlUTz0b1y0.jpg',
     summary: 'NSND Lan Hương chia sẻ những yếu tố khiến bà quan tâm và lựa chọn Cao Tuần Mạch Linh trong quá trình chăm sóc sức khỏe đôi chân.',
     content: `Trong video, NSND Lan Hương chia sẻ sự quan tâm của mình đối với việc chăm sóc sức khỏe tuần hoàn và lý do lựa chọn Cao Tuần Mạch Linh.
 
@@ -1938,11 +2638,12 @@ Những chia sẻ trong video giúp người xem hiểu thêm về góc nhìn c�
   },
   {
     id: 'post-1',
-    title: '5 Huyệt Vàng Giảm Đau Cổ Vai Gáy & Cột Sống Ngay Tại Nhà Chỉ Với 10 Phút Mỗi Ngày',
+    slug: '5-huyet-vang-giam-dau-co-vai-gay-va-cot-song-ngay-tai-nha-chi-voi-10-phut-moi-ngay',
+    title: '5 Huyệt Thường Được Nhắc Đến Khi Chăm Sóc Cổ Vai Gáy Tại Nhà',
     category: 'Cơ Xương Khớp',
     categorySlug: 'co-xuong-khop',
     image: 'images/articles/5-huyet-vang-co-vai-gay/anh-bia-v2.jpg',
-    summary: 'Hướng dẫn xác định chính xác vị trí các huyệt Phong Trì, Kiên Tỉnh, Hợp Cốc và kỹ thuật day ấn đúng cách giúp giải tỏa co thắt cơ, thông kinh hoạt lạc cho người đau mỏi vai gáy.',
+    summary: 'Giới thiệu vị trí tham khảo của các huyệt Phong Trì, Kiên Tỉnh, Hợp Cốc cùng những nguyên tắc an toàn khi tự chăm sóc cổ vai gáy.',
     contentHtml: `
       <p class="article-lead">Đau cổ vai gáy, căng cứng vùng cổ hoặc nặng mỏi hai vai là tình trạng thường gặp ở người ngồi máy tính lâu, sử dụng điện thoại nhiều hoặc thường xuyên duy trì một tư thế. Trong Y học cổ truyền, <strong>bấm huyệt cổ vai gáy</strong> là một phương pháp không dùng thuốc thường được sử dụng nhằm hỗ trợ thư giãn cơ và giảm cảm giác đau mỏi.</p>
       <p>Vậy đau cổ vai gáy bấm huyệt nào? Dưới đây là 5 huyệt thường được sử dụng và những lưu ý quan trọng khi tự chăm sóc tại nhà.</p>
@@ -1969,7 +2670,7 @@ Những chia sẻ trong video giúp người xem hiểu thêm về góc nhìn c�
       </ul>
       <div class="article-note"><strong>Lưu ý:</strong> Bấm huyệt nên được xem là phương pháp hỗ trợ, không thay thế việc chẩn đoán và điều trị nguyên nhân gây đau.</div>
 
-      <h2>5 huyệt thường được sử dụng hỗ trợ giảm đau cổ vai gáy</h2>
+      <h2>5 huyệt thường được sử dụng khi chăm sóc cổ vai gáy</h2>
 
       <h3>1. Huyệt Phong Trì – vùng sau gáy</h3>
       <img src="../images/articles/bam-huyet-co-vai-gay/phong-tri.webp" alt="Vị trí huyệt Phong Trì vùng sau gáy" class="article-content-image article-acupoint-image">
@@ -2141,42 +2842,116 @@ Những chia sẻ trong video giúp người xem hiểu thêm về góc nhìn c�
   }
 ];
 
+function clearArticleViewStorage() {
+  try {
+    for (let index = window.localStorage.length - 1; index >= 0; index -= 1) {
+      const key = window.localStorage.key(index);
+      if (key?.startsWith('yhct_article_read_')) window.localStorage.removeItem(key);
+    }
+  } catch {
+    // Consent withdrawal cleanup is best effort when storage is unavailable.
+  }
+}
+
+function createConsentGatedArticleViewRegistrar({
+  articleId,
+  endpoint,
+  repeatWindowMs,
+  applyCount
+}) {
+  let registrationStarted = false;
+  let requestController = null;
+  const storageKey = `yhct_article_read_${articleId}`;
+  const hasMeasurementConsent = () => (
+    window.PBTConsent?.hasMeasurementConsent?.() === true
+  );
+
+  const register = async () => {
+    if (!articleId || registrationStarted || !hasMeasurementConsent()) return false;
+    registrationStarted = true;
+
+    try {
+      if (!hasMeasurementConsent()) return false;
+      const lastReadAt = Number(window.localStorage.getItem(storageKey) || 0);
+      if (Date.now() - lastReadAt < repeatWindowMs) return false;
+      if (lastReadAt) window.localStorage.removeItem(storageKey);
+    } catch {
+      // When storage is unavailable, the consented request may still proceed once.
+    }
+
+    if (!hasMeasurementConsent()) return false;
+    const controller = new AbortController();
+    requestController = controller;
+
+    try {
+      const response = await fetch(endpoint, {
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: {
+          Accept: 'application/json',
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ articleId }),
+        signal: controller.signal
+      });
+      const payload = await response.json();
+      if (!response.ok || !payload?.ok || !hasMeasurementConsent()) return false;
+
+      if (typeof applyCount === 'function') applyCount(payload.views);
+      try {
+        if (hasMeasurementConsent()) {
+          window.localStorage.setItem(storageKey, String(Date.now()));
+        }
+      } catch {
+        // The server-side count is authoritative even when browser storage is unavailable.
+      }
+      return true;
+    } catch {
+      return false;
+    } finally {
+      if (requestController === controller) requestController = null;
+    }
+  };
+
+  const stopIfConsentDenied = () => {
+    if (!hasMeasurementConsent()) {
+      requestController?.abort();
+    }
+  };
+
+  return Object.freeze({
+    register,
+    stopIfConsentDenied,
+    hasStarted: () => registrationStarted
+  });
+}
+
 function initNewsSystem() {
   const newsContainer = document.getElementById('newsListContainer');
   const homeNewsContainer = document.getElementById('homeNewsListContainer');
   const patientStoryContainer = document.getElementById('patientStoryPostsContainer');
   const patientStorySection = document.getElementById('patientStoryPostsSection');
-  const publishForm = document.getElementById('publishNewsForm');
-  const filterPills = document.querySelectorAll('.news-filter-pill');
+  const typeFilterPills = document.querySelectorAll('[data-news-type]');
+  const diseaseFilterPills = document.querySelectorAll('[data-news-topic]');
+  const diseaseFilters = document.getElementById('newsDiseaseFilters');
   const searchInput = document.getElementById('newsSearchInput');
   const newsHubParams = new URLSearchParams(window.location.search);
-  const isNewsOnlyView = newsHubParams.get('loai') === 'tin-tuc';
+  const requestedContentType = newsHubParams.get('loai');
   const newsHubBadge = document.getElementById('newsHubBadge');
   const newsHubTitle = document.getElementById('newsHubTitle');
   const newsHubIntro = document.getElementById('newsHubIntro');
-  const allNewsFilter = document.querySelector('.news-filter-pill[data-filter="all"]');
-  const hubOnlyFilters = document.querySelectorAll('[data-article-hub-only]');
-
-  if (isNewsOnlyView) {
-    if (newsHubBadge) newsHubBadge.textContent = 'Tin Tức';
-    if (newsHubTitle) newsHubTitle.textContent = 'Tin Tức Phòng Chẩn Trị';
-    if (newsHubIntro) newsHubIntro.textContent = 'Theo dõi các thông báo, hoạt động và tin tức mới nhất từ Phòng Chẩn Trị YHCT Phạm Bá Tuân.';
-    if (allNewsFilter) allNewsFilter.textContent = 'Tất Cả Tin Tức';
-    hubOnlyFilters.forEach(filter => { filter.hidden = true; });
-  }
 
 
-  // Load posts from localStorage or initialize with defaults
-  let customPosts = JSON.parse(localStorage.getItem('yhct_news_posts') || '[]').filter(p => p.id !== 'post-6');
-  let allArticles = [...customPosts, ...DEFAULT_NEWS_ARTICLES];
+  const allArticles = [...DEFAULT_NEWS_ARTICLES];
   const resolveArticleAsset = path => {
     if (!path || /^(https?:|data:|blob:|\/)/.test(path)) return path;
     return `/${path.replace(/^\.\//, '')}`;
   };
-  const articleUrl = article => `/bai-viet/${toArticleSlug(article.title)}/`;
+  const articleSlug = article => String(article.slug || toArticleSlug(article.title));
+  const articleUrl = article => `/bai-viet/${articleSlug(article)}/`;
   const ARTICLE_VIEW_ENDPOINT = '/api/article-views';
   const ARTICLE_VIEW_REPEAT_WINDOW_MS = 12 * 60 * 60 * 1000;
-  const articleViewId = article => toArticleSlug(article.title);
+  const articleViewId = article => articleSlug(article);
   const formatArticleViews = count => new Intl.NumberFormat('vi-VN').format(
     Math.max(0, Number(count) || 0)
   );
@@ -2210,41 +2985,6 @@ function initNewsSystem() {
       if (response.ok && payload?.ok) applyArticleViewCounts(payload.counts);
     } catch {
       // Giữ dấu “—” khi bộ đếm tạm thời không truy cập được; tuyệt đối không hiện số giả.
-    }
-  };
-  const registerArticleView = async article => {
-    const articleId = articleViewId(article);
-    if (!articleId) return;
-
-    const storageKey = `yhct_article_read_${articleId}`;
-    try {
-      const lastReadAt = Number(localStorage.getItem(storageKey) || 0);
-      if (Date.now() - lastReadAt < ARTICLE_VIEW_REPEAT_WINDOW_MS) return;
-    } catch {
-      // Trình duyệt chặn localStorage: vẫn ghi nhận một lượt cho lần tải trang hiện tại.
-    }
-
-    try {
-      const response = await fetch(ARTICLE_VIEW_ENDPOINT, {
-        method: 'POST',
-        credentials: 'same-origin',
-        headers: {
-          Accept: 'application/json',
-          'Content-Type': 'application/json'
-        },
-        body: JSON.stringify({ articleId })
-      });
-      const payload = await response.json();
-      if (!response.ok || !payload?.ok) return;
-
-      applyArticleViewCounts({ [articleId]: payload.views });
-      try {
-        localStorage.setItem(storageKey, String(Date.now()));
-      } catch {
-        // Số đọc đã được ghi nhận; không cần làm hỏng trang chỉ vì localStorage bị chặn.
-      }
-    } catch {
-      // Không tăng số trên giao diện nếu máy chủ chưa xác nhận lưu thành công.
     }
   };
   const isPatientStory = article => {
@@ -2303,13 +3043,13 @@ function initNewsSystem() {
   const getRelatedArticles = currentArticle => {
     const relatedArticleLimit = 4;
     const relatedArticles = [];
-    const currentKey = toArticleSlug(currentArticle.title);
+    const currentKey = articleSlug(currentArticle);
     const currentTopic = getArticleTopic(currentArticle);
     const currentSection = getArticleSection(currentArticle);
     const seenKeys = new Set([currentKey]);
 
     const addArticle = candidate => {
-      const candidateKey = toArticleSlug(candidate.title);
+      const candidateKey = articleSlug(candidate);
       if (!candidateKey || seenKeys.has(candidateKey) || !hasArticleContent(candidate)) return;
 
       seenKeys.add(candidateKey);
@@ -2349,23 +3089,21 @@ function initNewsSystem() {
   };
 
   // Render function for News Page
-  const renderNews = (filter = 'all', query = '') => {
+  const renderNews = (contentType = 'all', topic = '', query = '') => {
     if (!newsContainer) return;
 
-    // Mục cha hiển thị chung Cẩm nang + Tin tức; mục con Tin tức chỉ lấy tin.
+    // Tầng một chọn loại nội dung; Tin tức có thêm tầng hai gồm bốn nhóm bệnh.
     let filtered = allArticles.filter(article => (
       !isPatientStory(article)
-      && (isNewsOnlyView ? isNewsArticle(article) : (isHealthGuide(article) || isNewsArticle(article)))
+      && (isHealthGuide(article) || isNewsArticle(article))
     ));
 
-    if (filter !== 'all') {
-      if (filter === 'cam-nang') {
-        filtered = filtered.filter(isHealthGuide);
-      } else if (filter === 'tin-tuc') {
-        filtered = filtered.filter(isNewsArticle);
-      } else {
-        filtered = filtered.filter(p => p.categorySlug === filter || p.category.toLowerCase().includes(filter.toLowerCase()));
-      }
+    if (contentType === 'cam-nang') {
+      filtered = filtered.filter(isHealthGuide);
+    } else if (contentType === 'tin-tuc') {
+      filtered = filtered.filter(article => (
+        isNewsArticle(article) && (!topic || getArticleTopic(article) === topic)
+      ));
     }
 
     if (query) {
@@ -2376,14 +3114,12 @@ function initNewsSystem() {
       newsContainer.innerHTML = `
         <div style="grid-column: 1 / -1; text-align: center; padding: 60px 20px; background: #FFF; border-radius: 12px; border: 1px solid var(--border-color);">
           <i class="fa-solid fa-newspaper" style="font-size: 3rem; color: #CBD5E1; margin-bottom: 16px;"></i>
-          <h4 style="color: var(--primary-dark); margin-bottom: 8px;">${query || filter !== 'all' ? 'Không tìm thấy bài viết phù hợp' : 'Chưa có bài viết mới'}</h4>
-          <p style="color: var(--text-muted);">${query || filter !== 'all' ? 'Quý khách vui lòng thử từ khóa hoặc chuyên mục khác.' : 'Các thông báo và hoạt động mới của phòng khám sẽ được cập nhật tại đây.'}</p>
+          <h4 style="color: var(--primary-dark); margin-bottom: 8px;">${query || contentType !== 'all' ? 'Không tìm thấy bài viết phù hợp' : 'Chưa có bài viết mới'}</h4>
+          <p style="color: var(--text-muted);">${query || contentType !== 'all' ? 'Nhóm này chưa có bài viết. Quý khách vui lòng chọn nhóm bệnh hoặc từ khóa khác.' : 'Các thông báo và hoạt động mới của phòng khám sẽ được cập nhật tại đây.'}</p>
         </div>
       `;
       return;
     }
-
-    const isAdmin = new URLSearchParams(window.location.search).get('admin') === '1';
 
     newsContainer.innerHTML = filtered.map(article => `
       <div class="news-card" data-id="${article.id}">
@@ -2408,11 +3144,6 @@ function initNewsSystem() {
               </a>
             ` : ''}
             ${articleViewMarkup(article)}
-            ${isAdmin && !article.isDefault ? `
-              <button class="news-delete-btn" onclick="deleteArticle('${article.id}')" title="Xóa bài viết (Admin)">
-                <i class="fa-solid fa-trash-can"></i> Xóa
-              </button>
-            ` : ''}
           </div>
         </div>
       </div>
@@ -2428,7 +3159,6 @@ function initNewsSystem() {
       <div class="news-card">
         <div class="news-img">
           <img src="${resolveArticleAsset(article.image)}" alt="${article.title}">
-          ${!article.isDefault ? '<span class="news-user-badge">Mới Đăng</span>' : ''}
         </div>
         <div class="news-body">
           <span class="news-cat">${article.category}</span>
@@ -2474,99 +3204,113 @@ function initNewsSystem() {
     `).join('');
   };
 
-  // Category filter click
-  filterPills.forEach(pill => {
-    pill.addEventListener('click', () => {
-      filterPills.forEach(p => p.classList.remove('active'));
-      pill.classList.add('active');
-      const filter = pill.getAttribute('data-filter') || 'all';
-      renderNews(filter, searchInput?.value.toLowerCase().trim() || '');
+  let activeContentType = ['cam-nang', 'tin-tuc'].includes(requestedContentType)
+    ? requestedContentType
+    : 'all';
+  const requestedTopic = newsHubParams.get('nhom');
+  const availableTopics = [...diseaseFilterPills].map(pill => pill.dataset.newsTopic);
+  let activeNewsTopic = availableTopics.includes(requestedTopic)
+    ? requestedTopic
+    : (availableTopics[0] || 'suy-gian-tinh-mach');
+
+  const currentNewsQuery = () => searchInput?.value.toLowerCase().trim() || '';
+  const updateNewsHubHeading = () => {
+    const headingByType = {
+      all: {
+        badge: 'Cẩm Nang & Tin Tức',
+        title: 'Tin Tức & Bài Viết',
+        intro: 'Tổng hợp bài viết Cẩm nang sức khỏe, kiến thức Y học cổ truyền và tin tức mới nhất từ Phòng Chẩn Trị YHCT Phạm Bá Tuân.'
+      },
+      'cam-nang': {
+        badge: 'Cẩm Nang Sức Khỏe',
+        title: 'Bài Viết Cẩm Nang',
+        intro: 'Tổng hợp kiến thức chăm sóc sức khỏe và các bài viết Cẩm nang Y học cổ truyền.'
+      },
+      'tin-tuc': {
+        badge: 'Tin Tức Theo Nhóm Bệnh',
+        title: 'Tin Tức Theo 4 Nhóm Bệnh',
+        intro: 'Chọn một nhóm bệnh để xem đúng các tin tức và bài viết chuyên sâu thuộc nhóm đó.'
+      }
+    };
+    const heading = headingByType[activeContentType] || headingByType.all;
+    if (newsHubBadge) newsHubBadge.textContent = heading.badge;
+    if (newsHubTitle) newsHubTitle.textContent = heading.title;
+    if (newsHubIntro) newsHubIntro.textContent = heading.intro;
+  };
+
+  const renderActiveNewsFilters = () => {
+    const isNewsSelected = activeContentType === 'tin-tuc';
+
+    typeFilterPills.forEach(pill => {
+      const isActive = pill.dataset.newsType === activeContentType;
+      pill.classList.toggle('active', isActive);
+      if (isActive) pill.setAttribute('aria-current', 'page');
+      else pill.removeAttribute('aria-current');
+      if (pill.dataset.newsType === 'tin-tuc') {
+        pill.setAttribute('aria-expanded', String(isNewsSelected));
+      }
+    });
+
+    if (diseaseFilters) diseaseFilters.hidden = !isNewsSelected;
+    diseaseFilterPills.forEach(pill => {
+      const isActive = pill.dataset.newsTopic === activeNewsTopic;
+      pill.classList.toggle('active', isActive);
+      if (isActive && isNewsSelected) pill.setAttribute('aria-current', 'page');
+      else pill.removeAttribute('aria-current');
+    });
+
+    updateNewsHubHeading();
+    renderNews(activeContentType, isNewsSelected ? activeNewsTopic : '', currentNewsQuery());
+  };
+
+  typeFilterPills.forEach(pill => {
+    pill.addEventListener('click', event => {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      activeContentType = pill.dataset.newsType || 'all';
+      renderActiveNewsFilters();
+      const nextUrl = new URL(window.location.href);
+      if (activeContentType === 'all') {
+        nextUrl.searchParams.delete('loai');
+        nextUrl.searchParams.delete('nhom');
+      } else {
+        nextUrl.searchParams.set('loai', activeContentType);
+        if (activeContentType === 'tin-tuc') nextUrl.searchParams.set('nhom', activeNewsTopic);
+        else nextUrl.searchParams.delete('nhom');
+      }
+      history.replaceState(null, '', `${nextUrl.pathname}${nextUrl.search}${nextUrl.hash}`);
+    });
+  });
+
+  diseaseFilterPills.forEach(pill => {
+    pill.addEventListener('click', event => {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      activeContentType = 'tin-tuc';
+      activeNewsTopic = pill.dataset.newsTopic || activeNewsTopic;
+      renderActiveNewsFilters();
+      const nextUrl = new URL(window.location.href);
+      nextUrl.searchParams.set('loai', 'tin-tuc');
+      nextUrl.searchParams.set('nhom', activeNewsTopic);
+      history.replaceState(null, '', `${nextUrl.pathname}${nextUrl.search}${nextUrl.hash}`);
     });
   });
 
   // Search input event
   searchInput?.addEventListener('input', (e) => {
     const query = e.target.value.toLowerCase().trim();
-    const activePill = document.querySelector('.news-filter-pill.active');
-    const filter = activePill ? activePill.getAttribute('data-filter') : 'all';
-    renderNews(filter, query);
+    renderNews(activeContentType, activeContentType === 'tin-tuc' ? activeNewsTopic : '', query);
   });
-
-  // Publish New Article Form Handler
-  publishForm?.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const formData = new FormData(publishForm);
-    const data = Object.fromEntries(formData.entries());
-
-    if (!data.title || !data.content) {
-      showToast('Vui lòng nhập đầy đủ tiêu đề và nội dung bài viết!', 'error');
-      return;
-    }
-
-    // Default sample image if not provided
-    const defaultImages = [
-      'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=600&q=80',
-      'https://images.unsplash.com/photo-1512069772995-ec65ed45afd6?auto=format&fit=crop&w=600&q=80',
-      'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=600&q=80',
-      'https://images.unsplash.com/photo-1584515979956-d9f6e5d09982?auto=format&fit=crop&w=600&q=80'
-    ];
-    const chosenImage = data.image && data.image.trim() ? data.image.trim() : defaultImages[Math.floor(Math.random() * defaultImages.length)];
-
-    const newPost = {
-      id: 'custom-post-' + Date.now(),
-      title: data.title.trim(),
-      category: data.category || 'Kiến Thức YHCT',
-      categorySlug: data.categorySlug || toArticleSlug(data.category || 'Kiến Thức YHCT'),
-      // Bài đăng từ trang Tin tức luôn thuộc kho Tin tức; Cẩm nang dùng
-      // tập bài riêng để hai chuyên mục không bị trùng nội dung.
-      contentType: 'news',
-      image: chosenImage,
-      summary: data.summary ? data.summary.trim() : data.content.substring(0, 150) + '...',
-      content: data.content.trim(),
-      youtubeUrl: data.youtubeUrl ? data.youtubeUrl.trim() : '',
-      isDefault: false
-    };
-
-    customPosts.unshift(newPost);
-    localStorage.setItem('yhct_news_posts', JSON.stringify(customPosts));
-    allArticles = [...customPosts, ...DEFAULT_NEWS_ARTICLES];
-
-    showToast('Đăng bài viết mới thành công! Bài viết đã được xuất bản trên trang tin tức.', 'success', 5000);
-    publishForm.reset();
-
-    // Close modal
-    const modal = document.getElementById('publishNewsModal');
-    if (modal) {
-      modal.classList.remove('active');
-      document.body.style.overflow = '';
-    }
-
-    renderNews();
-    renderHomeNews();
-    renderPatientStories();
-  });
-
-  // Global delete function
-  window.deleteArticle = (id) => {
-    if (confirm('Bạn có chắc chắn muốn xóa bài viết này không?')) {
-      customPosts = customPosts.filter(p => p.id !== id);
-      localStorage.setItem('yhct_news_posts', JSON.stringify(customPosts));
-      allArticles = [...customPosts, ...DEFAULT_NEWS_ARTICLES];
-      showToast('Đã xóa bài viết thành công!', 'success');
-      renderNews();
-      renderHomeNews();
-      renderPatientStories();
-    }
-  };
 
   const renderArticleDetail = () => {
     const container = document.getElementById('articleDetailContainer');
     if (!container) return;
 
     const queryArticleId = new URLSearchParams(window.location.search).get('id');
+    const staticArticleId = container.dataset.articleId;
     const pathMatch = window.location.pathname.match(/\/bai-viet\/([^/]+)\/?$/);
-    const requestedArticleKey = queryArticleId || (pathMatch ? decodeURIComponent(pathMatch[1]) : null);
-    const article = allArticles.find(item => item.id === requestedArticleKey || toArticleSlug(item.title) === requestedArticleKey);
+    const requestedArticleKey = queryArticleId || (pathMatch ? decodeURIComponent(pathMatch[1]) : null) || staticArticleId;
+    const article = allArticles.find(item => item.id === requestedArticleKey || articleSlug(item) === requestedArticleKey);
 
     if (!article) {
       container.innerHTML = `
@@ -2668,6 +3412,10 @@ function initNewsSystem() {
       </section>
     ` : '';
 
+    const patientStoryDisclaimerHtml = isPatientStory(article) ? `
+      <p class="patient-feedback-disclaimer">Nội dung trên là chia sẻ của một người bệnh cụ thể. Mức độ cải thiện có thể khác nhau tùy nguyên nhân, tình trạng, cơ địa và mức độ tuân thủ. Người bệnh cần được thăm khám trước khi lựa chọn phương pháp điều trị.</p>
+    ` : '';
+
     container.innerHTML = `
       <header class="article-detail-header">
         <span class="news-cat">${article.category}</span>
@@ -2676,14 +3424,42 @@ function initNewsSystem() {
       </header>
       <img class="article-hero-image" src="${resolveArticleAsset(article.image)}" alt="${article.title}">
       <div class="article-detail-content">${article.contentHtml || plainContent}</div>
+      ${patientStoryDisclaimerHtml}
       ${relatedArticlesHtml}
     `;
 
     loadArticleViewCounts([article, ...relatedArticles]);
 
+    const articleId = articleViewId(article);
+    const articleViewRegistrar = createConsentGatedArticleViewRegistrar({
+      articleId,
+      endpoint: ARTICLE_VIEW_ENDPOINT,
+      repeatWindowMs: ARTICLE_VIEW_REPEAT_WINDOW_MS,
+      applyCount: views => applyArticleViewCounts({ [articleId]: views })
+    });
+    let articleViewEngagementReached = false;
+    let articleViewEngagementScheduled = false;
+    const tryRegisterArticleView = () => {
+      if (!articleViewEngagementReached) return;
+      void articleViewRegistrar.register();
+    };
+    window.addEventListener('pbt:consent-updated', () => {
+      articleViewRegistrar.stopIfConsentDenied();
+      if (window.PBTConsent?.hasMeasurementConsent?.() === true) {
+        tryRegisterArticleView();
+      }
+    });
+
     const recordReadAfterEngagement = () => {
+      if (articleViewEngagementScheduled) return;
+      articleViewEngagementScheduled = true;
       window.setTimeout(() => {
-        if (document.visibilityState === 'visible') registerArticleView(article);
+        if (document.visibilityState !== 'visible') {
+          articleViewEngagementScheduled = false;
+          return;
+        }
+        articleViewEngagementReached = true;
+        tryRegisterArticleView();
       }, 2500);
     };
 
@@ -2701,7 +3477,7 @@ function initNewsSystem() {
     document.title = `${article.title} | YHCT Phạm Bá Tuân`;
   };
 
-  renderNews();
+  renderActiveNewsFilters();
   renderHomeNews();
   renderPatientStories();
   renderArticleDetail();
@@ -2720,17 +3496,22 @@ function showToast(message, type = 'success', duration = 5000) {
 
   const toast = document.createElement('div');
   toast.className = `toast toast-${type}`;
-  
-  const icon = type === 'success' ? 'fa-circle-check' : 'fa-circle-exclamation';
-  const title = type === 'success' ? 'Thông Báo Phòng Khám' : 'Cảnh Báo';
+  const presentation = {
+    success: { icon: 'fa-circle-check', title: 'Thông Báo Phòng Khám' },
+    warning: { icon: 'fa-triangle-exclamation', title: 'Yêu Cầu Đã Được Lưu' },
+    info: { icon: 'fa-circle-info', title: 'Thông Tin' },
+    error: { icon: 'fa-circle-exclamation', title: 'Cảnh Báo' }
+  }[type] || { icon: 'fa-circle-info', title: 'Thông Tin' };
 
   toast.innerHTML = `
-    <i class="fa-solid ${icon} toast-icon"></i>
+    <i class="fa-solid ${presentation.icon} toast-icon"></i>
     <div class="toast-content">
-      <h5>${title}</h5>
-      <p>${message}</p>
+      <h5></h5>
+      <p></p>
     </div>
   `;
+  toast.querySelector('h5').textContent = presentation.title;
+  toast.querySelector('p').textContent = String(message || '');
 
   container.appendChild(toast);
 

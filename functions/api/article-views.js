@@ -50,6 +50,45 @@ async function handleGet(request, database) {
   return jsonResponse({ ok: true, counts });
 }
 
+async function readBoundedJson(request) {
+  const mediaType = String(request.headers.get('Content-Type') || '')
+    .split(';', 1)[0]
+    .trim()
+    .toLowerCase();
+  if (mediaType !== 'application/json') {
+    throw Object.assign(new Error('INVALID_CONTENT_TYPE'), { status: 415 });
+  }
+  const declaredLength = Number(request.headers.get('Content-Length') || 0);
+  if (Number.isFinite(declaredLength) && declaredLength > MAX_BODY_BYTES) {
+    throw Object.assign(new Error('BODY_TOO_LARGE'), { status: 413 });
+  }
+  if (!request.body) {
+    throw Object.assign(new Error('INVALID_JSON'), { status: 400 });
+  }
+
+  const reader = request.body.getReader();
+  const decoder = new TextDecoder();
+  let rawBody = '';
+  let totalBytes = 0;
+  while (true) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    totalBytes += value.byteLength;
+    if (totalBytes > MAX_BODY_BYTES) {
+      await reader.cancel();
+      throw Object.assign(new Error('BODY_TOO_LARGE'), { status: 413 });
+    }
+    rawBody += decoder.decode(value, { stream: true });
+  }
+  rawBody += decoder.decode();
+
+  try {
+    return JSON.parse(rawBody);
+  } catch {
+    throw Object.assign(new Error('INVALID_JSON'), { status: 400 });
+  }
+}
+
 async function handlePost(request, database) {
   const requestOrigin = new URL(request.url).origin;
   const origin = request.headers.get('Origin');
@@ -57,24 +96,16 @@ async function handlePost(request, database) {
     return jsonResponse({ ok: false, message: 'Yêu cầu không hợp lệ.' }, 403);
   }
 
-  if (!String(request.headers.get('Content-Type') || '').toLowerCase().startsWith('application/json')) {
-    return jsonResponse({ ok: false, message: 'Dữ liệu gửi lên không hợp lệ.' }, 415);
-  }
-
-  const declaredLength = Number(request.headers.get('Content-Length') || 0);
-  if (declaredLength > MAX_BODY_BYTES) {
-    return jsonResponse({ ok: false, message: 'Dữ liệu gửi lên quá lớn.' }, 413);
-  }
-
-  const rawBody = await request.text();
-  if (new TextEncoder().encode(rawBody).byteLength > MAX_BODY_BYTES) {
-    return jsonResponse({ ok: false, message: 'Dữ liệu gửi lên quá lớn.' }, 413);
-  }
-
   let body;
   try {
-    body = JSON.parse(rawBody);
-  } catch {
+    body = await readBoundedJson(request);
+  } catch (error) {
+    if (error?.status === 413) {
+      return jsonResponse({ ok: false, message: 'Dữ liệu gửi lên quá lớn.' }, 413);
+    }
+    if (error?.status === 415) {
+      return jsonResponse({ ok: false, message: 'Dữ liệu gửi lên không hợp lệ.' }, 415);
+    }
     return jsonResponse({ ok: false, message: 'Dữ liệu gửi lên không hợp lệ.' }, 400);
   }
 
