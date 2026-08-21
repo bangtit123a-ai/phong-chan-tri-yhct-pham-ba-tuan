@@ -6371,3 +6371,12 @@ html, body {
     transition: none;
   }
 }
+
+
+/* Safeguard: Hide any Turnstile widget elements */
+[data-booking-turnstile],
+[data-recruitment-turnstile],
+.cf-turnstile,
+iframe[src*="challenges.cloudflare.com"] {
+  display: none !important;
+}

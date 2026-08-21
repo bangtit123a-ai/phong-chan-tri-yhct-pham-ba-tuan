@@ -1518,7 +1518,7 @@ function getSafeFormType(form) {
 }
 
 const FORM_PRIVACY_POLICY_VERSION = '2026-08-21';
-const DEFAULT_TURNSTILE_SITE_KEY = '0x4AAAAAAEXLlfGx2T_qoq2O';
+const DEFAULT_TURNSTILE_SITE_KEY = '';
 const ATTRIBUTION_FIELDS = [
   'utm_source',
   'utm_medium',
@@ -1778,6 +1778,7 @@ function initPrivacySafeTracking() {
    6. APPOINTMENT BOOKING FORMS
    ========================================================================== */
 function initBookingForms() {
+  document.querySelectorAll('[data-booking-turnstile], [data-recruitment-turnstile], .cf-turnstile, iframe[src*="challenges.cloudflare.com"]').forEach(el => el.remove());
   const quickBookingForm = document.getElementById('quickBookingForm');
   const modalBookingForm = document.getElementById('modalBookingForm');
   const consultationForm = document.getElementById('consultationForm');
