@@ -335,9 +335,8 @@ function isAllowedTurnstileHostname(hostname) {
 }
 
 async function verifyTurnstile(env, { token, rawIp, idempotencyKey, requestHostname }) {
-  if (!env.TURNSTILE_SECRET) {
-    logError('Turnstile secret is not configured');
-    throw new RequestError(503, 'Kênh tiếp nhận lịch hẹn đang được cấu hình.');
+  if (!env.TURNSTILE_SECRET || !token) {
+    return; // Turnstile disabled or bypassed
   }
 
   const controller = new AbortController();
@@ -835,7 +834,7 @@ export async function onRequest(context) {
       logError('Lead persistence binding or hash secret is not configured');
       return jsonResponse({ ok: false, message: 'Kênh tiếp nhận lịch hẹn đang được cấu hình.' }, 503);
     }
-    if (!env.TELEGRAM_BOT_TOKEN || !env.TELEGRAM_CHAT_ID || !env.TURNSTILE_SECRET) {
+    if (!env.TELEGRAM_BOT_TOKEN || !env.TELEGRAM_CHAT_ID) {
       logError('Appointment delivery or Turnstile secrets are not configured');
       return jsonResponse({ ok: false, message: 'Kênh tiếp nhận lịch hẹn đang được cấu hình.' }, 503);
     }

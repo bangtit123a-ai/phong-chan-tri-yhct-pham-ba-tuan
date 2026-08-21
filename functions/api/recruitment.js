@@ -798,7 +798,7 @@ export async function onRequest(context) {
         503
       );
     }
-    if (!env.TURNSTILE_SECRET || !env.TELEGRAM_RECRUITMENT_BOT_TOKEN || !env.TELEGRAM_CHAT_ID) {
+    if (!env.TELEGRAM_RECRUITMENT_BOT_TOKEN || !env.TELEGRAM_CHAT_ID) {
       logError('Recruitment Turnstile or Telegram secrets are not configured');
       return jsonResponse(
         { ok: false, message: 'Kênh tiếp nhận hồ sơ đang được cấu hình.' },

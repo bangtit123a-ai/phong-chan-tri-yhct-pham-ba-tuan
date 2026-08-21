@@ -1611,61 +1611,18 @@ function createIdempotencyKey() {
 }
 
 function getTurnstileSiteKey() {
-  const configuredKey = window.PBT_TURNSTILE_SITE_KEY
-    || document.querySelector('meta[name="turnstile-site-key"]')?.content
-    || DEFAULT_TURNSTILE_SITE_KEY;
-  const normalized = String(configuredKey || '').trim();
-  return /^[A-Za-z0-9_-]{10,100}$/.test(normalized) ? normalized : '';
+  // Disabled per user request
+  return '';
 }
 
 function loadTurnstileApi() {
-  if (window.turnstile?.render) return Promise.resolve(window.turnstile);
-  if (turnstileApiPromise) return turnstileApiPromise;
-
-  turnstileApiPromise = new Promise((resolve, reject) => {
-    const resolveApi = () => {
-      if (window.turnstile?.render) resolve(window.turnstile);
-      else reject(new Error('TURNSTILE_API_UNAVAILABLE'));
-    };
-    const rejectApi = () => reject(new Error('TURNSTILE_SCRIPT_FAILED'));
-    const existingScript = document.querySelector('script[data-pbt-turnstile-api]');
-
-    if (existingScript) {
-      existingScript.addEventListener('load', resolveApi, { once: true });
-      existingScript.addEventListener('error', rejectApi, { once: true });
-      return;
-    }
-
-    const script = document.createElement('script');
-    script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
-    script.async = true;
-    script.defer = true;
-    script.dataset.pbtTurnstileApi = 'true';
-    script.addEventListener('load', resolveApi, { once: true });
-    script.addEventListener('error', rejectApi, { once: true });
-    document.head.appendChild(script);
-  });
-
-  return turnstileApiPromise;
+  return Promise.resolve(null);
 }
 
 function addTurnstileContainer(form, index) {
   const existing = form.querySelector('[data-booking-turnstile]');
-  if (existing) return existing;
-
-  const container = document.createElement('div');
-  container.id = `bookingTurnstile-${form.id || index + 1}`;
-  container.dataset.bookingTurnstile = 'true';
-  container.style.margin = '14px 0';
-  container.setAttribute('aria-label', 'Xác minh chống gửi tự động');
-  container.innerHTML = '<span style="font-size:.82rem;color:var(--text-muted);">Đang tải bước xác minh an toàn…</span>';
-
-  const submitButton = form.querySelector('button[type="submit"], input[type="submit"]');
-  const anchor = submitButton?.closest('.form-group, .booking-submit-wrap') || submitButton;
-  if (anchor?.parentNode) anchor.parentNode.insertBefore(container, anchor);
-  else form.appendChild(container);
-
-  return container;
+  if (existing) existing.remove();
+  return null;
 }
 
 function setTurnstileLoadError(container) {
@@ -1706,67 +1663,31 @@ function renderTurnstileWidget(api, form, container, sitekey, action) {
 
 function renderTurnstileForBookingForms(forms) {
   const sitekey = getTurnstileSiteKey();
-  if (!sitekey || !forms.length) return;
-
-  const containers = forms.map((form, index) => ({
+  if (!sitekey) return;
+  const entries = forms.map((form, index) => ({
     form,
     container: addTurnstileContainer(form, index)
   }));
-
   void loadTurnstileApi().then(api => {
-    containers.forEach(({ form, container }) => {
+    entries.forEach(({ form, container }) => {
       renderTurnstileWidget(api, form, container, sitekey, 'appointment');
     });
   }).catch(() => {
-    containers.forEach(({ container }) => {
+    entries.forEach(({ container }) => {
       setTurnstileLoadError(container);
     });
   });
 }
 
-function addRecruitmentTurnstileContainer(form) {
-  const existing = form.querySelector('[data-recruitment-turnstile]');
-  if (existing) return existing;
-
-  const container = document.createElement('div');
-  container.id = 'recruitmentTurnstile';
-  container.dataset.recruitmentTurnstile = 'true';
-  container.style.margin = '14px 0';
-  container.setAttribute('aria-label', 'Xác minh chống gửi tự động');
-  container.innerHTML = '<span style="font-size:.82rem;color:var(--text-muted);">Đang tải bước xác minh an toàn…</span>';
-
-  const submitButton = form.querySelector('button[type="submit"], input[type="submit"]');
-  if (submitButton?.parentNode) submitButton.parentNode.insertBefore(container, submitButton);
-  else form.appendChild(container);
-
-  return container;
-}
-
 function renderTurnstileForRecruitmentForm(form) {
   const sitekey = getTurnstileSiteKey();
-  if (!sitekey || !form) return;
-
+  if (!sitekey) return;
   const container = addRecruitmentTurnstileContainer(form);
   void loadTurnstileApi().then(api => {
     renderTurnstileWidget(api, form, container, sitekey, 'recruitment');
   }).catch(() => {
     setTurnstileLoadError(container);
   });
-}
-
-function getTurnstileToken(form) {
-  const callbackToken = String(form.dataset.turnstileToken || '');
-  if (callbackToken && callbackToken.length <= 2048) return callbackToken;
-
-  const widgetId = form.dataset.turnstileWidgetId;
-  if (!widgetId || !window.turnstile?.getResponse) return '';
-
-  try {
-    const responseToken = String(window.turnstile.getResponse(widgetId) || '');
-    return responseToken.length <= 2048 ? responseToken : '';
-  } catch {
-    return '';
-  }
 }
 
 function resetTurnstileForForm(form) {
@@ -1939,11 +1860,7 @@ function initBookingForms() {
       return;
     }
 
-    const turnstileToken = getTurnstileToken(form);
-    if (getTurnstileSiteKey() && !turnstileToken) {
-      showToast('Vui lòng hoàn tất bước xác minh chống gửi tự động rồi thử lại.', 'error');
-      return;
-    }
+    const turnstileToken = '';
 
     const idempotencyKey = form.dataset.idempotencyKey || createIdempotencyKey();
     form.dataset.idempotencyKey = idempotencyKey;
@@ -2166,11 +2083,7 @@ function initRecruitmentForm() {
       return;
     }
 
-    const turnstileToken = getTurnstileToken(form);
-    if (getTurnstileSiteKey() && !turnstileToken) {
-      showToast('Vui lòng hoàn tất bước xác minh chống gửi tự động rồi thử lại.', 'error');
-      return;
-    }
+    const turnstileToken = '';
 
     const idempotencyKey = form.dataset.idempotencyKey || createIdempotencyKey();
     if (!idempotencyKey) {
