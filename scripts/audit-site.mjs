@@ -234,7 +234,7 @@ check(
   'Dynamic feedback videos still load YouTube before consent.'
 );
 
-for (const videoId of ['Nep0B4HqH8o', 'zEXE40EyIUQ', 'JCM9sD2S6gk', 'EFlUTz0b1y0']) {
+for (const videoId of ['Nep0B4HqH8o', 'zEXE40EyIUQ', 'JCM9sD2S6gk', 'EFlUTz0b1y0', 'YW_2BND4bAQ']) {
   check(
     existsSync(join(projectRoot, 'images', 'video-thumbnails', `${videoId}.jpg`)),
     `Missing local video thumbnail: images/video-thumbnails/${videoId}.jpg.`

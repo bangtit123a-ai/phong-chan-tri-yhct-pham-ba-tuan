@@ -7,6 +7,12 @@
       badgeLabel: 'Suy Giãn Tĩnh Mạch',
       feedbacks: [
         {
+          videoId: 'YW_2BND4bAQ',
+          name: 'Chia sẻ hành trình vượt qua suy giãn tĩnh mạch sâu và huyết khối',
+          label: 'Suy Giãn Tĩnh Mạch',
+          text: 'Bác Vi Mạnh Dũng (72 tuổi, Bắc Giang) chia sẻ về hành trình 7 năm bị suy giãn tĩnh mạch sâu hành hạ. Sau khi điều trị, chân bác đã hết sưng phù, không còn lạnh, dứt hẳn các cơn chuột rút đêm và đi lại nhẹ nhàng hơn.'
+        },
+        {
           videoId: 'Nep0B4HqH8o',
           name: 'Chia sẻ quá trình chăm sóc suy giãn tĩnh mạch chi dưới',
           label: 'Suy Giãn Tĩnh Mạch',

@@ -2489,6 +2489,20 @@ const DEFAULT_NEWS_ARTICLES = [
     isDefault: true
   },
   {
+  {
+    id: 'phan-hoi-vi-manh-dung-suy-gian-tinh-mach-sau',
+    title: 'Bác Vi Mạnh Dũng (Bắc Giang) Chia Sẻ Hành Trình Vượt Qua Suy Giãn Tĩnh Mạch Sâu & Huyết Khối',
+    category: 'Câu Chuyện Bệnh Nhân',
+    categorySlug: 'cau-chuyen-benh-nhan',
+    image: '/images/video-thumbnails/YW_2BND4bAQ.jpg',
+    summary: 'Bác Vi Mạnh Dũng (72 tuổi, Bắc Giang) chia sẻ về hành trình 7 năm bị suy giãn tĩnh mạch sâu hành hạ và sự phục hồi sau điều trị.',
+    content: `Trong video, Bác Vi Mạnh Dũng (72 tuổi, Bắc Giang) chia sẻ về hành trình 7 năm bị suy giãn tĩnh mạch sâu hành hạ. Sau khi điều trị, chân bác đã hết sưng phù, không còn lạnh, dứt hẳn các cơn chuột rút đêm và đi lại nhẹ nhàng hơn.
+
+Video ghi lại cảm nhận trực tiếp của người bệnh về quá trình thăm khám và chăm sóc sức khỏe tại Phòng Chẩn trị YHCT Phạm Bá Tuân.`,
+    youtubeUrl: 'https://youtu.be/YW_2BND4bAQ',
+    isDefault: true
+  },
+  {
     id: 'phan-hoi-pham-thi-uyen-suy-gian-tinh-mach',
     title: 'Cô Phạm Thị Uyên (Thái Bình) Chia Sẻ Hành Trình Cải Thiện Suy Giãn Tĩnh Mạch',
     category: 'Câu Chuyện Bệnh Nhân',
