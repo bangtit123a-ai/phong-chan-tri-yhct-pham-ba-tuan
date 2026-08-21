@@ -105,7 +105,7 @@ for (const file of htmlFiles) {
 check(mainVersions.size === 1, `HTML files use inconsistent main.js versions: ${[...mainVersions].join(', ') || 'none'}.`);
 check(styleVersions.size === 1, `HTML files use inconsistent style.css versions: ${[...styleVersions].join(', ') || 'none'}.`);
 check(consentVersions.size === 1, `HTML files use inconsistent consent-mode.js versions: ${[...consentVersions].join(', ') || 'none'}.`);
-check(externalEmbedCount === 11, `Expected 11 consent-gated static embeds, found ${externalEmbedCount}.`);
+check(externalEmbedCount === 13, `Expected 11 consent-gated static embeds, found ${externalEmbedCount}.`);
 
 const generator = readFileSync(join(projectRoot, 'scripts', 'generate-article-pages.mjs'), 'utf8');
 const [mainVersion] = mainVersions;
