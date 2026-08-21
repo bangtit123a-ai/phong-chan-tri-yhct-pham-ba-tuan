@@ -2489,7 +2489,6 @@ const DEFAULT_NEWS_ARTICLES = [
     isDefault: true
   },
   {
-  {
     id: 'phan-hoi-vi-manh-dung-suy-gian-tinh-mach-sau',
     title: 'Bác Vi Mạnh Dũng (Bắc Giang) Chia Sẻ Hành Trình Vượt Qua Suy Giãn Tĩnh Mạch Sâu & Huyết Khối',
     category: 'Câu Chuyện Bệnh Nhân',
