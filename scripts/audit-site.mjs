@@ -42,7 +42,7 @@ function collectSchemaTypes(value, types = new Set()) {
   return types;
 }
 
-check(htmlFiles.length === 36, `Expected 36 source HTML files, found ${htmlFiles.length}.`);
+check(htmlFiles.length === 37, `Expected 37 source HTML files, found ${htmlFiles.length}.`);
 
 for (const file of htmlFiles) {
   const path = displayPath(file);

@@ -229,6 +229,7 @@ function syncSiteChrome() {
               <a href="/gioi-thieu/co-so-vat-chat" class="dropdown-link${aboutChildAttributes('/gioi-thieu/co-so-vat-chat', ['gioi-thieu-co-so-vat-chat'])}"><i class="fa-solid fa-hospital" aria-hidden="true"></i> Không Gian &amp; Cơ Sở Vật Chất</a>
               <a href="/gioi-thieu/doi-ngu-y-khoa" class="dropdown-link${aboutChildAttributes('/gioi-thieu/doi-ngu-y-khoa', ['gioi-thieu-doi-ngu-y-khoa', 'doi-ngu-bac-si'])}"><i class="fa-solid fa-user-doctor" aria-hidden="true"></i> Đội Ngũ Y Khoa</a>
               <a href="/gioi-thieu/nguon-duoc-lieu" class="dropdown-link${aboutChildAttributes('/gioi-thieu/nguon-duoc-lieu', ['duoc-lieu'])}"><i class="fa-solid fa-leaf" aria-hidden="true"></i> Nguồn Dược Liệu YHCT</a>
+              <a href="/gioi-thieu/giai-thuong-bang-khen" class="dropdown-link${aboutChildAttributes('/gioi-thieu/giai-thuong-bang-khen', ['gioi-thieu-giai-thuong-bang-khen'])}"><i class="fa-solid fa-award" aria-hidden="true"></i> Giải Thưởng &amp; Bằng Khen</a>
             </div>
           </div>
           <div class="nav-item">
