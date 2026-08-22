@@ -934,7 +934,10 @@ function initFacilityCarousels() {
     let scrollSettledTimer = null;
     let dragState = null;
 
-    const clampIndex = index => Math.min(Math.max(index, 0), slides.length - 1);
+    const normalizeIndex = index => {
+      const count = slides.length;
+      return ((index % count) + count) % count;
+    };
     const slideLeft = slide => Math.max(0, slide.offsetLeft - track.offsetLeft);
 
     const nearestSlideIndex = () => {
@@ -955,9 +958,9 @@ function initFacilityCarousels() {
     };
 
     const updateControls = (index, announce = false) => {
-      currentIndex = clampIndex(index);
-      previousButton.disabled = currentIndex === 0;
-      nextButton.disabled = currentIndex === slides.length - 1;
+      currentIndex = normalizeIndex(index);
+      previousButton.disabled = false;
+      nextButton.disabled = false;
 
       dotButtons.forEach((dot, dotIndex) => {
         const active = dotIndex === currentIndex;
@@ -973,7 +976,7 @@ function initFacilityCarousels() {
     };
 
     const scrollToSlide = (index, announce = true) => {
-      const targetIndex = clampIndex(index);
+      const targetIndex = normalizeIndex(index);
       const behavior = reducedMotion.matches ? 'auto' : 'smooth';
       const left = slideLeft(slides[targetIndex]);
 
