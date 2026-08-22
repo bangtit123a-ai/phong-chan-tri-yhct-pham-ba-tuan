@@ -295,7 +295,7 @@ const renderArticlePage = article => {
 ${bookingModalHtml}
   <div class="toast-container" id="toastContainer"></div>
   <script src="/js/search-modal.js?v=20260821-1"></script>
-  <script src="/js/main.js?v=20260822-3"></script>
+  <script src="/js/main.js?v=20260822-4"></script>
 </body>
 </html>
 `;
