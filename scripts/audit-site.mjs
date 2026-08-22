@@ -105,7 +105,7 @@ for (const file of htmlFiles) {
 check(mainVersions.size === 1, `HTML files use inconsistent main.js versions: ${[...mainVersions].join(', ') || 'none'}.`);
 check(styleVersions.size === 1, `HTML files use inconsistent style.css versions: ${[...styleVersions].join(', ') || 'none'}.`);
 check(consentVersions.size === 1, `HTML files use inconsistent consent-mode.js versions: ${[...consentVersions].join(', ') || 'none'}.`);
-check(externalEmbedCount === 13, `Expected 11 consent-gated static embeds, found ${externalEmbedCount}.`);
+check(externalEmbedCount === 14, `Expected 14 consent-gated static embeds, found ${externalEmbedCount}.`);
 
 const generator = readFileSync(join(projectRoot, 'scripts', 'generate-article-pages.mjs'), 'utf8');
 const [mainVersion] = mainVersions;
@@ -234,7 +234,7 @@ check(
   'Dynamic feedback videos still load YouTube before consent.'
 );
 
-for (const videoId of ['Nep0B4HqH8o', 'zEXE40EyIUQ', 'JCM9sD2S6gk', 'EFlUTz0b1y0', 'YW_2BND4bAQ']) {
+for (const videoId of ['Nep0B4HqH8o', 'zEXE40EyIUQ', 'JCM9sD2S6gk', 'EFlUTz0b1y0', 'YW_2BND4bAQ', 'oMpv6Oz0GbM']) {
   check(
     existsSync(join(projectRoot, 'images', 'video-thumbnails', `${videoId}.jpg`)),
     `Missing local video thumbnail: images/video-thumbnails/${videoId}.jpg.`

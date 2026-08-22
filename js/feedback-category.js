@@ -7,6 +7,13 @@
       badgeLabel: 'Suy Giãn Tĩnh Mạch',
       feedbacks: [
         {
+          videoId: 'oMpv6Oz0GbM',
+          videoTitle: 'Bác Phấn (67 tuổi – Hà Nam) chia sẻ hành trình vượt qua suy giãn tĩnh mạch sâu',
+          name: 'Bác Phấn (67 tuổi – Hà Nam)',
+          label: 'Suy Giãn Tĩnh Mạch Sâu',
+          text: 'Từng đi khám và điều trị ở nhiều bệnh viện lớn nhưng đôi chân tôi vẫn thường xuyên đau nhức, co cứng và căng tức như muốn nổ tung, đi lại hay ngồi xe máy đều rất khổ sở. Nhờ người quen giới thiệu và kiên trì sử dụng bài thuốc thảo dược Đông y, tình trạng căng tức và đau buốt đã thuyên giảm rõ rệt, chân nhẹ nhõm và đi lại dễ dàng hơn rất nhiều. Đặc biệt, thuốc rất dễ uống và luôn được phòng khám tận tình theo dõi, tư vấn trong suốt quá trình điều trị.'
+        },
+        {
           videoId: 'YW_2BND4bAQ',
           name: 'Chia sẻ hành trình vượt qua suy giãn tĩnh mạch sâu và huyết khối',
           label: 'Suy Giãn Tĩnh Mạch',
