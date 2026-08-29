@@ -11,6 +11,9 @@
 /index.html
   Cache-Control: no-store, max-age=0, must-revalidate
 
+/js/*
+  Cache-Control: public, max-age=0, must-revalidate
+
 https://phong-chan-tri-yhct-pham-ba-tuan.pages.dev/*
   X-Robots-Tag: noindex
 

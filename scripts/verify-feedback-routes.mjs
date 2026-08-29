@@ -10,7 +10,7 @@ const routes = [
 for (const [label, route] of routes) {
   const response = await fetch(`${baseUrl}${route}`, { cache: 'no-store' });
   const html = await response.text();
-  if (!response.ok || !html.includes('main.js?v=20260829-1')) {
+  if (!response.ok || !html.includes('main.js?v=20260829-2')) {
     throw new Error(`${label}: không tải được bản mới tại ${route}`);
   }
 
@@ -38,7 +38,7 @@ if (cardCount !== 18 || /patient-story-detail-link[^>]+href="\/bai-viet\//.test(
 }
 console.log(`OK trang tổng hợp: ${cardCount} chia sẻ người bệnh dùng đường dẫn mới.`);
 
-const categoryScript = await (await fetch(`${baseUrl}/js/feedback-category.js?v=20260829-1`, {
+const categoryScript = await (await fetch(`${baseUrl}/js/feedback-category.js?v=20260829-2`, {
   cache: 'no-store'
 })).text();
 if (!categoryScript.includes('/chia-se-nguoi-benh/suy-gian-tinh-mach/') || !categoryScript.includes("videoId: 'Nw2WBJ7wLgw'")) {
