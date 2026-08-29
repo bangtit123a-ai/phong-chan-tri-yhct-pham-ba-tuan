@@ -1,6 +1,6 @@
 # Phòng Chẩn trị Y học cổ truyền Phạm Bá Tuân
 
-Website tĩnh giới thiệu Phòng Chẩn trị YHCT Phạm Bá Tuân, bốn nhóm chuyên khoa, đội ngũ, cẩm nang sức khỏe, phản hồi người bệnh và biểu mẫu đăng ký lịch khám.
+Website tĩnh giới thiệu Phòng Chẩn trị YHCT Phạm Bá Tuân, bốn nhóm chuyên khoa, đội ngũ, cẩm nang sức khỏe, chia sẻ người bệnh và biểu mẫu đăng ký lịch khám.
 
 ## Cấu trúc chính
 
@@ -9,7 +9,7 @@ Website tĩnh giới thiệu Phòng Chẩn trị YHCT Phạm Bá Tuân, bốn nh
 - `pages/chuyen-khoa-*.html`: bốn trang chuyên khoa độc lập.
 - `pages/tin-tuc.html`, `pages/cam-nang.html`: trang tổng hợp nội dung.
 - `pages/bai-viet-*.html`: trang tĩnh riêng cho từng bài viết.
-- `pages/phan-hoi*.html`: phản hồi được phân loại theo nhóm bệnh.
+- `pages/phan-hoi*.html`: chia sẻ người bệnh được phân loại theo nhóm bệnh.
 - `pages/chinh-sach-bao-mat.html`, `pages/dieu-khoan-su-dung.html`, `pages/quy-dinh-tham-kham.html`: thông tin pháp lý và quyền riêng tư của website.
 - `js/consent-mode.js`: thiết lập Consent Mode v2 đồng bộ trước GTM và khôi phục lựa chọn đã lưu.
 - `js/main.js`: giao diện dùng chung, bộ lọc, biểu mẫu, đo lường sự kiện và bộ đếm lượt đọc.
@@ -23,7 +23,7 @@ Website tĩnh giới thiệu Phòng Chẩn trị YHCT Phạm Bá Tuân, bốn nh
 
 - Nội dung sức khỏe chỉ mang tính tham khảo, không thay thế thăm khám, chẩn đoán hoặc chỉ định của người hành nghề có thẩm quyền.
 - Không công bố cam kết khỏi bệnh, thời gian hiệu quả cố định hoặc kết quả áp dụng cho mọi người.
-- Phản hồi người bệnh phải được phân loại đúng nhóm và kèm lưu ý kết quả có thể khác nhau.
+- Chia sẻ người bệnh phải được phân loại đúng nhóm và kèm lưu ý kết quả có thể khác nhau.
 - Không đưa giao diện xuất bản bài viết hoặc quản trị nội dung ra website công khai.
 - Không gửi họ tên, số điện thoại hay nội dung triệu chứng sang Google Tag Manager.
 - Chỉ đưa các trường nguồn truy cập đã cho phép (`utm_*`, `gclid`, `fbclid`) vào lớp dữ liệu đo lường sau khi giới hạn định dạng. Biểu mẫu đặt lịch và tuyển dụng gửi kèm dấu thời gian đồng ý, phiên bản chính sách và mã chống gửi trùng.

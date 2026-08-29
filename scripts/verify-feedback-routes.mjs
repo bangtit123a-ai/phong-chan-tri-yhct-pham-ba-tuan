@@ -1,16 +1,16 @@
 const baseUrl = process.argv[2] || 'https://dongyphambatuan.com';
 
 const routes = [
-  ['Cô Thu', '/phan-hoi/suy-gian-tinh-mach/co-thu-duy-tien-ha-nam-chia-se-tham-kham-suy-gian-tinh-mach/'],
-  ['Chị Yến', '/phan-hoi/hiem-muon/chi-yen-chia-se-nhung-kho-khan-trong-hanh-trinh-tim-con/'],
-  ['Hỗ trợ người bệnh u', '/phan-hoi/ho-tro-nguoi-benh-u/bac-pham-viet-thanh-chia-se-ho-tro-the-trang-sau-dieu-tri-k-phoi/'],
-  ['Phục hồi vận động', '/phan-hoi/phuc-hoi-van-dong/anh-phu-quynh-khanh-hoa-chia-se-phuc-hoi-van-dong-sau-tai-bien/']
+  ['Cô Thu', '/chia-se-nguoi-benh/suy-gian-tinh-mach/co-thu-duy-tien-ha-nam-chia-se-tham-kham-suy-gian-tinh-mach/'],
+  ['Chị Yến', '/chia-se-nguoi-benh/hiem-muon/chi-yen-chia-se-nhung-kho-khan-trong-hanh-trinh-tim-con/'],
+  ['Hỗ trợ người bệnh u', '/chia-se-nguoi-benh/ho-tro-nguoi-benh-u/bac-pham-viet-thanh-chia-se-ho-tro-the-trang-sau-dieu-tri-k-phoi/'],
+  ['Phục hồi vận động', '/chia-se-nguoi-benh/phuc-hoi-van-dong/anh-phu-quynh-khanh-hoa-chia-se-phuc-hoi-van-dong-sau-tai-bien/']
 ];
 
 for (const [label, route] of routes) {
   const response = await fetch(`${baseUrl}${route}`, { cache: 'no-store' });
   const html = await response.text();
-  if (!response.ok || !html.includes('main.js?v=20260826-6')) {
+  if (!response.ok || !html.includes('main.js?v=20260829-1')) {
     throw new Error(`${label}: không tải được bản mới tại ${route}`);
   }
 
@@ -31,17 +31,17 @@ if (oldResponse.url !== newCoThuUrl) {
 }
 console.log(`OK chuyển hướng URL cũ: ${oldResponse.url}`);
 
-const overviewHtml = await (await fetch(`${baseUrl}/pages/phan-hoi`, { cache: 'no-store' })).text();
+const overviewHtml = await (await fetch(`${baseUrl}/chia-se-nguoi-benh`, { cache: 'no-store' })).text();
 const cardCount = (overviewHtml.match(/patient-story-detail-link/g) || []).length;
-if (cardCount !== 14 || /patient-story-detail-link[^>]+href="\/bai-viet\//.test(overviewHtml)) {
-  throw new Error(`Trang tổng hợp chưa đúng: tìm thấy ${cardCount} liên kết phản hồi.`);
+if (cardCount !== 18 || /patient-story-detail-link[^>]+href="\/bai-viet\//.test(overviewHtml)) {
+  throw new Error(`Trang tổng hợp chưa đúng: tìm thấy ${cardCount} liên kết chia sẻ người bệnh.`);
 }
-console.log(`OK trang tổng hợp: ${cardCount} phản hồi dùng đường dẫn mới.`);
+console.log(`OK trang tổng hợp: ${cardCount} chia sẻ người bệnh dùng đường dẫn mới.`);
 
-const categoryScript = await (await fetch(`${baseUrl}/js/feedback-category.js?v=20260826-3`, {
+const categoryScript = await (await fetch(`${baseUrl}/js/feedback-category.js?v=20260829-1`, {
   cache: 'no-store'
 })).text();
-if (!categoryScript.includes('/phan-hoi/suy-gian-tinh-mach/') || !categoryScript.includes("videoId: 'Nw2WBJ7wLgw'")) {
-  throw new Error('Trang nhóm phản hồi chưa nhận mã JavaScript mới.');
+if (!categoryScript.includes('/chia-se-nguoi-benh/suy-gian-tinh-mach/') || !categoryScript.includes("videoId: 'Nw2WBJ7wLgw'")) {
+  throw new Error('Trang nhóm chia sẻ người bệnh chưa nhận mã JavaScript mới.');
 }
-console.log('OK các trang nhóm phản hồi dùng đường dẫn mới.');
+console.log('OK các trang nhóm chia sẻ người bệnh dùng đường dẫn mới.');

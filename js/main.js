@@ -140,7 +140,7 @@ function syncSiteChrome() {
   if (pageName === 'doi-ngu-bac-si') return;
 
   const isArticlePage = normalizedPath.includes('/bai-viet/')
-    || /^\/phan-hoi\/[^/]+\/[^/]+$/.test(normalizedPath)
+    || /^\/chia-se-nguoi-benh\/[^/]+\/[^/]+$/.test(normalizedPath)
     || pageName === 'chi-tiet-tin-tuc';
   let activeSection = '';
 
@@ -161,7 +161,12 @@ function syncSiteChrome() {
     || pageName.startsWith('chuyen-khoa-')
   ) activeSection = 'services';
   else if (pageName === 'cam-nang') activeSection = 'news';
-  else if (pageName === 'phan-hoi' || pageName.startsWith('phan-hoi-')) activeSection = 'feedback';
+  else if (
+    normalizedPath === '/chia-se-nguoi-benh'
+    || normalizedPath.startsWith('/chia-se-nguoi-benh/')
+    || pageName === 'phan-hoi'
+    || pageName.startsWith('phan-hoi-')
+  ) activeSection = 'feedback';
   else if (pageName === 'tin-tuc') activeSection = 'news';
   else if (pageName === 'lien-he') activeSection = 'contact';
   else if (pageName === 'tuyen-dung') activeSection = 'recruitment';
@@ -172,7 +177,7 @@ function syncSiteChrome() {
 
   const isAboutOverview = normalizedPath === '/gioi-thieu' || pageName === 'gioi-thieu';
   const isServicesOverview = normalizedPath === '/chuyen-khoa' || pageName === 'chuyen-khoa' || pageName === 'dich-vu';
-  const isFeedbackOverview = pageName === 'phan-hoi';
+  const isFeedbackOverview = normalizedPath === '/chia-se-nguoi-benh' || pageName === 'phan-hoi';
   const activeAttributes = section => {
     if (activeSection !== section) return '';
     if (section === 'about' && !isAboutOverview) return ' active';
@@ -187,10 +192,10 @@ function syncSiteChrome() {
   );
   const feedbackChildAttributes = childPage => {
     const detailPrefixes = {
-      'phan-hoi-suy-gian-tinh-mach': '/phan-hoi/suy-gian-tinh-mach/',
-      'phan-hoi-hiem-muon': '/phan-hoi/hiem-muon/',
-      'phan-hoi-xuong-khop': '/phan-hoi/co-xuong-khop/',
-      'phan-hoi-benh-u': '/phan-hoi/ho-tro-nguoi-benh-u/'
+      'phan-hoi-suy-gian-tinh-mach': '/chia-se-nguoi-benh/suy-gian-tinh-mach/',
+      'phan-hoi-hiem-muon': '/chia-se-nguoi-benh/hiem-muon/',
+      'phan-hoi-xuong-khop': '/chia-se-nguoi-benh/co-xuong-khop/',
+      'phan-hoi-benh-u': '/chia-se-nguoi-benh/ho-tro-nguoi-benh-u/'
     };
     return pageName === childPage || normalizedPath.startsWith(detailPrefixes[childPage] || '__none__')
       ? ' active" aria-current="page'
@@ -260,12 +265,12 @@ function syncSiteChrome() {
             </div>
           </div>
           <div class="nav-item">
-            <a href="/phan-hoi" class="nav-link${activeAttributes('feedback')}" id="articleFeedbackNav">Phản Hồi Người Bệnh <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></a>
+            <a href="/chia-se-nguoi-benh" class="nav-link${activeAttributes('feedback')}" id="articleFeedbackNav">Chia Sẻ Người Bệnh <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></a>
             <div class="dropdown-menu">
-              <a href="/pages/phan-hoi-suy-gian-tinh-mach.html" class="dropdown-link${feedbackChildAttributes('phan-hoi-suy-gian-tinh-mach')}"><i class="fa-solid fa-heart-pulse" aria-hidden="true"></i> Suy Giãn Tĩnh Mạch</a>
-              <a href="/pages/phan-hoi-hiem-muon.html" class="dropdown-link${feedbackChildAttributes('phan-hoi-hiem-muon')}"><i class="fa-solid fa-baby" aria-hidden="true"></i> Hiếm Muộn Nữ Giới</a>
-              <a href="/pages/phan-hoi-xuong-khop.html" class="dropdown-link${feedbackChildAttributes('phan-hoi-xuong-khop')}"><i class="fa-solid fa-bone" aria-hidden="true"></i> Cơ Xương Khớp</a>
-              <a href="/pages/phan-hoi-benh-u.html" class="dropdown-link${feedbackChildAttributes('phan-hoi-benh-u')}"><i class="fa-solid fa-shield-virus" aria-hidden="true"></i> Hỗ Trợ Người Bệnh U</a>
+              <a href="/chia-se-nguoi-benh/suy-gian-tinh-mach" class="dropdown-link${feedbackChildAttributes('phan-hoi-suy-gian-tinh-mach')}"><i class="fa-solid fa-heart-pulse" aria-hidden="true"></i> Suy Giãn Tĩnh Mạch</a>
+              <a href="/chia-se-nguoi-benh/hiem-muon" class="dropdown-link${feedbackChildAttributes('phan-hoi-hiem-muon')}"><i class="fa-solid fa-baby" aria-hidden="true"></i> Hiếm Muộn Nữ Giới</a>
+              <a href="/chia-se-nguoi-benh/co-xuong-khop" class="dropdown-link${feedbackChildAttributes('phan-hoi-xuong-khop')}"><i class="fa-solid fa-bone" aria-hidden="true"></i> Cơ Xương Khớp</a>
+              <a href="/chia-se-nguoi-benh/ho-tro-nguoi-benh-u" class="dropdown-link${feedbackChildAttributes('phan-hoi-benh-u')}"><i class="fa-solid fa-shield-virus" aria-hidden="true"></i> Hỗ Trợ Người Bệnh U</a>
             </div>
           </div>
           <div class="nav-item">
@@ -324,7 +329,7 @@ function syncSiteChrome() {
               <a href="/#bang-gia"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i> Bảng Giá Dịch Vụ Niêm Yết</a>
               <a href="/gioi-thieu/nguon-duoc-lieu"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i> Nguồn Dược Liệu YHCT</a>
               <a href="/pages/tin-tuc.html"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i> Tin Tức</a>
-              <a href="/phan-hoi"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i> Phản Hồi Người Bệnh</a>
+              <a href="/chia-se-nguoi-benh"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i> Chia Sẻ Người Bệnh</a>
               <a href="/pages/tuyen-dung.html"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i> Tuyển Dụng</a>
             </div>
           </div>
@@ -579,23 +584,23 @@ function initConsentGatedEmbeds() {
 function initFeedbackMenu() {
   document.querySelectorAll('.nav-menu .nav-link').forEach(link => {
     const href = link.getAttribute('href') || '';
-    if (!href.split(/[?#]/)[0].endsWith('phan-hoi.html')) return;
+    const cleanHref = href.split(/[?#]/)[0].replace(/\/+$/, '');
+    if (cleanHref !== '/chia-se-nguoi-benh' && !cleanHref.endsWith('phan-hoi.html')) return;
 
     const navItem = link.closest('.nav-item');
     if (!navItem || navItem.querySelector('.dropdown-menu')) return;
 
-    const baseHref = href.split(/[?#]/)[0];
-    const baseDirectory = baseHref.includes('/') ? baseHref.slice(0, baseHref.lastIndexOf('/') + 1) : '';
+    const baseHref = '/chia-se-nguoi-benh';
     const activeClass = link.classList.contains('active') ? ' active' : '';
     navItem.innerHTML = `
       <a href="${baseHref}" class="nav-link${activeClass}">
-        Phản Hồi Người Bệnh <i class="fa-solid fa-chevron-down"></i>
+        Chia Sẻ Người Bệnh <i class="fa-solid fa-chevron-down"></i>
       </a>
       <div class="dropdown-menu">
-        <a href="${baseDirectory}phan-hoi-suy-gian-tinh-mach.html" class="dropdown-link"><i class="fa-solid fa-heart-pulse"></i> Suy Giãn Tĩnh Mạch</a>
-        <a href="${baseDirectory}phan-hoi-hiem-muon.html" class="dropdown-link"><i class="fa-solid fa-baby"></i> Hiếm Muộn Nữ Giới</a>
-        <a href="${baseDirectory}phan-hoi-xuong-khop.html" class="dropdown-link"><i class="fa-solid fa-bone"></i> Cơ Xương Khớp</a>
-        <a href="${baseDirectory}phan-hoi-benh-u.html" class="dropdown-link"><i class="fa-solid fa-shield-virus"></i> Hỗ Trợ Người Bệnh U</a>
+        <a href="/chia-se-nguoi-benh/suy-gian-tinh-mach" class="dropdown-link"><i class="fa-solid fa-heart-pulse"></i> Suy Giãn Tĩnh Mạch</a>
+        <a href="/chia-se-nguoi-benh/hiem-muon" class="dropdown-link"><i class="fa-solid fa-baby"></i> Hiếm Muộn Nữ Giới</a>
+        <a href="/chia-se-nguoi-benh/co-xuong-khop" class="dropdown-link"><i class="fa-solid fa-bone"></i> Cơ Xương Khớp</a>
+        <a href="/chia-se-nguoi-benh/ho-tro-nguoi-benh-u" class="dropdown-link"><i class="fa-solid fa-shield-virus"></i> Hỗ Trợ Người Bệnh U</a>
       </div>`;
   });
 }
@@ -642,7 +647,7 @@ function initFloatingActions() {
  */
 function initClickableNewsCards() {
   const cardSelector = '.news-card, .service-card, .patient-story-card';
-  const detailLinkSelector = 'a[href*="chi-tiet-tin-tuc.html"], a[href*="/bai-viet/"], a[href*="/phan-hoi/"], a.service-link[href], a[href*="dich-vu.html#"], a.patient-story-detail-link[href]';
+  const detailLinkSelector = 'a[href*="chi-tiet-tin-tuc.html"], a[href*="/bai-viet/"], a[href*="/chia-se-nguoi-benh/"], a.service-link[href], a[href*="dich-vu.html#"], a.patient-story-detail-link[href]';
   const interactiveSelector = 'a, button, input, select, textarea, label';
 
   const decorateCards = (root = document) => {
@@ -703,7 +708,7 @@ function initPatientStoryPagination() {
 
     const pagination = document.createElement('nav');
     pagination.className = 'patient-pagination';
-    pagination.setAttribute('aria-label', 'Phân trang phản hồi người bệnh');
+    pagination.setAttribute('aria-label', 'Phân trang chia sẻ người bệnh');
     grid.insertAdjacentElement('afterend', pagination);
 
     const updateUrl = page => {
@@ -841,7 +846,7 @@ function initVideoTestimonialPagination() {
 
     const pagination = document.createElement('nav');
     pagination.className = 'patient-pagination video-pagination';
-    pagination.setAttribute('aria-label', 'Phân trang video phản hồi người bệnh');
+    pagination.setAttribute('aria-label', 'Phân trang video chia sẻ người bệnh');
     grid.insertAdjacentElement('afterend', pagination);
 
     const updateUrl = page => {
@@ -3026,7 +3031,7 @@ const DEFAULT_NEWS_ARTICLES = [
     id: 'phan-hoi-chu-hoan-suy-gian-tinh-mach',
     slug: 'chu-hoan-chia-se-cam-nhan-ve-suy-gian-tinh-mach',
     title: 'Chú Hoan Chia Sẻ Cảm Nhận Về Suy Giãn Tĩnh Mạch',
-    category: 'Câu Chuyện Bệnh Nhân',
+    category: 'Chia Sẻ Người Bệnh',
     categorySlug: 'cau-chuyen-benh-nhan',
     feedbackCategory: 'suy-gian-tinh-mach',
     image: '/images/video-thumbnails/naRVJMEhY3k.jpg',
@@ -3041,7 +3046,7 @@ Nội dung phản ánh trải nghiệm của một người bệnh cụ thể. T
     id: 'phan-hoi-co-thuy-suy-gian-tinh-mach',
     slug: 'co-thuy-chia-se-cam-nhan-ve-tinh-trang-suy-gian-tinh-mach',
     title: 'Cô Thúy Chia Sẻ Cảm Nhận Về Tình Trạng Suy Giãn Tĩnh Mạch',
-    category: 'Câu Chuyện Bệnh Nhân',
+    category: 'Chia Sẻ Người Bệnh',
     categorySlug: 'cau-chuyen-benh-nhan',
     feedbackCategory: 'suy-gian-tinh-mach',
     image: 'https://i.ytimg.com/vi/c_HhJYVMUfY/hqdefault.jpg',
@@ -3056,7 +3061,7 @@ Nội dung phản ánh trải nghiệm cá nhân do người bệnh trực tiế
     id: 'phan-hoi-co-hoi-suy-gian-tinh-mach',
     slug: 'co-hoi-chia-se-cam-nhan-sau-qua-trinh-dieu-tri-suy-gian-tinh-mach',
     title: 'Cô Hợi Chia Sẻ Cảm Nhận Sau Quá Trình Điều Trị Suy Giãn Tĩnh Mạch',
-    category: 'Câu Chuyện Bệnh Nhân',
+    category: 'Chia Sẻ Người Bệnh',
     categorySlug: 'cau-chuyen-benh-nhan',
     feedbackCategory: 'suy-gian-tinh-mach',
     image: '/images/video-thumbnails/vDJ_64R8djI.jpg',
@@ -3071,7 +3076,7 @@ Cô kể lại cảm nhận cá nhân về tình trạng nặng chân và nhữn
     id: 'phan-hoi-co-thu-duy-tien-suy-gian-tinh-mach',
     slug: 'co-thu-duy-tien-ha-nam-chia-se-tham-kham-suy-gian-tinh-mach',
     title: 'Cô Thu (Duy Tiên, Hà Nam) Chia Sẻ Hành Trình Thăm Khám Suy Giãn Tĩnh Mạch',
-    category: 'Câu Chuyện Bệnh Nhân',
+    category: 'Chia Sẻ Người Bệnh',
     categorySlug: 'cau-chuyen-benh-nhan',
     feedbackCategory: 'suy-gian-tinh-mach',
     image: '/images/video-thumbnails/VrLosx950RU.jpg',
@@ -3086,7 +3091,7 @@ Video ghi lại trực tiếp cảm nhận của cô về quá trình được t
     id: 'phan-hoi-bac-khoi-suy-gian-tinh-mach',
     slug: 'bac-khoi-chia-se-trai-nghiem-thuc-te-suy-gian-tinh-mach',
     title: 'Bác Khôi Chia Sẻ Trải Nghiệm Thực Tế Khi Chăm Sóc Suy Giãn Tĩnh Mạch',
-    category: 'Câu Chuyện Bệnh Nhân',
+    category: 'Chia Sẻ Người Bệnh',
     categorySlug: 'cau-chuyen-benh-nhan',
     feedbackCategory: 'suy-gian-tinh-mach',
     image: '/images/video-thumbnails/PBk4HmkHk8Y.jpg',
@@ -3101,7 +3106,7 @@ Nội dung phản ánh cảm nhận cá nhân do người bệnh tự thuật. T
     id: 'phan-hoi-bac-phan-ha-nam-suy-gian-tinh-mach-sau',
     slug: 'bac-phan-ha-nam-chia-se-suy-gian-tinh-mach-sau',
     title: 'Bác Phấn (67 Tuổi, Hà Nam) Chia Sẻ Về Suy Giãn Tĩnh Mạch Sâu',
-    category: 'Câu Chuyện Bệnh Nhân',
+    category: 'Chia Sẻ Người Bệnh',
     categorySlug: 'cau-chuyen-benh-nhan',
     feedbackCategory: 'suy-gian-tinh-mach',
     image: '/images/video-thumbnails/oMpv6Oz0GbM.jpg',
@@ -3116,7 +3121,7 @@ Trong video, bác chia sẻ quá trình tìm hiểu, thăm khám và theo dõi s
     id: 'phan-hoi-do-thi-hoa-gia-lai-suy-gian-tinh-mach',
     slug: 'chi-do-thi-hoa-gia-lai-chia-se-suy-gian-tinh-mach',
     title: 'Chị Đỗ Thị Hòa (51 Tuổi, Gia Lai) Chia Sẻ Về Suy Giãn Tĩnh Mạch',
-    category: 'Câu Chuyện Bệnh Nhân',
+    category: 'Chia Sẻ Người Bệnh',
     categorySlug: 'cau-chuyen-benh-nhan',
     feedbackCategory: 'suy-gian-tinh-mach',
     image: '/images/logo-pham-ba-tuan.png',
@@ -3130,7 +3135,7 @@ Theo lời chị, sau quá trình thăm khám và chăm sóc tại Phòng Chẩn
     id: 'phan-hoi-pham-viet-thanh-ho-tro-the-trang',
     slug: 'bac-pham-viet-thanh-chia-se-ho-tro-the-trang-sau-dieu-tri-k-phoi',
     title: 'Bác Phạm Viết Thành Chia Sẻ Quá Trình Hỗ Trợ Thể Trạng Sau Điều Trị K Phổi',
-    category: 'Câu Chuyện Bệnh Nhân',
+    category: 'Chia Sẻ Người Bệnh',
     categorySlug: 'cau-chuyen-benh-nhan',
     feedbackCategory: 'ho-tro-nguoi-benh-u',
     image: '/images/video-thumbnails/ZAiXaWDun9Q.jpg',
@@ -3145,7 +3150,7 @@ Những thay đổi được nêu trong video là cảm nhận do người bện
     id: 'phan-hoi-chi-van-hanh-trinh-tim-con',
     slug: 'chi-van-chia-se-cam-nhan-va-hy-vong-tren-hanh-trinh-tim-con',
     title: 'Chị Vân Chia Sẻ Cảm Nhận Và Hy Vọng Trên Hành Trình Tìm Con',
-    category: 'Câu Chuyện Bệnh Nhân',
+    category: 'Chia Sẻ Người Bệnh',
     categorySlug: 'cau-chuyen-benh-nhan',
     feedbackCategory: 'hiem-muon',
     image: '/images/video-thumbnails/ovApYuw0-5Y.jpg',
@@ -3160,7 +3165,7 @@ Những thay đổi được nêu trong video là cảm nhận do người bện
     id: 'phan-hoi-hai-chi-em-thanh-hoa-hiem-muon',
     slug: 'hai-chi-em-thanh-hoa-chia-se-hanh-trinh-hiem-muon',
     title: 'Hai Chị Em Tại Thanh Hóa Chia Sẻ Hành Trình Hiếm Muộn',
-    category: 'Câu Chuyện Bệnh Nhân',
+    category: 'Chia Sẻ Người Bệnh',
     categorySlug: 'cau-chuyen-benh-nhan',
     feedbackCategory: 'hiem-muon',
     image: '/images/video-thumbnails/xk1sB-nDe2I.jpg',
@@ -3175,7 +3180,7 @@ Video ghi lại hành trình thăm khám, chăm sóc sức khỏe và niềm vui
     id: 'phan-hoi-chi-yen-hanh-trinh-tim-con',
     slug: 'chi-yen-chia-se-nhung-kho-khan-trong-hanh-trinh-tim-con',
     title: 'Chị Yến Chia Sẻ Những Khó Khăn Trong Hành Trình Tìm Con',
-    category: 'Câu Chuyện Bệnh Nhân',
+    category: 'Chia Sẻ Người Bệnh',
     categorySlug: 'cau-chuyen-benh-nhan',
     feedbackCategory: 'hiem-muon',
     image: '/images/video-thumbnails/Nw2WBJ7wLgw.jpg',
@@ -3190,7 +3195,7 @@ Video ghi lại hành trình thăm khám, chăm sóc sức khỏe và niềm vui
     id: 'phan-hoi-chi-hoa-thai-nguyen-hiem-muon',
     slug: 'chi-hoa-thai-nguyen-chia-se-hanh-trinh-sau-4-nam-hiem-muon',
     title: 'Chị Hoa (Thái Nguyên) Chia Sẻ Hành Trình Sau 4 Năm Hiếm Muộn',
-    category: 'Câu Chuyện Bệnh Nhân',
+    category: 'Chia Sẻ Người Bệnh',
     categorySlug: 'cau-chuyen-benh-nhan',
     feedbackCategory: 'hiem-muon',
     image: '/images/video-thumbnails/a-jSbPSmweQ.jpg',
@@ -3205,7 +3210,7 @@ Video ghi lại hành trình thăm khám, chăm sóc sức khỏe và niềm vui
     id: 'phan-hoi-anh-phu-quynh-khanh-hoa-phuc-hoi-van-dong',
     slug: 'anh-phu-quynh-khanh-hoa-chia-se-phuc-hoi-van-dong-sau-tai-bien',
     title: 'Anh Phú Quỳnh (Khánh Hòa) Chia Sẻ Quá Trình Phục Hồi Vận Động Sau Tai Biến',
-    category: 'Câu Chuyện Bệnh Nhân',
+    category: 'Chia Sẻ Người Bệnh',
     categorySlug: 'cau-chuyen-benh-nhan',
     feedbackCategory: 'phuc-hoi-van-dong',
     image: '/images/logo-pham-ba-tuan.png',
@@ -3218,7 +3223,7 @@ Theo lời anh, trong quá trình chăm sóc kết hợp tập luyện phục h�
   {
     id: 'phan-hoi-vi-manh-dung-suy-gian-tinh-mach-sau',
     title: 'Bác Vi Mạnh Dũng (Bắc Giang) Chia Sẻ Hành Trình Vượt Qua Suy Giãn Tĩnh Mạch Sâu & Huyết Khối',
-    category: 'Câu Chuyện Bệnh Nhân',
+    category: 'Chia Sẻ Người Bệnh',
     categorySlug: 'cau-chuyen-benh-nhan',
     feedbackCategory: 'suy-gian-tinh-mach',
     image: '/images/video-thumbnails/YW_2BND4bAQ.jpg',
@@ -3232,7 +3237,7 @@ Video ghi lại cảm nhận trực tiếp của người bệnh về quá trìn
   {
     id: 'phan-hoi-pham-thi-uyen-suy-gian-tinh-mach',
     title: 'Cô Phạm Thị Uyên (Thái Bình) Chia Sẻ Hành Trình Cải Thiện Suy Giãn Tĩnh Mạch',
-    category: 'Câu Chuyện Bệnh Nhân',
+    category: 'Chia Sẻ Người Bệnh',
     categorySlug: 'cau-chuyen-benh-nhan',
     feedbackCategory: 'suy-gian-tinh-mach',
     image: '/images/video-thumbnails/Nep0B4HqH8o.jpg',
@@ -3250,7 +3255,7 @@ Phòng Chẩn trị Y học Cổ truyền Phạm Bá Tuân khuyến nghị ngư�
   {
     id: 'phan-hoi-pham-thi-lieu-suy-gian-tinh-mach',
     title: 'Cô Phạm Thị Liễu (Hải Phòng) Chia Sẻ Trải Nghiệm Với Cao Tuần Mạch Linh',
-    category: 'Câu Chuyện Bệnh Nhân',
+    category: 'Chia Sẻ Người Bệnh',
     categorySlug: 'cau-chuyen-benh-nhan',
     feedbackCategory: 'suy-gian-tinh-mach',
     image: '/images/video-thumbnails/zEXE40EyIUQ.jpg',
@@ -3266,7 +3271,7 @@ Cô Liễu kể lại quá trình tìm hiểu và sử dụng Cao Tuần Mạch 
   {
     id: 'phan-hoi-thich-dam-sen-suy-gian-tinh-mach',
     title: 'Thầy Thích Đàm Sen (Chùa Thiên Phúc, Thái Bình) Chia Sẻ Về Suy Giãn Tĩnh Mạch',
-    category: 'Câu Chuyện Bệnh Nhân',
+    category: 'Chia Sẻ Người Bệnh',
     categorySlug: 'cau-chuyen-benh-nhan',
     feedbackCategory: 'suy-gian-tinh-mach',
     image: '/images/video-thumbnails/JCM9sD2S6gk.jpg',
@@ -3282,7 +3287,7 @@ Nội dung video là cảm nhận thực tế của người sử dụng, đư�
   {
     id: 'phan-hoi-nsnd-lan-huong-cao-tuan-mach-linh',
     title: 'NSND Lan Hương Chia Sẻ Lý Do Lựa Chọn Cao Tuần Mạch Linh',
-    category: 'Câu Chuyện Bệnh Nhân',
+    category: 'Chia Sẻ Người Bệnh',
     categorySlug: 'cau-chuyen-benh-nhan',
     feedbackCategory: 'suy-gian-tinh-mach',
     image: '/images/video-thumbnails/EFlUTz0b1y0.jpg',
@@ -3603,7 +3608,7 @@ function initNewsSystem() {
   };
   const articleSlug = article => String(article.slug || toArticleSlug(article.title));
   const articleUrl = article => isPatientStory(article)
-    ? `/phan-hoi/${article.feedbackCategory || 'khac'}/${articleSlug(article)}/`
+    ? `/chia-se-nguoi-benh/${article.feedbackCategory || 'khac'}/${articleSlug(article)}/`
     : `/bai-viet/${articleSlug(article)}/`;
   const articleYoutubeId = article => {
     const value = String(article.youtubeUrl || '').trim();
@@ -3614,7 +3619,7 @@ function initNewsSystem() {
     const videoId = articleYoutubeId(article);
     if (!videoId) return '';
     return `
-      <section class="article-feedback-video" aria-label="Video phản hồi của người bệnh">
+      <section class="article-feedback-video" aria-label="Video chia sẻ người bệnh">
         <div class="video-embed-wrapper">
           <iframe data-external-src="https://www.youtube-nocookie.com/embed/${videoId}" title="Video: ${article.title}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
         </div>
@@ -3661,12 +3666,9 @@ function initNewsSystem() {
   const isPatientStory = article => {
     const category = (article.category || '').toLowerCase();
     const categorySlug = (article.categorySlug || '').toLowerCase();
-    return category === 'câu chuyện bệnh nhân'
-      || category === 'phản hồi người bệnh'
+    return category === 'chia sẻ người bệnh'
       || category.includes('bệnh nhân')
       || category.includes('người bệnh')
-      || categorySlug === 'cau-chuyen-benh-nhan'
-      || categorySlug === 'phan-hoi-nguoi-benh'
       || categorySlug.includes('benh-nhan')
       || categorySlug.includes('nguoi-benh');
   };
@@ -3744,7 +3746,7 @@ function initNewsSystem() {
         .forEach(addArticle);
     }
 
-    // Nếu vẫn chưa đủ, bổ sung bài trong cùng khu vực Tin tức hoặc Phản hồi.
+    // Nếu vẫn chưa đủ, bổ sung bài trong cùng khu vực Tin tức hoặc Chia sẻ người bệnh.
     if (relatedArticles.length < relatedArticleLimit) {
       allArticles
         .filter(candidate => getArticleSection(candidate) === currentSection)
@@ -3857,7 +3859,7 @@ function initNewsSystem() {
           <img src="${resolveArticleAsset(article.image)}" alt="${article.title}">
         </div>
         <div class="news-body">
-          <span class="news-cat">Phản Hồi Người Bệnh</span>
+          <span class="news-cat">Chia Sẻ Người Bệnh</span>
           <h4><a href="${articleUrl(article)}">${article.title}</a></h4>
           <p>${article.summary}</p>
           <div class="news-card-actions">
@@ -3921,7 +3923,7 @@ function initNewsSystem() {
 
     const queryArticleId = new URLSearchParams(window.location.search).get('id');
     const staticArticleId = container.dataset.articleId;
-    const pathMatch = window.location.pathname.match(/\/(?:bai-viet|phan-hoi\/[^/]+)\/([^/]+)\/?$/);
+    const pathMatch = window.location.pathname.match(/\/(?:bai-viet|chia-se-nguoi-benh\/[^/]+)\/([^/]+)\/?$/);
     const requestedArticleKey = queryArticleId || (pathMatch ? decodeURIComponent(pathMatch[1]) : null) || staticArticleId;
     const article = allArticles.find(item => item.id === requestedArticleKey || articleSlug(item) === requestedArticleKey);
 
@@ -3981,7 +3983,7 @@ function initNewsSystem() {
       };
       const destinations = {
         guide: newsDestination,
-        feedback: { href: '/phan-hoi', label: 'Quay Lại Phản Hồi Người Bệnh' },
+        feedback: { href: '/chia-se-nguoi-benh', label: 'Quay Lại Chia Sẻ Người Bệnh' },
         news: newsDestination
       };
       const destination = destinations[articleSection];

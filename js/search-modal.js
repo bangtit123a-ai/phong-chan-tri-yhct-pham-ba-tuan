@@ -43,7 +43,7 @@
     { title: 'Lịch sử và tôn chỉ Y đức', type: 'Giới thiệu', link: '/gioi-thieu/lich-su-ton-chi', keywords: 'lich su ton chi y duc hành trình y đạo phạm bá tuân' },
     { title: 'Không gian và cơ sở vật chất', type: 'Giới thiệu', link: '/gioi-thieu/co-so-vat-chat', keywords: 'khong gian co so vat chat phòng khám sảnh chờ thăm khám bắt mạch' },
     { title: 'Tin tức theo 4 nhóm bệnh', type: 'Tin tức', link: '/pages/tin-tuc.html', keywords: 'tin tuc cam nang bài viết sức khỏe phòng bệnh dưỡng sinh suy giãn tĩnh mạch hiếm muộn nữ cơ xương khớp hỗ trợ người bệnh u' },
-    { title: 'Phản hồi và câu chuyện người bệnh', type: 'Người bệnh', link: '/pages/phan-hoi.html', keywords: 'phan hoi bệnh nhân cảm nhận đánh giá câu chuyện phục hồi video' },
+    { title: 'Chia sẻ người bệnh', type: 'Người bệnh', link: '/chia-se-nguoi-benh', keywords: 'phan hoi bệnh nhân cảm nhận đánh giá câu chuyện phục hồi video' },
     { title: 'Liên hệ và chỉ đường đến phòng khám', type: 'Liên hệ', link: '/pages/lien-he.html', keywords: 'lien he địa chỉ cơ sở bản đồ google maps hotline số điện thoại hưng yên tân thuận hà nội định công manor central park' },
     { title: 'Tuyển dụng y sĩ, bác sĩ Y học cổ truyền', type: 'Tuyển dụng', link: '/pages/tuyen-dung.html', keywords: 'tuyen dung việc làm ứng tuyển y si bac si yhct nhân sự' },
     { title: 'Đặt lịch khám', type: 'Đăng ký khám', link: '/index.html', keywords: 'dat lich đăng ký khám hẹn khám tư vấn hotline' }
@@ -61,7 +61,7 @@
     { url: '/chuyen-khoa/co-xuong-khop', name: 'Cơ xương khớp' },
     { url: '/chuyen-khoa/ho-tro-nguoi-benh-u', name: 'Hỗ trợ người bệnh U' },
     { url: '/gioi-thieu/nguon-duoc-lieu', name: 'Dược liệu' },
-    { url: '/pages/phan-hoi.html', name: 'Phản hồi người bệnh' },
+    { url: '/chia-se-nguoi-benh', name: 'Chia sẻ người bệnh' },
     { url: '/pages/tin-tuc.html', name: 'Tin tức' },
     { url: '/pages/chi-tiet-tin-tuc.html', name: 'Bài viết' },
     { url: '/pages/lien-he.html', name: 'Liên hệ' },

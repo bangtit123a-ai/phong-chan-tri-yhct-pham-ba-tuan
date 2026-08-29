@@ -82,7 +82,7 @@ const articleVideoHtml = article => {
   const videoId = articleYoutubeId(article);
   if (!videoId) return '';
   return `
-          <section class="article-feedback-video" aria-label="Video phản hồi của người bệnh">
+          <section class="article-feedback-video" aria-label="Video chia sẻ người bệnh">
             <div class="video-embed-wrapper">
               <iframe data-external-src="https://www.youtube-nocookie.com/embed/${videoId}" title="Video: ${escapeHtml(article.title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
             </div>
@@ -102,12 +102,9 @@ const plainContentHtml = article => String(article.content || '')
 const isPatientStory = article => {
   const category = String(article.category || '').toLowerCase();
   const categorySlug = String(article.categorySlug || '').toLowerCase();
-  return category === 'câu chuyện bệnh nhân'
-    || category === 'phản hồi người bệnh'
+  return category === 'chia sẻ người bệnh'
     || category.includes('bệnh nhân')
     || category.includes('người bệnh')
-    || categorySlug === 'cau-chuyen-benh-nhan'
-    || categorySlug === 'phan-hoi-nguoi-benh'
     || categorySlug.includes('benh-nhan')
     || categorySlug.includes('nguoi-benh');
 };
@@ -140,7 +137,7 @@ const articleSection = article => {
 };
 
 const articlePath = article => isPatientStory(article)
-  ? `/phan-hoi/${article.feedbackCategory || 'khac'}/${articleSlug(article)}/`
+  ? `/chia-se-nguoi-benh/${article.feedbackCategory || 'khac'}/${articleSlug(article)}/`
   : `/bai-viet/${articleSlug(article)}/`;
 
 const articleTopic = article => {
@@ -185,7 +182,7 @@ const relatedArticlesFor = currentArticle => {
 };
 
 const backDestination = article => articleSection(article) === 'feedback'
-  ? ['/pages/phan-hoi.html', 'Quay Lại Phản Hồi Người Bệnh']
+  ? ['/chia-se-nguoi-benh', 'Quay Lại Chia Sẻ Người Bệnh']
   : [`/pages/tin-tuc.html?nhom=${encodeURIComponent(articleTopic(article))}`, 'Quay Lại Tin Tức'];
 
 const relatedHtml = article => {
@@ -288,7 +285,7 @@ const renderArticlePage = article => {
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <link rel="stylesheet" href="/css/style.css?v=20260828-2">
+  <link rel="stylesheet" href="/css/style.css?v=20260829-2">
   <script type="application/ld+json">${structuredData}</script>
 </head>
 <body>
@@ -314,7 +311,7 @@ const renderArticlePage = article => {
   <footer class="site-footer"></footer>
 ${bookingModalHtml}
   <div class="toast-container" id="toastContainer"></div>
-  <script src="/js/search-modal.js?v=20260828-1"></script>
+  <script src="/js/search-modal.js?v=20260829-1"></script>
   <script src="/js/main.js?v=20260829-1"></script>
 </body>
 </html>
@@ -353,7 +350,10 @@ const routeLines = generatedArticles.flatMap(article => {
     `${canonicalPath} /pages/${generatedFilePrefix}${slug} 200`
   ];
   if (isPatientStory(article)) {
+    const legacyPath = `/phan-hoi/${article.feedbackCategory || 'khac'}/${slug}`;
     routes.push(
+      `${legacyPath} ${canonicalPath} 301`,
+      `${legacyPath}/ ${canonicalPath} 301`,
       `/bai-viet/${slug} ${canonicalPath} 301`,
       `/bai-viet/${slug}/ ${canonicalPath} 301`
     );

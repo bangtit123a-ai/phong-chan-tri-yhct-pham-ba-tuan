@@ -74,7 +74,7 @@ for (const file of htmlFiles) {
   check(!html.includes('https://img.youtube.com'), `${path}: contains a runtime YouTube thumbnail request.`);
   if (/pages[\\/]bai-viet-/.test(file) && html.includes('patient-feedback-disclaimer')) {
     check(!html.includes('class="article-hero-image"'), `${path}: feedback detail pages must show video/content without a separate hero image.`);
-    check(/<link\s+rel="canonical"\s+href="https:\/\/dongyphambatuan\.com\/phan-hoi\/[^/]+\/[^/]+\/">/i.test(html), `${path}: feedback canonical URL must live under /phan-hoi/<nhom-benh>/.`);
+    check(/<link\s+rel="canonical"\s+href="https:\/\/dongyphambatuan\.com\/chia-se-nguoi-benh\/[^/]+\/[^/]+\/">/i.test(html), `${path}: patient-story canonical URL must live under /chia-se-nguoi-benh/<nhom-benh>/.`);
     check(!/<link\s+rel="canonical"\s+href="https:\/\/dongyphambatuan\.com\/bai-viet\//i.test(html), `${path}: feedback canonical URL still uses /bai-viet/.`);
   }
 
@@ -221,8 +221,8 @@ check(
 );
 check(matches(feedbackOverview, /class=["']patient-story-detail-link["']/gi).length === 18, 'Every feedback overview card must link to its own detail page.');
 check(feedbackCategorySource.includes('patient-story-detail-link'), 'Feedback category cards must link to their detail pages.');
-const feedbackDetailLinks = matches(feedbackOverview, /class=["']patient-story-detail-link["'][^>]*href=["']\/phan-hoi\/([^/]+)\/([^/]+)\/["']/gi);
-check(feedbackDetailLinks.length === 18, 'Every feedback card URL must use /phan-hoi/<nhom-benh>/<slug>/.');
+const feedbackDetailLinks = matches(feedbackOverview, /class=["']patient-story-detail-link["'][^>]*href=["']\/chia-se-nguoi-benh\/([^/]+)\/([^/]+)\/["']/gi);
+check(feedbackDetailLinks.length === 18, 'Every patient-story card URL must use /chia-se-nguoi-benh/<nhom-benh>/<slug>/.');
 for (const [, category, slug] of feedbackDetailLinks) {
   check(['suy-gian-tinh-mach', 'hiem-muon', 'ho-tro-nguoi-benh-u', 'phuc-hoi-van-dong'].includes(category), `Unknown feedback URL category: ${category}.`);
   check(existsSync(join(pageDirectory, `bai-viet-${slug}.html`)), `Feedback detail page is missing for slug: ${slug}.`);
