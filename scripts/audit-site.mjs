@@ -198,8 +198,8 @@ check(
   'The newest infertility feedback video must appear first in its category.'
 );
 check(
-  feedbackOverview.indexOf('youtube-nocookie.com/embed/udN2m06jvTA') < feedbackOverview.indexOf('youtube-nocookie.com/embed/naRVJMEhY3k'),
-  'Bà Dung video must appear first on the feedback overview.'
+  feedbackOverview.match(/patient-story-compact-grid[\s\S]*?youtube-nocookie\.com\/embed\/([^"']+)/i)?.[1] === 'udN2m06jvTA',
+  'The newest video, Bà Dung, must be the first card on the feedback overview.'
 );
 check(
   feedbackCategorySource.indexOf("videoId: 'udN2m06jvTA'") < feedbackCategorySource.indexOf("videoId: 'naRVJMEhY3k'"),
