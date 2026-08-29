@@ -3028,6 +3028,21 @@ const DEFAULT_NEWS_ARTICLES = [
     isDefault: true
   },
   {
+    id: 'phan-hoi-ba-dung-suy-gian-tinh-mach',
+    slug: 'ba-dung-ke-lai-hanh-trinh-dieu-tri-suy-gian-tinh-mach',
+    title: 'Bà Dung Kể Lại Hành Trình Điều Trị Suy Giãn Tĩnh Mạch',
+    category: 'Chia Sẻ Người Bệnh',
+    categorySlug: 'cau-chuyen-benh-nhan',
+    feedbackCategory: 'suy-gian-tinh-mach',
+    image: 'https://i.ytimg.com/vi/udN2m06jvTA/hqdefault.jpg',
+    summary: 'Bà Dung kể lại hành trình thăm khám, điều trị và những thay đổi bản thân tự ghi nhận trong quá trình theo dõi tình trạng suy giãn tĩnh mạch.',
+    content: `Trong video, bà Dung kể lại hành trình thăm khám và điều trị tình trạng suy giãn tĩnh mạch, cùng những thay đổi mà bản thân tự ghi nhận trong quá trình theo dõi sức khỏe.
+
+Nội dung phản ánh trải nghiệm cá nhân của một người bệnh cụ thể. Tình trạng sức khỏe và mức độ thay đổi có thể khác nhau ở mỗi người; người có biểu hiện đau, nặng chân, phù, chuột rút hoặc nổi tĩnh mạch nên được thăm khám và tư vấn phù hợp.`,
+    youtubeUrl: 'https://youtu.be/udN2m06jvTA',
+    isDefault: true
+  },
+  {
     id: 'phan-hoi-chu-hoan-suy-gian-tinh-mach',
     slug: 'chu-hoan-chia-se-cam-nhan-ve-suy-gian-tinh-mach',
     title: 'Chú Hoan Chia Sẻ Cảm Nhận Về Suy Giãn Tĩnh Mạch',

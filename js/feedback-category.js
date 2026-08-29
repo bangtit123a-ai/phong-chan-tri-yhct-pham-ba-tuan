@@ -7,6 +7,14 @@
       badgeLabel: 'Suy Giãn Tĩnh Mạch',
       feedbacks: [
         {
+          videoId: 'udN2m06jvTA',
+          videoTitle: 'Bà Dung kể lại hành trình điều trị suy giãn tĩnh mạch',
+          name: 'Bà Dung',
+          label: 'Suy Giãn Tĩnh Mạch',
+          text: 'Bà Dung kể lại hành trình thăm khám, điều trị và những thay đổi bản thân tự ghi nhận trong quá trình theo dõi tình trạng suy giãn tĩnh mạch.',
+          detailUrl: '/chia-se-nguoi-benh/suy-gian-tinh-mach/ba-dung-ke-lai-hanh-trinh-dieu-tri-suy-gian-tinh-mach/'
+        },
+        {
           videoId: 'naRVJMEhY3k',
           videoTitle: 'Chú Hoan chia sẻ cảm nhận về suy giãn tĩnh mạch',
           name: 'Chú Hoan',

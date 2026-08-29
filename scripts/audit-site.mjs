@@ -42,7 +42,7 @@ function collectSchemaTypes(value, types = new Set()) {
   return types;
 }
 
-check(htmlFiles.length === 56, `Expected 56 source HTML files, found ${htmlFiles.length}.`);
+check(htmlFiles.length === 57, `Expected 57 source HTML files, found ${htmlFiles.length}.`);
 
 for (const file of htmlFiles) {
   const path = displayPath(file);
@@ -112,7 +112,7 @@ for (const file of htmlFiles) {
 check(mainVersions.size === 1, `HTML files use inconsistent main.js versions: ${[...mainVersions].join(', ') || 'none'}.`);
 check(styleVersions.size === 1, `HTML files use inconsistent style.css versions: ${[...styleVersions].join(', ') || 'none'}.`);
 check(consentVersions.size === 1, `HTML files use inconsistent consent-mode.js versions: ${[...consentVersions].join(', ') || 'none'}.`);
-check(externalEmbedCount === 38, `Expected 38 consent-gated static embeds, found ${externalEmbedCount}.`);
+check(externalEmbedCount === 40, `Expected 40 consent-gated static embeds, found ${externalEmbedCount}.`);
 
 const homePage = readFileSync(join(projectRoot, 'index.html'), 'utf8');
 const aboutPage = readFileSync(join(pageDirectory, 'gioi-thieu.html'), 'utf8');
@@ -173,6 +173,8 @@ for (const vtvVideoUrl of [
 
 const feedbackOverview = readFileSync(join(pageDirectory, 'phan-hoi.html'), 'utf8');
 const feedbackCategorySource = readFileSync(join(projectRoot, 'js', 'feedback-category.js'), 'utf8');
+check(feedbackOverview.includes('youtube-nocookie.com/embed/udN2m06jvTA'), 'Bà Dung video is missing from the feedback overview.');
+check(feedbackCategorySource.includes("videoId: 'udN2m06jvTA'"), 'Bà Dung video is missing from the varicose-vein feedback category.');
 check(feedbackOverview.includes('youtube-nocookie.com/embed/naRVJMEhY3k'), 'Chú Hoan video is missing from the feedback overview.');
 check(feedbackCategorySource.includes("videoId: 'naRVJMEhY3k'"), 'Chú Hoan video is missing from the varicose-vein feedback category.');
 check(feedbackOverview.includes('youtube-nocookie.com/embed/VrLosx950RU'), 'Cô Thu video is missing from the feedback overview.');
@@ -194,6 +196,14 @@ check(
 check(
   feedbackCategorySource.indexOf("videoId: 'Nw2WBJ7wLgw'") < feedbackCategorySource.indexOf("videoId: 'a-jSbPSmweQ'"),
   'The newest infertility feedback video must appear first in its category.'
+);
+check(
+  feedbackOverview.indexOf('youtube-nocookie.com/embed/udN2m06jvTA') < feedbackOverview.indexOf('youtube-nocookie.com/embed/naRVJMEhY3k'),
+  'Bà Dung video must appear first on the feedback overview.'
+);
+check(
+  feedbackCategorySource.indexOf("videoId: 'udN2m06jvTA'") < feedbackCategorySource.indexOf("videoId: 'naRVJMEhY3k'"),
+  'Bà Dung video must appear first in the varicose-vein category.'
 );
 check(
   feedbackOverview.indexOf('youtube-nocookie.com/embed/naRVJMEhY3k') < feedbackOverview.indexOf('youtube-nocookie.com/embed/c_HhJYVMUfY'),
@@ -219,10 +229,10 @@ check(
   feedbackCategorySource.indexOf("videoId: 'vDJ_64R8djI'") < feedbackCategorySource.indexOf("videoId: 'VrLosx950RU'"),
   'The newest feedback video must appear first in the varicose-vein category.'
 );
-check(matches(feedbackOverview, /class=["']patient-story-detail-link["']/gi).length === 18, 'Every feedback overview card must link to its own detail page.');
+check(matches(feedbackOverview, /class=["']patient-story-detail-link["']/gi).length === 19, 'Every feedback overview card must link to its own detail page.');
 check(feedbackCategorySource.includes('patient-story-detail-link'), 'Feedback category cards must link to their detail pages.');
 const feedbackDetailLinks = matches(feedbackOverview, /class=["']patient-story-detail-link["'][^>]*href=["']\/chia-se-nguoi-benh\/([^/]+)\/([^/]+)\/["']/gi);
-check(feedbackDetailLinks.length === 18, 'Every patient-story card URL must use /chia-se-nguoi-benh/<nhom-benh>/<slug>/.');
+check(feedbackDetailLinks.length === 19, 'Every patient-story card URL must use /chia-se-nguoi-benh/<nhom-benh>/<slug>/.');
 for (const [, category, slug] of feedbackDetailLinks) {
   check(['suy-gian-tinh-mach', 'hiem-muon', 'ho-tro-nguoi-benh-u', 'phuc-hoi-van-dong'].includes(category), `Unknown feedback URL category: ${category}.`);
   check(existsSync(join(pageDirectory, `bai-viet-${slug}.html`)), `Feedback detail page is missing for slug: ${slug}.`);
