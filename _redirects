@@ -69,6 +69,8 @@
 /pages/cam-nang /pages/tin-tuc 301
 /pages/cam-nang.html /pages/tin-tuc 301
 # BEGIN GENERATED ARTICLE ROUTES
+/bai-viet/sung-phu-mat-ca-chan-ve-chieu /bai-viet/sung-phu-mat-ca-chan-ve-chieu/ 301
+/bai-viet/sung-phu-mat-ca-chan-ve-chieu/ /pages/bai-viet-sung-phu-mat-ca-chan-ve-chieu 200
 /bai-viet/chan-nang-moi-ve-chieu-suy-gian-tinh-mach-yhct /bai-viet/chan-nang-moi-ve-chieu-suy-gian-tinh-mach-yhct/ 301
 /bai-viet/chan-nang-moi-ve-chieu-suy-gian-tinh-mach-yhct/ /pages/bai-viet-chan-nang-moi-ve-chieu-suy-gian-tinh-mach-yhct 200
 /bai-viet/hiem-muon-nu-nguyen-nhan-dieu-tri-y-hoc-co-truyen /bai-viet/hiem-muon-nu-nguyen-nhan-dieu-tri-y-hoc-co-truyen/ 301

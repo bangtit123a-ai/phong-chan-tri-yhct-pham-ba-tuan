@@ -2412,6 +2412,106 @@ function toArticleSlug(title) {
 
 const DEFAULT_NEWS_ARTICLES = [
   {
+    id: 'sung-phu-mat-ca-chan-ve-chieu',
+    slug: 'sung-phu-mat-ca-chan-ve-chieu',
+    title: 'Sưng phù mắt cá chân về chiều: Nguyên nhân và khi nào cần đi khám?',
+    category: 'Suy Giãn Tĩnh Mạch',
+    categorySlug: 'suy-gian-tinh-mach',
+    contentType: 'news',
+    image: 'images/articles/sung-phu-mat-ca-chan-ve-chieu/anh-bia.png',
+    summary: 'Sưng phù mắt cá chân về chiều có thể liên quan đến đứng lâu, tuần hoàn tĩnh mạch hoặc nhiều nguyên nhân khác. Tìm hiểu dấu hiệu và hướng chăm sóc theo Y học cổ truyền.',
+    contentHtml: `
+      <p class="article-lead"><strong>Sưng phù mắt cá chân về chiều</strong> là tình trạng khá thường gặp, đặc biệt ở những người phải đứng lâu, ngồi nhiều hoặc ít vận động. Mắt cá chân có thể sưng nhẹ sau một ngày làm việc, cảm giác chân nặng, căng tức hoặc để lại dấu lõm khi ấn vào vùng da bị phù.</p>
+      <p>Trong một số trường hợp, tình trạng này có thể liên quan đến <strong>suy giãn tĩnh mạch chi dưới</strong>. Theo Y học cổ truyền, các biểu hiện ở chân có thể được xem xét trong mối liên hệ với khí huyết, kinh lạc và chức năng tạng phủ. Tuy nhiên, phù mắt cá chân cũng có thể xuất hiện do nhiều nguyên nhân khác, vì vậy cần đánh giá cụ thể trước khi lựa chọn phương pháp chăm sóc.</p>
+
+      <h2>Sưng phù mắt cá chân về chiều là gì?</h2>
+      <p>Sưng phù mắt cá chân là tình trạng dịch tích tụ tại các mô ở vùng bàn chân, cổ chân hoặc cẳng chân khiến khu vực này có biểu hiện sưng to hơn bình thường.</p>
+      <p>Tình trạng thường dễ nhận thấy vào <strong>cuối ngày</strong>, nhất là sau khi:</p>
+      <ul>
+        <li>Đứng lâu.</li>
+        <li>Ngồi lâu một tư thế.</li>
+        <li>Đi lại nhiều.</li>
+        <li>Ít vận động trong thời gian dài.</li>
+      </ul>
+      <p>Một số người có thể thấy hai bên mắt cá chân sưng nhẹ, da căng hơn hoặc cảm giác chân nặng và mỏi. Khi dùng ngón tay ấn vào vùng phù, đôi khi có thể xuất hiện dấu lõm trong thời gian ngắn.</p>
+      <p>Nếu tình trạng sưng phù xuất hiện thường xuyên hoặc ngày càng tăng, không nên chỉ xem đó là biểu hiện do mệt mỏi mà cần tìm hiểu nguyên nhân.</p>
+
+      <h2>Vì sao mắt cá chân thường sưng nhiều hơn vào buổi chiều?</h2>
+      <p>Khi cơ thể ở tư thế đứng hoặc ngồi trong thời gian dài, máu từ chân trở về tim phải chống lại trọng lực.</p>
+      <p>Ở người khỏe mạnh, hệ thống tĩnh mạch và các van tĩnh mạch phối hợp với sự co bóp của cơ chân để hỗ trợ đưa máu trở về tim. Khi khả năng hồi lưu tĩnh mạch bị ảnh hưởng, máu có thể ứ đọng ở chi dưới và góp phần gây cảm giác nặng chân, mỏi chân hoặc phù quanh mắt cá.</p>
+      <p>Đây cũng là lý do một số người nhận thấy:</p>
+      <p>Buổi sáng chân bình thường → càng về chiều mắt cá càng sưng → nghỉ ngơi hoặc kê cao chân thì giảm.</p>
+
+      <h2>Sưng phù mắt cá chân về chiều có thể liên quan đến suy giãn tĩnh mạch</h2>
+      <p>Suy giãn tĩnh mạch chi dưới là một trong những vấn đề có thể liên quan đến tình trạng chân nặng, mỏi, đau hoặc phù, đặc biệt khi triệu chứng xuất hiện rõ hơn sau một ngày đứng hoặc ngồi lâu.</p>
+      <h3>Những dấu hiệu thường gặp</h3>
+      <p>Ngoài sưng quanh mắt cá chân, người bệnh có thể nhận thấy:</p>
+      <ul>
+        <li>Chân nặng, mỏi vào cuối ngày.</li>
+        <li>Cảm giác căng tức hoặc khó chịu ở chân.</li>
+        <li>Đau hoặc mỏi khi đứng lâu.</li>
+        <li>Tê, nóng hoặc cảm giác bồn chồn ở chân.</li>
+        <li>Các tĩnh mạch nông nổi rõ hoặc ngoằn ngoèo.</li>
+        <li>Phù chân tăng lên về chiều và giảm khi nghỉ ngơi.</li>
+      </ul>
+      <p>Không phải cứ sưng mắt cá chân là suy giãn tĩnh mạch. Vì vậy, việc đánh giá các triệu chứng đi kèm rất quan trọng.</p>
+
+      <h2>Sưng phù mắt cá chân theo Y học cổ truyền</h2>
+      <p>Trong Y học cổ truyền, một biểu hiện bệnh không chỉ được xem xét riêng lẻ mà thường được đánh giá dựa trên toàn trạng, triệu chứng đi kèm và thể bệnh của từng người.</p>
+      <p>Các biểu hiện như chân nặng, phù, mỏi, đau hoặc cảm giác khó chịu ở chi dưới có thể được thầy thuốc xem xét trong mối liên hệ với khí huyết, kinh lạc và chức năng tạng phủ.</p>
+      <h3>Khí huyết và sự lưu thông</h3>
+      <p>Theo quan niệm Y học cổ truyền, khí huyết cần được vận hành thuận lợi để nuôi dưỡng và duy trì hoạt động bình thường của cơ thể.</p>
+      <p>Khi sự vận hành bị ảnh hưởng, người bệnh có thể xuất hiện các biểu hiện như đau, mỏi, nặng chân hoặc cảm giác khó chịu ở chi dưới.</p>
+      <h3>Tình trạng thủy dịch và chức năng tạng phủ</h3>
+      <p>Trong Y học cổ truyền, tình trạng phù còn được xem xét liên quan đến sự vận hóa và phân bố thủy dịch trong cơ thể.</p>
+      <p>Tuy nhiên, không thể chỉ dựa vào biểu hiện sưng mắt cá chân để xác định một thể bệnh Y học cổ truyền cụ thể. Thầy thuốc cần dựa vào nhiều yếu tố khác nhau để biện chứng và lựa chọn hướng chăm sóc phù hợp.</p>
+
+      <h2>Y học cổ truyền có thể hỗ trợ như thế nào?</h2>
+      <p>Tùy vào tình trạng và thể bệnh, Y học cổ truyền có thể áp dụng các phương pháp chăm sóc khác nhau.</p>
+      <h3>Điều trị bằng thuốc Y học cổ truyền</h3>
+      <p>Thầy thuốc có thể căn cứ vào thể trạng, triệu chứng, tình trạng khí huyết và các biểu hiện liên quan để lựa chọn phép điều trị phù hợp.</p>
+      <p>Không nên tự ý mua thuốc Đông y hoặc sử dụng bài thuốc truyền miệng chỉ vì có triệu chứng phù chân.</p>
+      <h3>Châm cứu và các phương pháp không dùng thuốc</h3>
+      <p>Một số phương pháp Y học cổ truyền như châm cứu hoặc các kỹ thuật chăm sóc không dùng thuốc có thể được cân nhắc tùy trường hợp.</p>
+      <p>Mục tiêu là hỗ trợ điều hòa cơ thể và cải thiện các triệu chứng phù hợp với tình trạng của từng người.</p>
+      <p>Việc lựa chọn phương pháp cần được thực hiện sau khi thăm khám, thay vì áp dụng một cách giống nhau cho tất cả trường hợp.</p>
+
+      <h2>Khi nào sưng mắt cá chân cần đi khám?</h2>
+      <p>Không phải mọi trường hợp phù mắt cá chân đều nguy hiểm. Tuy nhiên, bạn nên đi khám nếu tình trạng:</p>
+      <ul>
+        <li>Sưng xuất hiện thường xuyên hoặc kéo dài.</li>
+        <li>Sưng ngày càng tăng.</li>
+        <li>Phù kèm đau, nặng hoặc mỏi chân kéo dài.</li>
+        <li>Có tĩnh mạch nổi rõ, ngoằn ngoèo.</li>
+        <li>Phù ảnh hưởng đến việc đi lại hoặc sinh hoạt.</li>
+        <li>Chỉ một bên chân bị sưng mà không rõ nguyên nhân.</li>
+      </ul>
+      <h3>Cần đi khám ngay khi nào?</h3>
+      <div class="article-warning">Nếu chân đột ngột sưng đau, đặc biệt là sưng một bên, hoặc kèm theo khó thở, đau ngực, choáng váng hay các triệu chứng bất thường khác, cần được đánh giá y tế kịp thời. Đây là những tình huống không nên tự điều trị tại nhà hoặc chỉ dựa vào các phương pháp Y học cổ truyền.</div>
+
+      <h2>Làm gì để hạn chế sưng phù mắt cá chân về chiều?</h2>
+      <p>Bên cạnh việc thăm khám khi cần thiết, bạn có thể chủ động chăm sóc đôi chân bằng một số thói quen đơn giản:</p>
+      <h3>Hạn chế đứng hoặc ngồi quá lâu</h3>
+      <p>Nếu công việc phải đứng nhiều, nên tranh thủ thay đổi tư thế và vận động nhẹ nhàng.</p>
+      <p>Nếu phải ngồi lâu, nên đứng dậy đi lại sau những khoảng thời gian nhất định thay vì giữ nguyên một tư thế trong nhiều giờ.</p>
+      <h3>Vận động chân thường xuyên</h3>
+      <p>Các vận động nhẹ nhàng phù hợp có thể giúp tăng cường hoạt động của cơ chân và hạn chế việc duy trì một tư thế quá lâu.</p>
+      <h3>Kê cao chân khi nghỉ ngơi</h3>
+      <p>Sau một ngày làm việc, có thể nằm nghỉ và kê chân cao ở mức phù hợp để tạo cảm giác dễ chịu hơn cho đôi chân.</p>
+      <h3>Duy trì cân nặng và lối sống phù hợp</h3>
+      <p>Chế độ ăn cân bằng, vận động thường xuyên, ngủ đủ giấc và hạn chế các thói quen không tốt cho sức khỏe là những yếu tố quan trọng trong chăm sóc sức khỏe mạch máu nói chung.</p>
+
+      <h2>Sưng phù mắt cá chân về chiều: Đừng bỏ qua dấu hiệu của đôi chân</h2>
+      <p>Sưng mắt cá chân vào cuối ngày có thể chỉ là biểu hiện tạm thời sau khi đứng hoặc ngồi lâu. Tuy nhiên, nếu tình trạng lặp lại thường xuyên, kèm chân nặng, mỏi, đau hoặc xuất hiện các tĩnh mạch nổi rõ, bạn nên chủ động thăm khám để tìm nguyên nhân.</p>
+      <p>Theo Y học cổ truyền, việc chăm sóc cần dựa trên thể trạng và biểu hiện cụ thể của từng người, không nên áp dụng một bài thuốc hay phương pháp cho tất cả trường hợp.</p>
+      <h3>Thăm khám tại Phòng Chẩn trị Y học cổ truyền Phạm Bá Tuân</h3>
+      <p>Tại Phòng Chẩn trị Y học cổ truyền Phạm Bá Tuân, người bệnh được thăm khám và đánh giá tình trạng theo phương pháp Y học cổ truyền, từ đó lựa chọn hướng chăm sóc phù hợp với từng trường hợp.</p>
+      <p>Nếu bạn thường xuyên gặp tình trạng chân nặng mỏi về chiều, đau tức, tê mỏi, phù chân hoặc có tĩnh mạch nổi rõ, đừng nên chủ quan.</p>
+      <div class="article-cta"><strong>Đặt lịch thăm khám và tư vấn</strong><p>Liên hệ Phòng Chẩn trị Y học cổ truyền Phạm Bá Tuân để được tư vấn và đặt lịch thăm khám.</p><a href="tel:0865666261" class="btn btn-gold"><i class="fa-solid fa-phone"></i> Gọi 0865.666.261</a></div>
+    `,
+    isDefault: true
+  },
+  {
     id: 'chan-nang-moi-ve-chieu-suy-gian-tinh-mach-yhct',
     slug: 'chan-nang-moi-ve-chieu-suy-gian-tinh-mach-yhct',
     title: 'Chân Càng Về Chiều Càng Nặng Mỏi – Y Học Cổ Truyền Lý Giải Tình Trạng Khí Huyết Ứ Trệ Thế Nào?',
