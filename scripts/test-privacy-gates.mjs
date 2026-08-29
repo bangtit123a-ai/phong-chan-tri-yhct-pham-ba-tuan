@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 
 const mainSource = readFileSync(new URL('../js/main.js', import.meta.url), 'utf8');
+const consentModeSource = readFileSync(new URL('../js/consent-mode.js', import.meta.url), 'utf8');
 
 function createStorage(initial = {}) {
   const values = new Map(Object.entries(initial));
@@ -27,6 +28,61 @@ function createStorage(initial = {}) {
       }
     }
   };
+}
+
+function evaluateConsentMode(initialStorage = {}) {
+  const storage = createStorage(initialStorage);
+  const appendedScripts = [];
+  const dispatchedEvents = [];
+  const appendChild = node => appendedScripts.push(node);
+  const documentObject = {
+    head: { appendChild },
+    documentElement: { appendChild },
+    createElement(tag) {
+      assert.equal(tag, 'script');
+      return { dataset: {} };
+    }
+  };
+  const windowObject = {
+    document: documentObject,
+    localStorage: storage.api,
+    dataLayer: [],
+    CustomEvent: function CustomEvent(type, options) {
+      return { type, detail: options?.detail };
+    },
+    dispatchEvent(event) { dispatchedEvents.push(event); }
+  };
+  const context = { window: windowObject };
+  vm.createContext(context);
+  vm.runInContext(consentModeSource, context);
+  return { windowObject, storage, appendedScripts, dispatchedEvents };
+}
+
+function testTagManagerConsentGate() {
+  const denied = evaluateConsentMode();
+  assert.equal(denied.windowObject.PBTConsent.loadTagManager('GTM-NRRK8CDW'), false);
+  assert.equal(denied.appendedScripts.length, 0, 'GTM must not load before a consent choice');
+
+  denied.windowObject.PBTConsent.setChoice('necessary');
+  assert.equal(denied.appendedScripts.length, 0, 'necessary-only consent must keep GTM unloaded');
+
+  denied.windowObject.PBTConsent.setChoice('all');
+  assert.equal(denied.appendedScripts.length, 1, 'measurement consent must load GTM once');
+  assert.match(denied.appendedScripts[0].src, /googletagmanager\.com\/gtm\.js\?id=GTM-NRRK8CDW$/);
+  assert.equal(
+    denied.windowObject.dataLayer.filter(item => item?.event === 'gtm.js').length,
+    1,
+    'GTM start event must be queued exactly once'
+  );
+
+  denied.windowObject.PBTConsent.loadTagManager('GTM-NRRK8CDW');
+  assert.equal(denied.appendedScripts.length, 1, 'repeated loader calls must not duplicate GTM');
+
+  const previouslyGranted = evaluateConsentMode({
+    pbt_consent_choice_v2: JSON.stringify({ choice: 'all', policyVersion: '2026-08-28' })
+  });
+  assert.equal(previouslyGranted.windowObject.PBTConsent.loadTagManager('GTM-NRRK8CDW'), true);
+  assert.equal(previouslyGranted.appendedScripts.length, 1, 'stored consent must allow GTM immediately');
 }
 
 function evaluateMain({ consentState, storage, documentOverrides = {}, windowOverrides = {} }) {
@@ -190,7 +246,7 @@ function createExternalFrame(source) {
   return {
     frame,
     get placeholder() { return placeholder; },
-    click: () => buttonHandler?.(),
+    click: () => buttonHandler?.({ preventDefault() {} }),
     get srcAssignments() { return srcAssignments; },
     createPlaceholder: () => ({
       className: '', dataset: {}, hidden: false,
@@ -242,6 +298,7 @@ function testExternalEmbedConsent() {
 }
 
 await testArticleViewConsent();
+testTagManagerConsentGate();
 testAttributionWithdrawal();
 testExternalEmbedConsent();
 console.log('Privacy gate VM tests passed.');

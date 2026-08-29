@@ -72,6 +72,23 @@ const articleImage = article => {
   return `/${image.replace(/^\.\.\//, '').replace(/^\.\//, '').replace(/^\//, '')}`;
 };
 
+const articleYoutubeId = article => {
+  const value = String(article.youtubeUrl || '').trim();
+  const match = value.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/))([A-Za-z0-9_-]{6,20})/);
+  return match?.[1] || '';
+};
+
+const articleVideoHtml = article => {
+  const videoId = articleYoutubeId(article);
+  if (!videoId) return '';
+  return `
+          <section class="article-feedback-video" aria-label="Video phản hồi của người bệnh">
+            <div class="video-embed-wrapper">
+              <iframe data-external-src="https://www.youtube-nocookie.com/embed/${videoId}" title="Video: ${escapeHtml(article.title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+            </div>
+          </section>`;
+};
+
 const normalizeContentAssets = html => String(html || '')
   .replace(/(["'])\.\.\/images\//g, '$1/images/')
   .replace(/(["'])\.\/images\//g, '$1/images/');
@@ -122,8 +139,12 @@ const articleSection = article => {
   return 'news';
 };
 
+const articlePath = article => isPatientStory(article)
+  ? `/phan-hoi/${article.feedbackCategory || 'khac'}/${articleSlug(article)}/`
+  : `/bai-viet/${articleSlug(article)}/`;
+
 const articleTopic = article => {
-  const categorySlug = String(article.categorySlug || '').trim().toLowerCase();
+  const categorySlug = String(article.topicSlug || article.categorySlug || '').trim().toLowerCase();
   const genericSlugs = new Set(['kien-thuc', 'tin-tuc', 'bai-viet']);
   const rawTopic = !categorySlug || genericSlugs.has(categorySlug)
     ? toSlug(article.category || '')
@@ -163,11 +184,9 @@ const relatedArticlesFor = currentArticle => {
   return related.slice(0, 4);
 };
 
-const backDestination = article => ({
-  guide: ['/pages/cam-nang.html', 'Quay Lại Cẩm Nang Sức Khỏe'],
-  feedback: ['/pages/phan-hoi.html', 'Quay Lại Phản Hồi Người Bệnh'],
-  news: ['/pages/tin-tuc.html?loai=tin-tuc', 'Quay Lại Tin Tức']
-})[articleSection(article)];
+const backDestination = article => articleSection(article) === 'feedback'
+  ? ['/pages/phan-hoi.html', 'Quay Lại Phản Hồi Người Bệnh']
+  : [`/pages/tin-tuc.html?nhom=${encodeURIComponent(articleTopic(article))}`, 'Quay Lại Tin Tức'];
 
 const relatedHtml = article => {
   const related = relatedArticlesFor(article);
@@ -181,7 +200,7 @@ const relatedHtml = article => {
           </div>
           <div class="news-grid article-related-grid" role="region" aria-label="Các bài viết liên quan" tabindex="0">
             ${related.map((item, index) => `
-            <a class="news-card related-article-card related-article-link" href="/bai-viet/${articleSlug(item)}/" aria-labelledby="relatedArticleTitle${index}">
+            <a class="news-card related-article-card related-article-link" href="${articlePath(item)}" aria-labelledby="relatedArticleTitle${index}">
               <div class="news-img"><img src="${escapeHtml(articleImage(item))}" alt="" loading="lazy" decoding="async"></div>
               <div class="news-body">
                 <span class="news-cat">${escapeHtml(item.category)}</span>
@@ -215,7 +234,7 @@ const bookingModalHtml = `
 
 const renderArticlePage = article => {
   const slug = articleSlug(article);
-  const canonicalUrl = `${siteOrigin}/bai-viet/${slug}/`;
+  const canonicalUrl = `${siteOrigin}${articlePath(article)}`;
   const imageUrl = articleImage(article);
   const absoluteImageUrl = /^https?:\/\//i.test(imageUrl) ? imageUrl : `${siteOrigin}${imageUrl}`;
   const description = truncate(article.summary || article.contentHtml || article.content);
@@ -240,9 +259,9 @@ const renderArticlePage = article => {
   return `<!DOCTYPE html>
 <html lang="vi">
 <head>
-  <script src="/js/consent-mode.js?v=20260821-1"></script>
+  <script src="/js/consent-mode.js?v=20260828-1"></script>
   <!-- Google Tag Manager -->
-  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-NRRK8CDW');</script>
+  <script>window.PBTConsent?.loadTagManager?.('GTM-NRRK8CDW');</script>
   <!-- End Google Tag Manager -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -269,7 +288,7 @@ const renderArticlePage = article => {
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <link rel="stylesheet" href="/css/style.css?v=20260822-2">
+  <link rel="stylesheet" href="/css/style.css?v=20260828-2">
   <script type="application/ld+json">${structuredData}</script>
 </head>
 <body>
@@ -284,7 +303,8 @@ const renderArticlePage = article => {
             <h1>${escapeHtml(article.title)}</h1>
             <div class="article-detail-meta"><span class="article-view-count" data-article-view="${slug}"><i class="fa-regular fa-eye" aria-hidden="true"></i> <span class="article-view-number">—</span> lượt đọc</span></div>
           </header>
-          <img class="article-hero-image" src="${escapeHtml(imageUrl)}" alt="${escapeHtml(article.title)}" width="1200" height="675" fetchpriority="high">
+          ${isPatientStory(article) ? '' : `<img class="article-hero-image" src="${escapeHtml(imageUrl)}" alt="${escapeHtml(article.title)}" width="1200" height="675" fetchpriority="high">`}
+          ${articleVideoHtml(article)}
           <div class="article-detail-content">${content}</div>${patientStoryDisclaimerHtml(article)}${relatedHtml(article)}
         </div>
         <div style="margin-top:30px;text-align:center;"><a href="${backHref}" class="btn btn-outline-primary" id="articleBackLink"><i class="fa-solid fa-arrow-left"></i> ${backLabel}</a></div>
@@ -294,17 +314,18 @@ const renderArticlePage = article => {
   <footer class="site-footer"></footer>
 ${bookingModalHtml}
   <div class="toast-container" id="toastContainer"></div>
-  <script src="/js/search-modal.js?v=20260821-1"></script>
-  <script src="/js/main.js?v=20260822-4"></script>
+  <script src="/js/search-modal.js?v=20260828-1"></script>
+  <script src="/js/main.js?v=20260828-5"></script>
 </body>
 </html>
 `;
 };
 
 const generatedFilePrefix = 'bai-viet-';
+const generatedArticles = articles.filter(hasArticleContent);
 const generatedSlugs = new Set();
 
-for (const article of articles.filter(hasArticleContent)) {
+for (const article of generatedArticles) {
   const slug = articleSlug(article);
   generatedSlugs.add(slug);
   fs.writeFileSync(
@@ -324,10 +345,21 @@ const replaceGeneratedBlock = (filePath, startMarker, endMarker, content) => {
   fs.writeFileSync(filePath, `${before}\n${content}\n${after}`, 'utf8');
 };
 
-const routeLines = [...generatedSlugs].flatMap(slug => [
-  `/bai-viet/${slug} /bai-viet/${slug}/ 301`,
-  `/bai-viet/${slug}/ /pages/${generatedFilePrefix}${slug} 200`
-]).join('\n');
+const routeLines = generatedArticles.flatMap(article => {
+  const slug = articleSlug(article);
+  const canonicalPath = articlePath(article);
+  const routes = [
+    `${canonicalPath.slice(0, -1)} ${canonicalPath} 301`,
+    `${canonicalPath} /pages/${generatedFilePrefix}${slug} 200`
+  ];
+  if (isPatientStory(article)) {
+    routes.push(
+      `/bai-viet/${slug} ${canonicalPath} 301`,
+      `/bai-viet/${slug}/ ${canonicalPath} 301`
+    );
+  }
+  return routes;
+}).join('\n');
 
 replaceGeneratedBlock(
   redirectsPath,
@@ -336,8 +368,8 @@ replaceGeneratedBlock(
   routeLines
 );
 
-const sitemapLines = [...generatedSlugs]
-  .map(slug => `  <url><loc>${siteOrigin}/bai-viet/${slug}/</loc><lastmod>${lastModified}</lastmod></url>`)
+const sitemapLines = generatedArticles
+  .map(article => `  <url><loc>${siteOrigin}${articlePath(article)}</loc><lastmod>${lastModified}</lastmod></url>`)
   .join('\n');
 
 replaceGeneratedBlock(

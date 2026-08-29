@@ -27,7 +27,8 @@ Website tĩnh giới thiệu Phòng Chẩn trị YHCT Phạm Bá Tuân, bốn nh
 - Không đưa giao diện xuất bản bài viết hoặc quản trị nội dung ra website công khai.
 - Không gửi họ tên, số điện thoại hay nội dung triệu chứng sang Google Tag Manager.
 - Chỉ đưa các trường nguồn truy cập đã cho phép (`utm_*`, `gclid`, `fbclid`) vào lớp dữ liệu đo lường sau khi giới hạn định dạng. Biểu mẫu đặt lịch và tuyển dụng gửi kèm dấu thời gian đồng ý, phiên bản chính sách và mã chống gửi trùng.
-- Biểu mẫu đặt lịch và tuyển dụng render Cloudflare Turnstile theo chế độ explicit, lần lượt với action `appointment` và `recruitment`; hai luồng dùng chung một loader và site key công khai có thể được ghi đè bằng meta `turnstile-site-key` hoặc `window.PBT_TURNSTILE_SITE_KEY`.
+- Biểu mẫu đặt lịch và tuyển dụng render Cloudflare Turnstile theo chế độ explicit, lần lượt với action `appointment` và `recruitment`; hai luồng dùng chung một loader và site key công khai có thể được ghi đè bằng meta `turnstile-site-key` hoặc `window.PBT_TURNSTILE_SITE_KEY`. API từ chối biểu mẫu nếu thiếu token hoặc thiếu `TURNSTILE_SECRET`.
+- Google Tag Manager chỉ được tải sau khi người dùng chọn “Đồng ý”; chuyển lại “Chỉ cần thiết” sẽ tải lại trang để dừng các thẻ đo lường trong phiên hiện tại.
 - Tất cả HTML tải `js/consent-mode.js` đồng bộ trước GTM. Consent Mode v2 mặc định từ chối `ad_storage`, `analytics_storage`, `ad_user_data`, `ad_personalization`; chỉ `functionality_storage` và `security_storage` được cấp mặc định.
 - Không dùng iframe GTM `noscript`, vì khi JavaScript bị tắt thì website không thể đọc hoặc cập nhật lựa chọn quyền riêng tư trước khi iframe gửi yêu cầu.
 - Banner có hai lựa chọn “Đồng ý” và “Chỉ cần thiết”. Người dùng có thể mở lại bằng nút “Cài đặt cookie” ở footer; mỗi thay đổi tạo sự kiện `consent_choice_updated` không chứa PII.

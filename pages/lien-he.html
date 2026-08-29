@@ -1,13 +1,9 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-  <script src="/js/consent-mode.js?v=20260821-1"></script>
+  <script src="/js/consent-mode.js?v=20260828-1"></script>
   <!-- Google Tag Manager -->
-  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-  })(window,document,'script','dataLayer','GTM-NRRK8CDW');</script>
+  <script>window.PBTConsent?.loadTagManager?.('GTM-NRRK8CDW');</script>
   <!-- End Google Tag Manager -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -17,13 +13,13 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
   <title>Liên Hệ & Địa Chỉ Phòng Khám | YHCT Phạm Bá Tuân</title>
-  <meta name="description" content="Thông tin liên hệ, hotline tư vấn và bản đồ chỉ đường đến Phòng Chẩn trị Y học cổ truyền Phạm Bá Tuân tại xã Tân Thuận, tỉnh Hưng Yên.">
+  <meta name="description" content="Thông tin liên hệ, hotline tư vấn và địa chỉ các cơ sở Phòng Chẩn trị Y học cổ truyền Phạm Bá Tuân tại Hưng Yên và Hà Nội.">
   
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <link rel="stylesheet" href="/css/style.css?v=20260822-2">
+  <link rel="stylesheet" href="/css/style.css?v=20260828-2">
 </head>
 <body>
   <!-- Google Tag Manager (noscript) -->
@@ -39,7 +35,7 @@
         </div>
         <div class="top-bar-item">
           <i class="fa-solid fa-location-dot"></i>
-          <span>Địa chỉ: Xóm 3, thôn Liên Hồng, xã Tân Thuận, tỉnh Hưng Yên</span>
+          <span><a class="top-bar-address-link" href="https://maps.app.goo.gl/YcEXzSeFVz9KftD2A" target="_blank" rel="noopener noreferrer" aria-label="Mở Google Maps Cơ sở 1 tại Hưng Yên">Cơ sở 1: Hưng Yên</a><span aria-hidden="true"> · </span><a class="top-bar-address-link" href="https://maps.app.goo.gl/VXQwNeArwLVpUHRD7" target="_blank" rel="noopener noreferrer" aria-label="Mở Google Maps Cơ sở 2 tại The Manor Central Park, Hà Nội">Cơ sở 2: The Manor Central Park, Hà Nội</a></span>
         </div>
       </div>
       <div class="top-bar-actions">
@@ -86,9 +82,8 @@
             <a href="/chuyen-khoa/ho-tro-nguoi-benh-u" class="dropdown-link"><i class="fa-solid fa-shield-virus"></i> Hỗ Trợ Người Bệnh U</a>
           </div>
         </div>
-        <div class="nav-item"><a href="cam-nang.html" class="nav-link">Cẩm Nang Sức Khỏe</a></div>
         <div class="nav-item"><a href="phan-hoi.html" class="nav-link">Phản Hồi Người Bệnh</a></div>
-        <div class="nav-item"><a href="tin-tuc.html" class="nav-link">Tin Tức & Bài Viết</a></div>
+        <div class="nav-item"><a href="tin-tuc.html" class="nav-link">Tin Tức</a></div>
         <div class="nav-item"><a href="lien-he.html" class="nav-link active">Liên Hệ</a></div>
         <div class="nav-item"><a href="tuyen-dung.html" class="nav-link">Tuyển Dụng</a></div>
       </nav>
@@ -120,12 +115,12 @@
   </section>
 
   <!-- Contact Info & Form Section -->
-  <section class="section-padding" style="background: var(--bg-page);">
+  <section class="section-padding contact-page-section">
     <div class="container">
-      <div class="about-grid">
+      <div class="about-grid contact-overview-grid">
         
         <!-- Left: Contact Details -->
-        <div>
+        <div class="contact-info-panel">
           <span class="section-badge">Thông Tin Trực Tuyến</span>
           <h2 class="section-title title-left">Phòng Chẩn Trị YHCT Phạm Bá Tuân</h2>
           <p style="color: #475569; line-height: 1.7; margin-bottom: 24px;">
@@ -139,7 +134,8 @@
               </div>
               <div>
                 <strong style="color: var(--primary-dark); display: block; font-size: 1rem;">Địa Chỉ Phòng Khám</strong>
-                <span style="color: #475569; font-size: 0.92rem;">Xóm 3, thôn Liên Hồng, xã Tân Thuận, tỉnh Hưng Yên</span>
+                <span style="color: #475569; font-size: 0.92rem;"><strong>Cơ sở 1:</strong> Xóm 3, thôn Liên Hồng, xã Tân Thuận, tỉnh Hưng Yên</span>
+                <span style="color: #475569; font-size: 0.92rem; display: block; margin-top: 8px;"><strong>Cơ sở 2:</strong> <a href="https://maps.app.goo.gl/VXQwNeArwLVpUHRD7" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: underline;">Số 7 Central Street, tiểu khu Sunrise C, Khu đô thị The Manor Central Park, phường Định Công, Hà Nội</a></span>
               </div>
             </div>
 
@@ -164,27 +160,11 @@
             </div>
           </div>
 
-          <div style="border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-md); border: 1px solid var(--border-color); background: #FFFFFF;">
-            <div style="padding: 12px 16px; background: var(--bg-surface-alt); border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
-              <span style="font-size: 0.88rem; font-weight: 700; color: var(--primary-dark);">
-                <i class="fa-solid fa-map-location-dot" style="color: var(--primary);"></i> <strong>Phòng Chẩn Trị YHCT Đông Y Phạm Bá Tuân</strong>
-              </span>
-              <a href="https://maps.app.goo.gl/YcEXzSeFVz9KftD2A" target="_blank" rel="noopener noreferrer" style="font-size: 0.82rem; color: var(--primary); font-weight: 600; text-decoration: underline;">
-                Mở trong Google Maps <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 0.75rem;"></i>
-              </a>
-            </div>
-            <div class="external-map-embed"><iframe data-external-src="https://maps.google.com/maps?q=Ph%C3%B2ng+Ch%E1%BA%A9n+Tr%E1%BB%8B+YHCT+Ph%E1%BA%A1m+B%C3%A1+Tu%C3%A2n%2C+x%C3%B3m+3+Li%C3%AAn+H%E1%BB%93ng%2C+T%C3%A2n+Thu%E1%BA%ADn%2C+H%C6%B0ng+Y%C3%AAn+414900&t=&z=16&ie=UTF8&iwloc=&output=embed" title="Bản đồ Phòng Chẩn trị YHCT Phạm Bá Tuân" width="100%" height="270" style="border:0; display: block;" allowfullscreen="" loading="lazy"></iframe></div>
-            <div style="padding: 12px 16px; text-align: center; background: #FFFFFF;">
-              <a href="https://maps.app.goo.gl/YcEXzSeFVz9KftD2A" target="_blank" rel="noopener noreferrer" class="btn btn-gold btn-sm" style="width: 100%; display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-weight: 700;">
-                <i class="fa-solid fa-diamond-turn-right"></i> Bấm Chỉ Đường Trực Tiếp Đến Phòng Khám
-              </a>
-            </div>
-          </div>
         </div>
 
         <!-- Right: Message Form -->
         <div>
-          <div style="background: #FFFFFF; padding: 36px; border-radius: var(--radius-lg); border: 1px solid var(--border-color); box-shadow: var(--shadow-sm);">
+          <div class="contact-form-card">
             <h3 style="color: var(--primary-dark); margin-bottom: 8px;">Gửi Tin Nhắn / Yêu Cầu Tư Vấn</h3>
             <p style="color: var(--text-muted); font-size: 0.88rem; margin-bottom: 24px;">Điền thông tin dưới đây, chúng tôi sẽ liên hệ lại qua điện thoại trong thời gian sớm nhất.</p>
 
@@ -219,6 +199,58 @@
         </div>
 
       </div>
+
+      <section class="contact-locations" aria-labelledby="contactLocationsTitle">
+        <div class="section-header contact-locations-header">
+          <span class="section-badge"><i class="fa-solid fa-route" aria-hidden="true"></i> Chỉ Đường Trực Tiếp</span>
+          <h2 class="section-title" id="contactLocationsTitle">Chọn Cơ Sở Thuận Tiện Cho Bạn</h2>
+          <p class="section-subtitle">Xem vị trí trên bản đồ hoặc mở Google Maps để nhận chỉ đường đến từng cơ sở.</p>
+        </div>
+
+        <div class="contact-map-grid">
+          <article class="contact-map-card">
+            <header class="contact-map-card-header">
+              <div class="contact-map-card-heading">
+                <span class="contact-map-card-icon" aria-hidden="true"><i class="fa-solid fa-map-location-dot"></i></span>
+                <div>
+                  <h3>Cơ Sở 1 — Hưng Yên</h3>
+                  <p>Xóm 3, thôn Liên Hồng, xã Tân Thuận, tỉnh Hưng Yên</p>
+                </div>
+              </div>
+              <a class="contact-map-open-link" href="https://maps.app.goo.gl/YcEXzSeFVz9KftD2A" target="_blank" rel="noopener noreferrer">
+                Mở Google Maps <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+              </a>
+            </header>
+            <div class="external-map-embed"><iframe data-external-src="https://maps.google.com/maps?q=Ph%C3%B2ng+Ch%E1%BA%A9n+Tr%E1%BB%8B+YHCT+Ph%E1%BA%A1m+B%C3%A1+Tu%C3%A2n%2C+x%C3%B3m+3+Li%C3%AAn+H%E1%BB%93ng%2C+T%C3%A2n+Thu%E1%BA%ADn%2C+H%C6%B0ng+Y%C3%AAn+414900&amp;t=&amp;z=16&amp;ie=UTF8&amp;iwloc=&amp;output=embed" title="Bản đồ Cơ sở 1 Phòng Chẩn trị YHCT Phạm Bá Tuân" width="100%" height="290" style="border:0; display: block;" allowfullscreen="" loading="lazy"></iframe></div>
+            <footer class="contact-map-card-footer">
+              <a href="https://maps.app.goo.gl/YcEXzSeFVz9KftD2A" target="_blank" rel="noopener noreferrer" class="btn btn-gold btn-sm">
+                <i class="fa-solid fa-diamond-turn-right" aria-hidden="true"></i> Chỉ Đường Đến Cơ Sở 1
+              </a>
+            </footer>
+          </article>
+
+          <article class="contact-map-card">
+            <header class="contact-map-card-header">
+              <div class="contact-map-card-heading">
+                <span class="contact-map-card-icon" aria-hidden="true"><i class="fa-solid fa-map-location-dot"></i></span>
+                <div>
+                  <h3>Cơ Sở 2 — Hà Nội</h3>
+                  <p>Số 7 Central Street, tiểu khu Sunrise C, Khu đô thị The Manor Central Park, phường Định Công, Hà Nội</p>
+                </div>
+              </div>
+              <a class="contact-map-open-link" href="https://maps.app.goo.gl/VXQwNeArwLVpUHRD7" target="_blank" rel="noopener noreferrer">
+                Mở Google Maps <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+              </a>
+            </header>
+            <div class="external-map-embed"><iframe data-external-src="https://maps.google.com/maps?q=S%E1%BB%91+7+Central+Street%2C+ti%E1%BB%83u+khu+Sunrise+C%2C+Khu+%C4%91%C3%B4+th%E1%BB%8B+The+Manor+Central+Park%2C+ph%C6%B0%E1%BB%9Dng+%C4%90%E1%BB%8Bnh+C%C3%B4ng%2C+H%C3%A0+N%E1%BB%99i&amp;t=&amp;z=16&amp;ie=UTF8&amp;iwloc=&amp;output=embed" title="Bản đồ Cơ sở 2 Phòng Chẩn trị YHCT Phạm Bá Tuân tại The Manor Central Park, Hà Nội" width="100%" height="290" style="border:0; display: block;" allowfullscreen="" loading="lazy"></iframe></div>
+            <footer class="contact-map-card-footer">
+              <a href="https://maps.app.goo.gl/VXQwNeArwLVpUHRD7" target="_blank" rel="noopener noreferrer" class="btn btn-gold btn-sm">
+                <i class="fa-solid fa-diamond-turn-right" aria-hidden="true"></i> Chỉ Đường Đến Cơ Sở 2
+              </a>
+            </footer>
+          </article>
+        </div>
+      </section>
     </div>
   </section>
 
@@ -245,7 +277,7 @@
           <div class="footer-contact-list">
             <div class="footer-contact-item">
               <i class="fa-solid fa-location-dot"></i>
-              <span><strong>Địa chỉ:</strong> <a href="https://maps.app.goo.gl/YcEXzSeFVz9KftD2A" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: underline;">Xóm 3, thôn Liên Hồng, xã Tân Thuận, tỉnh Hưng Yên</a></span>
+              <span><strong>Cơ sở 1:</strong> <a href="https://maps.app.goo.gl/YcEXzSeFVz9KftD2A" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: underline;">Xóm 3, thôn Liên Hồng, xã Tân Thuận, tỉnh Hưng Yên</a><br><strong>Cơ sở 2:</strong> <a href="https://maps.app.goo.gl/VXQwNeArwLVpUHRD7" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: underline;">Số 7 Central Street, tiểu khu Sunrise C, Khu đô thị The Manor Central Park, phường Định Công, Hà Nội</a></span>
             </div>
             <div class="footer-contact-item">
               <i class="fa-solid fa-phone-volume"></i>
@@ -279,7 +311,6 @@
             <a href="../index.html#quy-trinh"><i class="fa-solid fa-chevron-right"></i> Quy Trình Khám Tứ Chẩn</a>
             <a href="../index.html#bang-gia"><i class="fa-solid fa-chevron-right"></i> Bảng Giá Dịch Vụ Niêm Yết</a>
             <a href="duoc-lieu.html"><i class="fa-solid fa-chevron-right"></i> Nguồn Dược Liệu YHCT</a>
-            <a href="cam-nang.html"><i class="fa-solid fa-chevron-right"></i> Cẩm Nang Phòng Bệnh</a>
           </div>
         </div>
 
@@ -289,11 +320,11 @@
           <p style="color: #A2B9B1; font-size: 0.88rem;">Liên hệ trực tiếp để được giải đáp thông tin và xác nhận lịch thăm khám.</p>
           <div style="display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 20px;" aria-label="Kênh liên hệ hỗ trợ">
             <a href="tel:0865666261" class="btn btn-gold btn-sm"><i class="fa-solid fa-phone" aria-hidden="true"></i> Gọi 0865.666.261</a>
-            <a href="https://zalo.me/0865666261" target="_blank" rel="noopener noreferrer" class="btn btn-outline-gold btn-sm"><i class="fa-solid fa-comment-dots" aria-hidden="true"></i> Nhắn Zalo</a>
+            <a href="https://zalo.me/2624033253142377454" target="_blank" rel="noopener noreferrer" class="btn btn-outline-gold btn-sm"><i class="fa-solid fa-comment-dots" aria-hidden="true"></i> Nhắn Zalo</a>
           </div>
           <div class="social-links">
             <a href="https://www.facebook.com/profile.php?id=61589364804475" target="_blank" rel="noopener noreferrer" class="social-btn" title="Facebook" aria-label="Facebook"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a>
-            <a href="https://zalo.me/0865666261" target="_blank" rel="noopener noreferrer" class="social-btn" title="Zalo" aria-label="Zalo"><i class="fa-solid fa-comment-dots" aria-hidden="true"></i></a>
+            <a href="https://zalo.me/2624033253142377454" target="_blank" rel="noopener noreferrer" class="social-btn" title="Zalo" aria-label="Zalo"><i class="fa-solid fa-comment-dots" aria-hidden="true"></i></a>
           </div>
           <div style="margin-top: 24px; padding: 14px; background: rgba(255,255,255,0.05); border-radius: 8px; border: 1px solid rgba(255,255,255,0.1);">
             <span style="font-size: 0.8rem; color: var(--gold-light); font-weight: 700; display: block; margin-bottom: 4px;">GIỜ LÀM VIỆC:</span>
@@ -311,7 +342,6 @@
           <a href="../index.html">Trang chủ</a>
           <a href="gioi-thieu.html">Giới thiệu</a>
           <a href="/chuyen-khoa">Chuyên khoa</a>
-          <a href="cam-nang.html">Cẩm nang</a>
           <a href="phan-hoi.html">Phản hồi</a>
           <a href="tin-tuc.html">Tin tức</a>
           <a href="lien-he.html">Liên hệ</a>
@@ -361,7 +391,7 @@
   </div>
 
   <div class="toast-container" id="toastContainer"></div>
-<script src="../js/search-modal.js?v=20260821-1"></script>
-  <script src="/js/main.js?v=20260822-4"></script>
+<script src="../js/search-modal.js?v=20260828-1"></script>
+  <script src="/js/main.js?v=20260828-5"></script>
 </body>
 </html>

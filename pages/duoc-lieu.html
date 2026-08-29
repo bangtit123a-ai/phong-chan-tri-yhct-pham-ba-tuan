@@ -1,13 +1,9 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-  <script src="/js/consent-mode.js?v=20260821-1"></script>
+  <script src="/js/consent-mode.js?v=20260828-1"></script>
   <!-- Google Tag Manager -->
-  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-  })(window,document,'script','dataLayer','GTM-NRRK8CDW');</script>
+  <script>window.PBTConsent?.loadTagManager?.('GTM-NRRK8CDW');</script>
   <!-- End Google Tag Manager -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -24,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <link rel="stylesheet" href="/css/style.css?v=20260822-2">
+  <link rel="stylesheet" href="/css/style.css?v=20260828-2">
   <style>
     /* Specific Page Styles for Dược Liệu */
     .herb-hero {
@@ -342,7 +338,7 @@
         </div>
         <div class="top-bar-item">
           <i class="fa-solid fa-location-dot"></i>
-          <span>Địa chỉ: Xóm 3, thôn Liên Hồng, xã Tân Thuận, tỉnh Hưng Yên</span>
+          <span><a class="top-bar-address-link" href="https://maps.app.goo.gl/YcEXzSeFVz9KftD2A" target="_blank" rel="noopener noreferrer" aria-label="Mở Google Maps Cơ sở 1 tại Hưng Yên">Cơ sở 1: Hưng Yên</a><span aria-hidden="true"> · </span><a class="top-bar-address-link" href="https://maps.app.goo.gl/VXQwNeArwLVpUHRD7" target="_blank" rel="noopener noreferrer" aria-label="Mở Google Maps Cơ sở 2 tại The Manor Central Park, Hà Nội">Cơ sở 2: The Manor Central Park, Hà Nội</a></span>
         </div>
       </div>
       <div class="top-bar-actions">
@@ -389,9 +385,8 @@
             <a href="/chuyen-khoa/ho-tro-nguoi-benh-u" class="dropdown-link"><i class="fa-solid fa-shield-virus"></i> Hỗ Trợ Người Bệnh U</a>
           </div>
         </div>
-        <div class="nav-item"><a href="/pages/cam-nang.html" class="nav-link">Cẩm Nang Sức Khỏe</a></div>
         <div class="nav-item"><a href="/pages/phan-hoi.html" class="nav-link">Phản Hồi Người Bệnh</a></div>
-        <div class="nav-item"><a href="/pages/tin-tuc.html" class="nav-link">Tin Tức & Bài Viết</a></div>
+        <div class="nav-item"><a href="/pages/tin-tuc.html" class="nav-link">Tin Tức</a></div>
         <div class="nav-item"><a href="/pages/lien-he.html" class="nav-link">Liên Hệ</a></div>
         <div class="nav-item"><a href="/pages/tuyen-dung.html" class="nav-link">Tuyển Dụng</a></div>
       </nav>
@@ -767,7 +762,7 @@
           <div class="footer-contact-list">
             <div class="footer-contact-item">
               <i class="fa-solid fa-location-dot"></i>
-              <span><strong>Địa chỉ:</strong> <a href="https://maps.app.goo.gl/YcEXzSeFVz9KftD2A" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: underline;">Xóm 3, thôn Liên Hồng, xã Tân Thuận, tỉnh Hưng Yên</a></span>
+              <span><strong>Cơ sở 1:</strong> <a href="https://maps.app.goo.gl/YcEXzSeFVz9KftD2A" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: underline;">Xóm 3, thôn Liên Hồng, xã Tân Thuận, tỉnh Hưng Yên</a><br><strong>Cơ sở 2:</strong> <a href="https://maps.app.goo.gl/VXQwNeArwLVpUHRD7" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: underline;">Số 7 Central Street, tiểu khu Sunrise C, Khu đô thị The Manor Central Park, phường Định Công, Hà Nội</a></span>
             </div>
             <div class="footer-contact-item">
               <i class="fa-solid fa-phone-volume"></i>
@@ -801,7 +796,6 @@
             <a href="/#quy-trinh"><i class="fa-solid fa-chevron-right"></i> Quy Trình Khám Tứ Chẩn</a>
             <a href="/#bang-gia"><i class="fa-solid fa-chevron-right"></i> Bảng Giá Dịch Vụ Niêm Yết</a>
             <a href="/gioi-thieu/nguon-duoc-lieu"><i class="fa-solid fa-chevron-right"></i> Nguồn Dược Liệu YHCT</a>
-            <a href="/pages/cam-nang.html"><i class="fa-solid fa-chevron-right"></i> Cẩm Nang Phòng Bệnh</a>
           </div>
         </div>
 
@@ -811,11 +805,11 @@
           <p style="color: #A2B9B1; font-size: 0.88rem;">Liên hệ trực tiếp để được giải đáp thông tin và xác nhận lịch thăm khám.</p>
           <div style="display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 20px;" aria-label="Kênh liên hệ hỗ trợ">
             <a href="tel:0865666261" class="btn btn-gold btn-sm"><i class="fa-solid fa-phone" aria-hidden="true"></i> Gọi 0865.666.261</a>
-            <a href="https://zalo.me/0865666261" target="_blank" rel="noopener noreferrer" class="btn btn-outline-gold btn-sm"><i class="fa-solid fa-comment-dots" aria-hidden="true"></i> Nhắn Zalo</a>
+            <a href="https://zalo.me/2624033253142377454" target="_blank" rel="noopener noreferrer" class="btn btn-outline-gold btn-sm"><i class="fa-solid fa-comment-dots" aria-hidden="true"></i> Nhắn Zalo</a>
           </div>
           <div class="social-links">
             <a href="https://www.facebook.com/profile.php?id=61589364804475" target="_blank" rel="noopener noreferrer" class="social-btn" title="Facebook" aria-label="Facebook"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a>
-            <a href="https://zalo.me/0865666261" target="_blank" rel="noopener noreferrer" class="social-btn" title="Zalo" aria-label="Zalo"><i class="fa-solid fa-comment-dots" aria-hidden="true"></i></a>
+            <a href="https://zalo.me/2624033253142377454" target="_blank" rel="noopener noreferrer" class="social-btn" title="Zalo" aria-label="Zalo"><i class="fa-solid fa-comment-dots" aria-hidden="true"></i></a>
           </div>
           <div style="margin-top: 24px; padding: 14px; background: rgba(255,255,255,0.05); border-radius: 8px; border: 1px solid rgba(255,255,255,0.1);">
             <span style="font-size: 0.8rem; color: var(--gold-light); font-weight: 700; display: block; margin-bottom: 4px;">GIỜ LÀM VIỆC:</span>
@@ -833,7 +827,6 @@
           <a href="/">Trang chủ</a>
           <a href="/gioi-thieu">Giới thiệu</a>
           <a href="/chuyen-khoa">Chuyên khoa</a>
-          <a href="/pages/cam-nang.html">Cẩm nang</a>
           <a href="/pages/phan-hoi.html">Phản hồi</a>
           <a href="/pages/tin-tuc.html">Tin tức</a>
           <a href="/pages/lien-he.html">Liên hệ</a>
@@ -896,8 +889,8 @@
   </div>
 
   <div class="toast-container" id="toastContainer"></div>
-<script src="../js/search-modal.js?v=20260821-1"></script>
-  <script src="/js/main.js?v=20260822-4"></script>
+<script src="../js/search-modal.js?v=20260828-1"></script>
+  <script src="/js/main.js?v=20260828-5"></script>
   <script>
     // Dữ liệu chi tiết 8 vị thuốc thường dùng
     const HERBS_DATA = [

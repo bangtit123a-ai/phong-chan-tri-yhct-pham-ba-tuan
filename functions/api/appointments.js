@@ -1,6 +1,6 @@
 const MAX_BODY_BYTES = 12 * 1024;
 const DEFAULT_SERVICE = 'Khám & Tư Vấn YHCT';
-const CURRENT_PRIVACY_POLICY_VERSION = '2026-08-21';
+const CURRENT_PRIVACY_POLICY_VERSION = '2026-08-28';
 const SUPPORTED_PRIVACY_POLICY_VERSIONS = new Set([CURRENT_PRIVACY_POLICY_VERSION]);
 const MAX_CONSENT_AGE_MS = 24 * 60 * 60 * 1000;
 const CONSENT_FUTURE_TOLERANCE_MS = 5 * 60 * 1000;
@@ -335,8 +335,9 @@ function isAllowedTurnstileHostname(hostname) {
 }
 
 async function verifyTurnstile(env, { token, rawIp, idempotencyKey, requestHostname }) {
-  if (!env.TURNSTILE_SECRET || !token) {
-    return; // Turnstile disabled or bypassed
+  if (!env.TURNSTILE_SECRET) {
+    logError('Turnstile secret is not configured');
+    throw new RequestError(503, 'Kênh tiếp nhận lịch hẹn đang được cấu hình.');
   }
 
   const controller = new AbortController();
@@ -834,7 +835,7 @@ export async function onRequest(context) {
       logError('Lead persistence binding or hash secret is not configured');
       return jsonResponse({ ok: false, message: 'Kênh tiếp nhận lịch hẹn đang được cấu hình.' }, 503);
     }
-    if (!env.TELEGRAM_BOT_TOKEN || !env.TELEGRAM_CHAT_ID) {
+    if (!env.TELEGRAM_BOT_TOKEN || !env.TELEGRAM_CHAT_ID || !env.TURNSTILE_SECRET) {
       logError('Appointment delivery or Turnstile secrets are not configured');
       return jsonResponse({ ok: false, message: 'Kênh tiếp nhận lịch hẹn đang được cấu hình.' }, 503);
     }

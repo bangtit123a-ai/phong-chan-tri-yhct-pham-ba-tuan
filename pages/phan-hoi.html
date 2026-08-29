@@ -1,17 +1,13 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-  <script src="/js/consent-mode.js?v=20260821-1"></script>
+  <script src="/js/consent-mode.js?v=20260828-1"></script>
   <!-- Google Tag Manager -->
-  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-  })(window,document,'script','dataLayer','GTM-NRRK8CDW');</script>
+  <script>window.PBTConsent?.loadTagManager?.('GTM-NRRK8CDW');</script>
   <!-- End Google Tag Manager -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="canonical" href="https://dongyphambatuan.com/pages/phan-hoi">
+  <link rel="canonical" href="https://dongyphambatuan.com/phan-hoi">
   <link rel="icon" type="image/png" sizes="512x512" href="/favicon.png">
   <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
   <link rel="shortcut icon" type="image/x-icon" href="/favicon.ico">
@@ -24,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <link rel="stylesheet" href="/css/style.css?v=20260822-2">
+  <link rel="stylesheet" href="/css/style.css?v=20260828-2">
 </head>
 <body>
   <!-- Google Tag Manager (noscript) -->
@@ -40,7 +36,7 @@
         </div>
         <div class="top-bar-item">
           <i class="fa-solid fa-location-dot"></i>
-          <span>Địa chỉ: Xóm 3, thôn Liên Hồng, xã Tân Thuận, tỉnh Hưng Yên</span>
+          <span><a class="top-bar-address-link" href="https://maps.app.goo.gl/YcEXzSeFVz9KftD2A" target="_blank" rel="noopener noreferrer" aria-label="Mở Google Maps Cơ sở 1 tại Hưng Yên">Cơ sở 1: Hưng Yên</a><span aria-hidden="true"> · </span><a class="top-bar-address-link" href="https://maps.app.goo.gl/VXQwNeArwLVpUHRD7" target="_blank" rel="noopener noreferrer" aria-label="Mở Google Maps Cơ sở 2 tại The Manor Central Park, Hà Nội">Cơ sở 2: The Manor Central Park, Hà Nội</a></span>
         </div>
       </div>
       <div class="top-bar-actions">
@@ -87,9 +83,8 @@
             <a href="/chuyen-khoa/ho-tro-nguoi-benh-u" class="dropdown-link"><i class="fa-solid fa-shield-virus"></i> Hỗ Trợ Người Bệnh U</a>
           </div>
         </div>
-        <div class="nav-item"><a href="cam-nang.html" class="nav-link">Cẩm Nang Sức Khỏe</a></div>
         <div class="nav-item"><a href="phan-hoi.html" class="nav-link active">Phản Hồi Người Bệnh</a></div>
-        <div class="nav-item"><a href="tin-tuc.html" class="nav-link">Tin Tức & Bài Viết</a></div>
+        <div class="nav-item"><a href="tin-tuc.html" class="nav-link">Tin Tức</a></div>
         <div class="nav-item"><a href="lien-he.html" class="nav-link">Liên Hệ</a></div>
         <div class="nav-item"><a href="tuyen-dung.html" class="nav-link">Tuyển Dụng</a></div>
       </nav>
@@ -112,7 +107,7 @@
   <!-- Banner -->
   <section style="background: linear-gradient(135deg, #083427 0%, #0D4E3A 100%); padding: 65px 0; color: #FFF; text-align: center;">
     <div class="container">
-      <span class="section-badge" style="background: rgba(198,154,57,0.25); color: var(--gold-light); border-color: var(--gold);">Hiệu Quả Thực Tế</span>
+      <span class="section-badge" style="background: rgba(198,154,57,0.25); color: var(--gold-light); border-color: var(--gold);">Chia Sẻ Người Bệnh</span>
       <h1 style="color: #FFF; margin-top: 10px; font-size: 2.4rem;">Phản Hồi & Câu Chuyện Người Bệnh</h1>
       <p style="color: #D1E5DE; max-width: 720px; margin: 12px auto 0 auto; font-size: 1.02rem; line-height: 1.6;">
         Những chia sẻ cá nhân về quá trình thăm khám và chăm sóc sức khỏe tại Phòng Chẩn trị YHCT Phạm Bá Tuân.
@@ -126,12 +121,157 @@
     <span id="phan-hoi-xuong-khop"></span>
     <span id="phan-hoi-benh-u"></span>
     <div class="container">
-      <div class="section-header">
+      <div class="section-header" style="margin-bottom: clamp(24px, 2vw, 28px);">
         <span class="section-badge">Phản Hồi Người Bệnh</span>
         <h2 class="section-title">Video Và Chia Sẻ Thực Tế</h2>
       </div>
+      <p class="patient-feedback-disclaimer" style="margin-bottom: 20px;">Nội dung dưới đây là trải nghiệm cá nhân do từng người bệnh chia sẻ, không phải cam kết về hiệu quả điều trị. Mức độ cải thiện và kết quả có thể khác nhau tùy nguyên nhân, tình trạng, cơ địa và mức độ tuân thủ. Người bệnh cần được thăm khám trước khi lựa chọn phương pháp điều trị.</p>
 
       <div class="patient-story-compact-grid">
+        <!-- Phản hồi Chị Vân - Hiếm muộn -->
+        <article class="patient-story-card">
+          <div class="video-embed-wrapper">
+            <iframe data-external-src="https://www.youtube-nocookie.com/embed/ovApYuw0-5Y" title="Chị Vân chia sẻ cảm nhận và hy vọng trên hành trình tìm con" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+          </div>
+          <div class="patient-story-body">
+            <div class="patient-story-head">
+              <div class="patient-story-avatar"><i class="fa-solid fa-baby"></i></div>
+              <div class="patient-story-heading">
+                <h3 class="patient-story-name">Chị Vân</h3>
+                <span class="patient-story-tag"><i class="fa-solid fa-baby"></i> Cảm nhận và hy vọng trên hành trình tìm con</span>
+              </div>
+            </div>
+            <p class="patient-story-text">“Chị Vân chia sẻ cảm nhận cá nhân và những hy vọng của mình trong hành trình tìm con. Mỗi trường hợp hiếm muộn cần được thăm khám, đánh giá nguyên nhân và tư vấn riêng.”</p>
+            <a class="patient-story-detail-link" href="/phan-hoi/hiem-muon/chi-van-chia-se-cam-nhan-va-hy-vong-tren-hanh-trinh-tim-con/">Xem phản hồi chi tiết <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          </div>
+        </article>
+
+        <!-- Phản hồi hai chị em tại Thanh Hóa - Hiếm muộn -->
+        <article class="patient-story-card">
+          <div class="video-embed-wrapper">
+            <iframe data-external-src="https://www.youtube-nocookie.com/embed/xk1sB-nDe2I" title="Hai chị em tại Thanh Hóa chia sẻ hành trình hiếm muộn" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+          </div>
+          <div class="patient-story-body">
+            <div class="patient-story-head">
+              <div class="patient-story-avatar"><i class="fa-solid fa-baby"></i></div>
+              <div class="patient-story-heading">
+                <h3 class="patient-story-name">Hai chị em tại Thanh Hóa</h3>
+                <span class="patient-story-tag"><i class="fa-solid fa-baby"></i> Hai hành trình tìm con</span>
+              </div>
+            </div>
+            <p class="patient-story-text">“Hai chị em tại Thanh Hóa kể lại trải nghiệm trong hành trình tìm con. Theo lời chia sẻ trong video, cả hai từng gặp tình trạng liên quan đến tắc vòi trứng; một trường hợp kèm dính buồng tử cung. Đây là trải nghiệm cá nhân do hai chị trực tiếp chia sẻ.”</p>
+            <a class="patient-story-detail-link" href="/phan-hoi/hiem-muon/hai-chi-em-thanh-hoa-chia-se-hanh-trinh-hiem-muon/">Xem phản hồi chi tiết <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          </div>
+        </article>
+
+        <!-- Phản hồi Chị Yến - Hiếm muộn -->
+        <article class="patient-story-card">
+          <div class="video-embed-wrapper">
+            <iframe data-external-src="https://www.youtube-nocookie.com/embed/Nw2WBJ7wLgw" title="Chị Yến chia sẻ những khó khăn trong hành trình tìm con" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+          </div>
+          <div class="patient-story-body">
+            <div class="patient-story-head">
+              <div class="patient-story-avatar"><i class="fa-solid fa-baby"></i></div>
+              <div class="patient-story-heading">
+                <h3 class="patient-story-name">Chị Yến</h3>
+                <span class="patient-story-tag"><i class="fa-solid fa-baby"></i> Những khó khăn trong hành trình tìm con</span>
+              </div>
+            </div>
+            <p class="patient-story-text">“Chị Yến chia sẻ những khó khăn và áp lực từ gia đình trong hành trình tìm con. Đây là trải nghiệm cá nhân do chị trực tiếp chia sẻ.”</p>
+            <a class="patient-story-detail-link" href="/phan-hoi/hiem-muon/chi-yen-chia-se-nhung-kho-khan-trong-hanh-trinh-tim-con/">Xem phản hồi chi tiết <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          </div>
+        </article>
+
+        <!-- Phản hồi Chú Hoan - Suy giãn tĩnh mạch -->
+        <article class="patient-story-card">
+          <div class="video-embed-wrapper">
+            <iframe data-external-src="https://www.youtube-nocookie.com/embed/naRVJMEhY3k" title="Chú Hoan chia sẻ cảm nhận về suy giãn tĩnh mạch" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+          </div>
+          <div class="patient-story-body">
+            <div class="patient-story-head">
+              <div class="patient-story-avatar"><i class="fa-solid fa-person-walking"></i></div>
+              <div class="patient-story-heading">
+                <h3 class="patient-story-name">Chú Hoan</h3>
+                <span class="patient-story-tag"><i class="fa-solid fa-heart-pulse"></i> Suy Giãn Tĩnh Mạch</span>
+              </div>
+            </div>
+            <p class="patient-story-text">“Chú Hoan chia sẻ cảm nhận cá nhân trong quá trình chăm sóc và theo dõi tình trạng suy giãn tĩnh mạch.”</p>
+            <a class="patient-story-detail-link" href="/phan-hoi/suy-gian-tinh-mach/chu-hoan-chia-se-cam-nhan-ve-suy-gian-tinh-mach/">Xem phản hồi chi tiết <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          </div>
+        </article>
+
+        <!-- Phản hồi Cô Thúy - Suy giãn tĩnh mạch -->
+        <article class="patient-story-card">
+          <div class="video-embed-wrapper">
+            <iframe data-external-src="https://www.youtube-nocookie.com/embed/c_HhJYVMUfY" title="Cô Thúy chia sẻ cảm nhận về tình trạng suy giãn tĩnh mạch" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+          </div>
+          <div class="patient-story-body">
+            <div class="patient-story-head">
+              <div class="patient-story-avatar"><i class="fa-solid fa-person-walking"></i></div>
+              <div class="patient-story-heading">
+                <h3 class="patient-story-name">Cô Thúy</h3>
+                <span class="patient-story-tag"><i class="fa-solid fa-heart-pulse"></i> Suy Giãn Tĩnh Mạch</span>
+              </div>
+            </div>
+            <p class="patient-story-text">“Cô Thúy chia sẻ cảm nhận thực tế của bản thân trong quá trình chăm sóc và theo dõi tình trạng suy giãn tĩnh mạch.”</p>
+            <a class="patient-story-detail-link" href="/phan-hoi/suy-gian-tinh-mach/co-thuy-chia-se-cam-nhan-ve-tinh-trang-suy-gian-tinh-mach/">Xem phản hồi chi tiết <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          </div>
+        </article>
+
+        <!-- Phản hồi Cô Hợi -->
+        <article class="patient-story-card">
+          <div class="video-embed-wrapper">
+            <iframe data-external-src="https://www.youtube-nocookie.com/embed/vDJ_64R8djI" title="Cảm nhận của cô Hợi sau quá trình điều trị suy giãn tĩnh mạch" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+          </div>
+          <div class="patient-story-body">
+            <div class="patient-story-head">
+              <div class="patient-story-avatar"><i class="fa-solid fa-person-walking"></i></div>
+              <div class="patient-story-heading">
+                <h3 class="patient-story-name">Cô Hợi</h3>
+                <span class="patient-story-tag"><i class="fa-solid fa-heart-pulse"></i> Suy Giãn Tĩnh Mạch</span>
+              </div>
+            </div>
+            <p class="patient-story-text">“Cô Hợi chia sẻ trải nghiệm cá nhân về tình trạng nặng chân và những thay đổi tự cảm nhận trong quá trình điều trị, chăm sóc suy giãn tĩnh mạch.”</p>
+            <a class="patient-story-detail-link" href="/phan-hoi/suy-gian-tinh-mach/co-hoi-chia-se-cam-nhan-sau-qua-trinh-dieu-tri-suy-gian-tinh-mach/">Xem phản hồi chi tiết <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          </div>
+        </article>
+
+        <!-- Phản hồi Cô Thu - Duy Tiên, Hà Nam -->
+        <article class="patient-story-card">
+          <div class="video-embed-wrapper">
+            <iframe data-external-src="https://www.youtube-nocookie.com/embed/VrLosx950RU" title="Hành trình thăm khám và theo dõi suy giãn tĩnh mạch của Cô Thu – Duy Tiên, Hà Nam" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+          </div>
+          <div class="patient-story-body">
+            <div class="patient-story-head">
+              <div class="patient-story-avatar"><i class="fa-solid fa-person-walking"></i></div>
+              <div class="patient-story-heading">
+                <h3 class="patient-story-name">Cô Thu – Duy Tiên, Hà Nam</h3>
+                <span class="patient-story-tag"><i class="fa-solid fa-heart-pulse"></i> Xương Khớp &amp; Suy Giãn Tĩnh Mạch</span>
+              </div>
+            </div>
+            <p class="patient-story-text">“Cô Thu chia sẻ trải nghiệm cá nhân trong quá trình thăm khám và theo dõi đồng thời tình trạng xương khớp và suy giãn tĩnh mạch tại Phòng Chẩn trị YHCT Phạm Bá Tuân. Video ghi lại trực tiếp cảm nhận của cô về quá trình được tư vấn, chăm sóc và theo dõi tại phòng khám.”</p>
+            <a class="patient-story-detail-link" href="/phan-hoi/suy-gian-tinh-mach/co-thu-duy-tien-ha-nam-chia-se-tham-kham-suy-gian-tinh-mach/">Xem phản hồi chi tiết <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          </div>
+        </article>
+
+        <!-- Phản hồi Bác Khôi -->
+        <article class="patient-story-card">
+          <div class="video-embed-wrapper">
+            <iframe data-external-src="https://www.youtube-nocookie.com/embed/PBk4HmkHk8Y" title="Bác Khôi chia sẻ trải nghiệm thực tế khi chăm sóc suy giãn tĩnh mạch" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+          </div>
+          <div class="patient-story-body">
+            <div class="patient-story-head">
+              <div class="patient-story-avatar"><i class="fa-solid fa-person-walking"></i></div>
+              <div class="patient-story-heading">
+                <h3 class="patient-story-name">Bác Khôi</h3>
+                <span class="patient-story-tag"><i class="fa-solid fa-heart-pulse"></i> Suy Giãn Tĩnh Mạch</span>
+              </div>
+            </div>
+            <p class="patient-story-text">“Bác Khôi trực tiếp chia sẻ trải nghiệm cá nhân trong quá trình quan tâm, thăm khám và chăm sóc tình trạng suy giãn tĩnh mạch tại Phòng Chẩn trị YHCT Phạm Bá Tuân.”</p>
+            <a class="patient-story-detail-link" href="/phan-hoi/suy-gian-tinh-mach/bac-khoi-chia-se-trai-nghiem-thuc-te-suy-gian-tinh-mach/">Xem phản hồi chi tiết <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          </div>
+        </article>
+
         <!-- Phản hồi Bác Phấn - Hà Nam -->
         <article class="patient-story-card">
           <div class="video-embed-wrapper">
@@ -146,6 +286,7 @@
               </div>
             </div>
             <p class="patient-story-text">“Từng đi khám và điều trị ở nhiều bệnh viện lớn nhưng đôi chân tôi vẫn thường xuyên đau nhức, co cứng và căng tức như muốn nổ tung, đi lại hay ngồi xe máy đều rất khổ sở. Nhờ người quen giới thiệu và kiên trì sử dụng bài thuốc thảo dược Đông y, tình trạng căng tức và đau buốt đã thuyên giảm rõ rệt, chân nhẹ nhõm và đi lại dễ dàng hơn rất nhiều. Đặc biệt, thuốc rất dễ uống và luôn được phòng khám tận tình theo dõi, tư vấn trong suốt quá trình điều trị.”</p>
+            <a class="patient-story-detail-link" href="/phan-hoi/suy-gian-tinh-mach/bac-phan-ha-nam-chia-se-suy-gian-tinh-mach-sau/">Xem phản hồi chi tiết <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
           </div>
         </article>
         <article class="patient-story-card">
@@ -161,6 +302,7 @@
               </div>
             </div>
             <p class="patient-story-text">“Bác Vi Mạnh Dũng (72 tuổi, Bắc Giang) chia sẻ về hành trình 7 năm bị suy giãn tĩnh mạch sâu hành hạ. Sau khi điều trị, chân bác đã hết sưng phù, không còn lạnh, dứt hẳn các cơn chuột rút đêm và đi lại nhẹ nhàng hơn.”</p>
+            <a class="patient-story-detail-link" href="/phan-hoi/suy-gian-tinh-mach/bac-vi-manh-dung-bac-giang-chia-se-hanh-trinh-vuot-qua-suy-gian-tinh-mach-sau-va-huyet-khoi/">Xem phản hồi chi tiết <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
           </div>
         </article>
 
@@ -178,6 +320,7 @@
               </div>
             </div>
             <p class="patient-story-text">“Chị Đỗ Thị Hòa, 51 tuổi, Gia Lai từng bị giãn tĩnh mạch với tình trạng chân sưng, đau nhức, tê và đi lại khó khăn. Theo chia sẻ của chị, sau khi sử dụng liệu trình tại <strong>Phòng Chẩn trị YHCT Phạm Bá Tuân</strong>, các triệu chứng dần cải thiện và hiện chị đã có thể đi lại, làm việc bình thường.”</p>
+            <a class="patient-story-detail-link" href="/phan-hoi/suy-gian-tinh-mach/chi-do-thi-hoa-gia-lai-chia-se-suy-gian-tinh-mach/">Xem phản hồi chi tiết <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
           </div>
         </article>
 
@@ -194,6 +337,7 @@
               </div>
             </div>
             <p class="patient-story-text">“Sau quá trình điều trị K phổi khiến cơ thể suy nhược, bác Phạm Viết Thành biết đến chương trình hỗ trợ người bệnh ung thư của <strong>Phòng Chẩn trị YHCT Phạm Bá Tuân</strong> qua một cơ duyên từ người thân. Theo chia sẻ trong video, sau một thời gian sử dụng thuốc hỗ trợ, bác cảm nhận tình trạng tê tay chân giảm, cơ thể có lực và thể trạng tốt hơn trước.”</p>
+            <a class="patient-story-detail-link" href="/phan-hoi/ho-tro-nguoi-benh-u/bac-pham-viet-thanh-chia-se-ho-tro-the-trang-sau-dieu-tri-k-phoi/">Xem phản hồi chi tiết <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
           </div>
         </article>
 
@@ -210,6 +354,7 @@
               </div>
             </div>
             <p class="patient-story-text">“Trong video, chị Hoa kể lại thời gian mong con, việc từng được thông báo tắc hai bên vòi trứng và hành trình chăm sóc sức khỏe trước khi có em bé. Đây là trải nghiệm cá nhân do chị trực tiếp chia sẻ.”</p>
+            <a class="patient-story-detail-link" href="/phan-hoi/hiem-muon/chi-hoa-thai-nguyen-chia-se-hanh-trinh-sau-4-nam-hiem-muon/">Xem phản hồi chi tiết <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
           </div>
         </article>
 
@@ -227,30 +372,30 @@
               </div>
             </div>
             <p class="patient-story-text">“Sau tai biến, anh Quỳnh từng gặp tình trạng liệt nửa người, tê bì tay chân, mất cảm giác, khó cầm nắm và gần như không thể tự đi lại, nhiều sinh hoạt hằng ngày phải nhờ vợ con hỗ trợ. Sau một thời gian điều trị kết hợp tập luyện phục hồi vận động, anh chia sẻ tình trạng tê bì đã giảm dần, tay chân bắt đầu có cảm giác và cử động tốt hơn. Hiện anh đã có thể tự cầm nắm, đi lại và làm một số công việc tại nhà, đồng thời tiếp tục quá trình phục hồi sức khỏe.”</p>
+            <a class="patient-story-detail-link" href="/phan-hoi/phuc-hoi-van-dong/anh-phu-quynh-khanh-hoa-chia-se-phuc-hoi-van-dong-sau-tai-bien/">Xem phản hồi chi tiết <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
           </div>
         </article>
 
         <article class="patient-story-card">
           <div class="video-embed-wrapper"><iframe data-external-src="https://www.youtube-nocookie.com/embed/Nep0B4HqH8o" title="Chia sẻ quá trình chăm sóc suy giãn tĩnh mạch chi dưới" allowfullscreen loading="lazy"></iframe></div>
-          <div class="patient-story-body"><div class="patient-story-head"><div class="patient-story-avatar"><i class="fa-solid fa-person-walking"></i></div><div class="patient-story-heading"><h3 class="patient-story-name">Chia sẻ quá trình chăm sóc suy giãn tĩnh mạch chi dưới</h3><span class="patient-story-tag"><i class="fa-solid fa-heart-pulse"></i> Suy Giãn Tĩnh Mạch</span></div></div><p class="patient-story-text">“Người bệnh chia sẻ những thay đổi tự cảm nhận về tình trạng nặng chân, tê buốt và phù trong quá trình chăm sóc.”</p></div>
+          <div class="patient-story-body"><div class="patient-story-head"><div class="patient-story-avatar"><i class="fa-solid fa-person-walking"></i></div><div class="patient-story-heading"><h3 class="patient-story-name">Chia sẻ quá trình chăm sóc suy giãn tĩnh mạch chi dưới</h3><span class="patient-story-tag"><i class="fa-solid fa-heart-pulse"></i> Suy Giãn Tĩnh Mạch</span></div></div><p class="patient-story-text">“Người bệnh chia sẻ những thay đổi tự cảm nhận về tình trạng nặng chân, tê buốt và phù trong quá trình chăm sóc.”</p><a class="patient-story-detail-link" href="/phan-hoi/suy-gian-tinh-mach/co-pham-thi-uyen-thai-binh-chia-se-hanh-trinh-cai-thien-suy-gian-tinh-mach/">Xem phản hồi chi tiết <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></div>
         </article>
 
         <article class="patient-story-card">
           <div class="video-embed-wrapper"><iframe data-external-src="https://www.youtube-nocookie.com/embed/zEXE40EyIUQ" title="Cảm nhận về tình trạng chuột rút ban đêm và gân xanh" allowfullscreen loading="lazy"></iframe></div>
-          <div class="patient-story-body"><div class="patient-story-head"><div class="patient-story-avatar"><i class="fa-solid fa-person-walking"></i></div><div class="patient-story-heading"><h3 class="patient-story-name">Cảm nhận về tình trạng chuột rút ban đêm và gân xanh</h3><span class="patient-story-tag"><i class="fa-solid fa-heart-pulse"></i> Suy Giãn Tĩnh Mạch</span></div></div><p class="patient-story-text">“Người bệnh kể lại trải nghiệm cá nhân trong quá trình thăm khám, chăm sóc và theo dõi tình trạng chân.”</p></div>
+          <div class="patient-story-body"><div class="patient-story-head"><div class="patient-story-avatar"><i class="fa-solid fa-person-walking"></i></div><div class="patient-story-heading"><h3 class="patient-story-name">Cảm nhận về tình trạng chuột rút ban đêm và gân xanh</h3><span class="patient-story-tag"><i class="fa-solid fa-heart-pulse"></i> Suy Giãn Tĩnh Mạch</span></div></div><p class="patient-story-text">“Người bệnh kể lại trải nghiệm cá nhân trong quá trình thăm khám, chăm sóc và theo dõi tình trạng chân.”</p><a class="patient-story-detail-link" href="/phan-hoi/suy-gian-tinh-mach/co-pham-thi-lieu-hai-phong-chia-se-trai-nghiem-voi-cao-tuan-mach-linh/">Xem phản hồi chi tiết <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></div>
         </article>
 
         <article class="patient-story-card">
           <div class="video-embed-wrapper"><iframe data-external-src="https://www.youtube-nocookie.com/embed/JCM9sD2S6gk" title="Chia sẻ về cảm giác nặng chân trong quá trình chăm sóc" allowfullscreen loading="lazy"></iframe></div>
-          <div class="patient-story-body"><div class="patient-story-head"><div class="patient-story-avatar"><i class="fa-solid fa-person-walking"></i></div><div class="patient-story-heading"><h3 class="patient-story-name">Chia sẻ về cảm giác nặng chân trong quá trình chăm sóc</h3><span class="patient-story-tag"><i class="fa-solid fa-heart-pulse"></i> Suy Giãn Tĩnh Mạch</span></div></div><p class="patient-story-text">“Người bệnh chia sẻ những thay đổi tự ghi nhận khi vận động và đi lại trong sinh hoạt hằng ngày.”</p></div>
+          <div class="patient-story-body"><div class="patient-story-head"><div class="patient-story-avatar"><i class="fa-solid fa-person-walking"></i></div><div class="patient-story-heading"><h3 class="patient-story-name">Chia sẻ về cảm giác nặng chân trong quá trình chăm sóc</h3><span class="patient-story-tag"><i class="fa-solid fa-heart-pulse"></i> Suy Giãn Tĩnh Mạch</span></div></div><p class="patient-story-text">“Người bệnh chia sẻ những thay đổi tự ghi nhận khi vận động và đi lại trong sinh hoạt hằng ngày.”</p><a class="patient-story-detail-link" href="/phan-hoi/suy-gian-tinh-mach/thay-thich-dam-sen-chua-thien-phuc-thai-binh-chia-se-ve-suy-gian-tinh-mach/">Xem phản hồi chi tiết <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></div>
         </article>
 
         <article class="patient-story-card">
           <div class="video-embed-wrapper"><iframe data-external-src="https://www.youtube-nocookie.com/embed/EFlUTz0b1y0" title="Niềm vui của người bệnh sau khi tin tưởng điều trị YHCT" allowfullscreen loading="lazy"></iframe></div>
-          <div class="patient-story-body"><div class="patient-story-head"><div class="patient-story-avatar"><i class="fa-solid fa-person-walking"></i></div><div class="patient-story-heading"><h3 class="patient-story-name">Niềm vui của người bệnh sau khi tin tưởng điều trị YHCT</h3><span class="patient-story-tag"><i class="fa-solid fa-heart-pulse"></i> Suy Giãn Tĩnh Mạch</span></div></div><p class="patient-story-text">“Lời cảm ơn chân thành gửi tới Ông Phạm Bá Tuân và đội ngũ thầy thuốc phòng khám.”</p></div>
+          <div class="patient-story-body"><div class="patient-story-head"><div class="patient-story-avatar"><i class="fa-solid fa-person-walking"></i></div><div class="patient-story-heading"><h3 class="patient-story-name">Niềm vui của người bệnh sau khi tin tưởng điều trị YHCT</h3><span class="patient-story-tag"><i class="fa-solid fa-heart-pulse"></i> Suy Giãn Tĩnh Mạch</span></div></div><p class="patient-story-text">“Lời cảm ơn chân thành gửi tới Ông Phạm Bá Tuân và đội ngũ thầy thuốc phòng khám.”</p><a class="patient-story-detail-link" href="/phan-hoi/suy-gian-tinh-mach/nsnd-lan-huong-chia-se-ly-do-lua-chon-cao-tuan-mach-linh/">Xem phản hồi chi tiết <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></div>
         </article>
       </div>
-      <p class="patient-feedback-disclaimer">Nội dung trên là chia sẻ của từng người bệnh cụ thể. Mức độ cải thiện có thể khác nhau tùy nguyên nhân, tình trạng, cơ địa và mức độ tuân thủ. Người bệnh cần được thăm khám trước khi lựa chọn phương pháp điều trị.</p>
     </div>
   </section>
 
@@ -299,7 +444,7 @@
           <div class="footer-contact-list">
             <div class="footer-contact-item">
               <i class="fa-solid fa-location-dot"></i>
-              <span><strong>Địa chỉ:</strong> <a href="https://maps.app.goo.gl/YcEXzSeFVz9KftD2A" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: underline;">Xóm 3, thôn Liên Hồng, xã Tân Thuận, tỉnh Hưng Yên</a></span>
+              <span><strong>Cơ sở 1:</strong> <a href="https://maps.app.goo.gl/YcEXzSeFVz9KftD2A" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: underline;">Xóm 3, thôn Liên Hồng, xã Tân Thuận, tỉnh Hưng Yên</a><br><strong>Cơ sở 2:</strong> <a href="https://maps.app.goo.gl/VXQwNeArwLVpUHRD7" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: underline;">Số 7 Central Street, tiểu khu Sunrise C, Khu đô thị The Manor Central Park, phường Định Công, Hà Nội</a></span>
             </div>
             <div class="footer-contact-item">
               <i class="fa-solid fa-phone-volume"></i>
@@ -333,7 +478,6 @@
             <a href="../index.html#quy-trinh"><i class="fa-solid fa-chevron-right"></i> Quy Trình Khám Tứ Chẩn</a>
             <a href="../index.html#bang-gia"><i class="fa-solid fa-chevron-right"></i> Bảng Giá Dịch Vụ Niêm Yết</a>
             <a href="duoc-lieu.html"><i class="fa-solid fa-chevron-right"></i> Nguồn Dược Liệu YHCT</a>
-            <a href="cam-nang.html"><i class="fa-solid fa-chevron-right"></i> Cẩm Nang Phòng Bệnh</a>
           </div>
         </div>
 
@@ -343,11 +487,11 @@
           <p style="color: #A2B9B1; font-size: 0.88rem;">Liên hệ trực tiếp để được giải đáp thông tin và xác nhận lịch thăm khám.</p>
           <div style="display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 20px;" aria-label="Kênh liên hệ hỗ trợ">
             <a href="tel:0865666261" class="btn btn-gold btn-sm"><i class="fa-solid fa-phone" aria-hidden="true"></i> Gọi 0865.666.261</a>
-            <a href="https://zalo.me/0865666261" target="_blank" rel="noopener noreferrer" class="btn btn-outline-gold btn-sm"><i class="fa-solid fa-comment-dots" aria-hidden="true"></i> Nhắn Zalo</a>
+            <a href="https://zalo.me/2624033253142377454" target="_blank" rel="noopener noreferrer" class="btn btn-outline-gold btn-sm"><i class="fa-solid fa-comment-dots" aria-hidden="true"></i> Nhắn Zalo</a>
           </div>
           <div class="social-links">
             <a href="https://www.facebook.com/profile.php?id=61589364804475" target="_blank" rel="noopener noreferrer" class="social-btn" title="Facebook" aria-label="Facebook"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a>
-            <a href="https://zalo.me/0865666261" target="_blank" rel="noopener noreferrer" class="social-btn" title="Zalo" aria-label="Zalo"><i class="fa-solid fa-comment-dots" aria-hidden="true"></i></a>
+            <a href="https://zalo.me/2624033253142377454" target="_blank" rel="noopener noreferrer" class="social-btn" title="Zalo" aria-label="Zalo"><i class="fa-solid fa-comment-dots" aria-hidden="true"></i></a>
           </div>
           <div style="margin-top: 24px; padding: 14px; background: rgba(255,255,255,0.05); border-radius: 8px; border: 1px solid rgba(255,255,255,0.1);">
             <span style="font-size: 0.8rem; color: var(--gold-light); font-weight: 700; display: block; margin-bottom: 4px;">GIỜ LÀM VIỆC:</span>
@@ -365,7 +509,6 @@
           <a href="../index.html">Trang chủ</a>
           <a href="gioi-thieu.html">Giới thiệu</a>
           <a href="/chuyen-khoa">Chuyên khoa</a>
-          <a href="cam-nang.html">Cẩm nang</a>
           <a href="phan-hoi.html">Phản hồi</a>
           <a href="tin-tuc.html">Tin tức</a>
           <a href="lien-he.html">Liên hệ</a>
@@ -415,7 +558,7 @@
   </div>
 
   <div class="toast-container" id="toastContainer"></div>
-<script src="../js/search-modal.js?v=20260821-1"></script>
-  <script src="/js/main.js?v=20260822-4"></script>
+<script src="../js/search-modal.js?v=20260828-1"></script>
+  <script src="/js/main.js?v=20260828-5"></script>
 </body>
 </html>

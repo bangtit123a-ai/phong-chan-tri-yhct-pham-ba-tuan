@@ -39,7 +39,7 @@ appointment fields, the browser sends:
 - `turnstileToken` from a Turnstile widget configured with action `appointment`
 - required `privacyConsentAt` (ISO timestamp no more than 24 hours old, with up
   to five minutes of clock-skew tolerance) and the currently supported
-  `privacyPolicyVersion` value `2026-08-21`
+  `privacyPolicyVersion` value `2026-08-28`
 - `attribution`, limited to `utm_source`, `utm_medium`, `utm_campaign`,
   `utm_term`, `utm_content`, `gclid`, and `fbclid`
 

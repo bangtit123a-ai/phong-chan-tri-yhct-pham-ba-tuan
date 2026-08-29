@@ -1,5 +1,5 @@
 const MAX_BODY_BYTES = 12 * 1024;
-const CURRENT_PRIVACY_POLICY_VERSION = '2026-08-21';
+const CURRENT_PRIVACY_POLICY_VERSION = '2026-08-28';
 const SUPPORTED_PRIVACY_POLICY_VERSIONS = new Set([CURRENT_PRIVACY_POLICY_VERSION]);
 const MAX_CONSENT_AGE_MS = 24 * 60 * 60 * 1000;
 const CONSENT_FUTURE_TOLERANCE_MS = 5 * 60 * 1000;
@@ -798,7 +798,7 @@ export async function onRequest(context) {
         503
       );
     }
-    if (!env.TELEGRAM_RECRUITMENT_BOT_TOKEN || !env.TELEGRAM_CHAT_ID) {
+    if (!env.TURNSTILE_SECRET || !env.TELEGRAM_RECRUITMENT_BOT_TOKEN || !env.TELEGRAM_CHAT_ID) {
       logError('Recruitment Turnstile or Telegram secrets are not configured');
       return jsonResponse(
         { ok: false, message: 'Kênh tiếp nhận hồ sơ đang được cấu hình.' },

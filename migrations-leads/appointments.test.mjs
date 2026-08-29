@@ -77,7 +77,7 @@ const hashInput = {
 const hashConsent = {
   at: '2026-08-21T10:00:00.000Z',
   clientAt: '2026-08-21T09:59:58.000Z',
-  policyVersion: '2026-08-21'
+  policyVersion: '2026-08-28'
 };
 const firstHashes = await __test.makeRequestHashes(
   'unit-test-hmac-key',
@@ -158,7 +158,7 @@ const basePayload = {
   service: 'Khám YHCT',
   privacyConsent: true,
   privacyConsentAt: new Date().toISOString(),
-  privacyPolicyVersion: '2026-08-21',
+  privacyPolicyVersion: '2026-08-28',
   idempotencyKey: '8e702be9-6b1b-4f4d-860e-420ae3738075',
   turnstileToken: 'test-turnstile-token',
   website: ''

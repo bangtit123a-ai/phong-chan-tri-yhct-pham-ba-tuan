@@ -4,8 +4,10 @@
   if (windowObject.PBTConsent?.apiVersion === '2') return;
 
   const STORAGE_KEY = 'pbt_consent_choice_v2';
-  const POLICY_VERSION = '2026-08-21';
+  const POLICY_VERSION = '2026-08-28';
   const VALID_CHOICES = new Set(['all', 'necessary']);
+  const requestedTagManagerContainers = new Set();
+  const loadedTagManagerContainers = new Set();
 
   windowObject.dataLayer = windowObject.dataLayer || [];
   const gtag = function gtag() {
@@ -40,6 +42,35 @@
 
   let currentChoice = readStoredChoice();
 
+  const loadRequestedTagManagers = () => {
+    if (currentChoice !== 'all' || !windowObject.document?.createElement) return false;
+
+    requestedTagManagerContainers.forEach(containerId => {
+      if (loadedTagManagerContainers.has(containerId)) return;
+
+      loadedTagManagerContainers.add(containerId);
+      windowObject.dataLayer.push({
+        'gtm.start': new Date().getTime(),
+        event: 'gtm.js'
+      });
+
+      const script = windowObject.document.createElement('script');
+      script.async = true;
+      script.src = `https://www.googletagmanager.com/gtm.js?id=${encodeURIComponent(containerId)}`;
+      script.dataset.pbtGtmContainer = containerId;
+      (windowObject.document.head || windowObject.document.documentElement).appendChild(script);
+    });
+
+    return true;
+  };
+
+  const loadTagManager = containerId => {
+    const normalized = String(containerId || '').trim();
+    if (!/^GTM-[A-Z0-9]+$/i.test(normalized)) return false;
+    requestedTagManagerContainers.add(normalized.toUpperCase());
+    return loadRequestedTagManagers();
+  };
+
   // This file is loaded synchronously before GTM on every HTML page.
   gtag('consent', 'default', consentStateFor('necessary'));
   gtag('set', 'ads_data_redaction', true);
@@ -60,6 +91,7 @@
     }
 
     gtag('consent', 'update', consentStateFor(choice));
+    if (choice === 'all') loadRequestedTagManagers();
     windowObject.dataLayer.push({
       event: 'consent_choice_updated',
       consent_choice: choice,
@@ -81,6 +113,7 @@
     storageKey: STORAGE_KEY,
     getChoice: () => currentChoice,
     hasMeasurementConsent: () => currentChoice === 'all',
+    loadTagManager,
     setChoice
   });
 })(window);

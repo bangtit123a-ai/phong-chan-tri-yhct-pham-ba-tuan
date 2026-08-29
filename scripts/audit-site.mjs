@@ -42,7 +42,7 @@ function collectSchemaTypes(value, types = new Set()) {
   return types;
 }
 
-check(htmlFiles.length === 37, `Expected 37 source HTML files, found ${htmlFiles.length}.`);
+check(htmlFiles.length === 55, `Expected 55 source HTML files, found ${htmlFiles.length}.`);
 
 for (const file of htmlFiles) {
   const path = displayPath(file);
@@ -61,15 +61,22 @@ for (const file of htmlFiles) {
   if (consentScripts[0]) consentVersions.add(consentScripts[0][1]);
   check(
     html.indexOf('consent-mode.js') >= 0
-      && html.indexOf('consent-mode.js') < html.indexOf('googletagmanager.com/gtm.js'),
-    `${path}: consent default must load before GTM.`
+      && html.indexOf('consent-mode.js') < html.indexOf("PBTConsent?.loadTagManager?.('GTM-NRRK8CDW')"),
+    `${path}: consent controller must load before the GTM consent gate.`
   );
+  check(matches(html, /PBTConsent\?\.loadTagManager\?\.\(['"]GTM-NRRK8CDW['"]\)/g).length === 1, `${path}: expected one consent-gated GTM loader.`);
+  check(!html.includes('googletagmanager.com/gtm.js'), `${path}: contains an unconditional GTM network loader.`);
   check(!html.includes('googletagmanager.com/ns.html'), `${path}: GTM noscript bypasses the consent default.`);
   check(
     !/<iframe\b[^>]*\ssrc=["']https:\/\/(?:www\.youtube(?:-nocookie)?\.com|maps\.google\.com)[^"']*["']/i.test(html),
     `${path}: a YouTube or Google Maps iframe loads before an explicit consent path.`
   );
   check(!html.includes('https://img.youtube.com'), `${path}: contains a runtime YouTube thumbnail request.`);
+  if (/pages[\\/]bai-viet-/.test(file) && html.includes('patient-feedback-disclaimer')) {
+    check(!html.includes('class="article-hero-image"'), `${path}: feedback detail pages must show video/content without a separate hero image.`);
+    check(/<link\s+rel="canonical"\s+href="https:\/\/dongyphambatuan\.com\/phan-hoi\/[^/]+\/[^/]+\/">/i.test(html), `${path}: feedback canonical URL must live under /phan-hoi/<nhom-benh>/.`);
+    check(!/<link\s+rel="canonical"\s+href="https:\/\/dongyphambatuan\.com\/bai-viet\//i.test(html), `${path}: feedback canonical URL still uses /bai-viet/.`);
+  }
 
   check(!/Xóm 3,\s*(?:Thôn|thôn) Liên Hồng,\s*xã Bách Thuận/i.test(html), `${path}: contains the former address as a current contact address.`);
   check(!/newsletter-form|Đăng ký nhận bản tin thành công/i.test(html), `${path}: contains the non-functional newsletter form.`);
@@ -105,7 +112,123 @@ for (const file of htmlFiles) {
 check(mainVersions.size === 1, `HTML files use inconsistent main.js versions: ${[...mainVersions].join(', ') || 'none'}.`);
 check(styleVersions.size === 1, `HTML files use inconsistent style.css versions: ${[...styleVersions].join(', ') || 'none'}.`);
 check(consentVersions.size === 1, `HTML files use inconsistent consent-mode.js versions: ${[...consentVersions].join(', ') || 'none'}.`);
-check(externalEmbedCount === 14, `Expected 14 consent-gated static embeds, found ${externalEmbedCount}.`);
+check(externalEmbedCount === 38, `Expected 38 consent-gated static embeds, found ${externalEmbedCount}.`);
+
+const homePage = readFileSync(join(projectRoot, 'index.html'), 'utf8');
+const aboutPage = readFileSync(join(pageDirectory, 'gioi-thieu.html'), 'utf8');
+const televisionPage = readFileSync(join(pageDirectory, 'gioi-thieu-truyen-hinh.html'), 'utf8');
+const pressPage = readFileSync(join(pageDirectory, 'gioi-thieu-goc-bao-chi.html'), 'utf8');
+const newsPage = readFileSync(join(pageDirectory, 'tin-tuc.html'), 'utf8');
+const mainSource = readFileSync(join(projectRoot, 'js', 'main.js'), 'utf8');
+const redirectsSource = readFileSync(join(projectRoot, '_redirects'), 'utf8');
+const sitemapSource = readFileSync(join(projectRoot, 'sitemap.xml'), 'utf8');
+const pressLogoPattern = /\bclass=["'][^"']*\bpress-home-logo\b[^"']*["']/gi;
+const pressPreviewPattern = /\bclass=["'][^"']*\bpress-home-preview(?=\s|["'])[^"']*["']/gi;
+check(matches(homePage, pressLogoPattern).length === 8, 'Homepage must show logos for 5 television videos and 3 featured press articles.');
+check(matches(pressPage, pressLogoPattern).length === 9, 'Press page must show logos for exactly 9 press articles.');
+check(matches(homePage, pressPreviewPattern).length === 8, 'Homepage must show previews for 5 television videos and 3 featured press articles.');
+check(matches(pressPage, pressPreviewPattern).length === 9, 'Press page must show previews for exactly 9 press articles.');
+check(matches(televisionPage, pressLogoPattern).length === 5, 'Television page must show logos for exactly 5 VTV videos.');
+check(matches(televisionPage, pressPreviewPattern).length === 5, 'Television page must show previews for exactly 5 VTV videos.');
+check(matches(aboutPage, /class=["']about-hub-card["']/gi).length === 7, 'About overview must show exactly 7 directory cards.');
+check(aboutPage.includes('class="about-hub-card" href="/gioi-thieu/truyen-hinh"'), 'About overview is missing the television card.');
+check(aboutPage.includes('class="about-hub-card" href="/gioi-thieu/goc-bao-chi"'), 'About overview is missing the press card.');
+check(mainSource.includes('href="/gioi-thieu/truyen-hinh" class="dropdown-link'), 'Shared About menu is missing the television link.');
+check(mainSource.includes('href="/gioi-thieu/goc-bao-chi" class="dropdown-link'), 'Shared About menu is missing the press link.');
+check(
+  mainSource.includes('href="/pages/tuyen-dung.html" class="nav-link${activeAttributes(\'recruitment\')}"'),
+  'Shared main menu is missing the Recruitment link.'
+);
+check(matches(mainSource, /data-article-news-topic="/g).length === 4, 'Shared News menu must contain exactly 4 disease groups.');
+check(!mainSource.includes('href="/pages/cam-nang.html"'), 'Shared site chrome still links to the removed Cẩm nang hub.');
+check(matches(newsPage, /data-news-topic="/g).length === 5, 'News hub must show All plus exactly 4 disease filters.');
+check(!newsPage.includes('data-news-type='), 'News hub still contains the former Cẩm nang/Tin tức type filter.');
+check(newsPage.includes('Tin tức chuyên khoa'), 'News hub is missing its specialty-news heading.');
+check(mainSource.includes("topicSlug: 'suy-gian-tinh-mach'"), 'The general foot-soak article is not assigned to a disease group.');
+check(redirectsSource.includes('/pages/cam-nang.html /pages/tin-tuc 301'), 'The former Cẩm nang URL does not redirect to Tin tức.');
+check(!sitemapSource.includes('/pages/cam-nang</loc>'), 'The removed Cẩm nang hub remains in the sitemap.');
+check(homePage.includes('href="/gioi-thieu/truyen-hinh" class="dropdown-link"'), 'Homepage static menu is missing the television link.');
+check(homePage.includes('href="/gioi-thieu/goc-bao-chi" class="dropdown-link"'), 'Homepage static menu is missing the press link.');
+check(homePage.includes('id="truyen-hinh" data-home-order="03"'), 'Homepage television section must appear after the medical team.');
+check(homePage.includes('id="giai-thuong" data-home-order="04"'), 'Homepage awards section must appear after television.');
+check(matches(pressPage, /\bpress-home-preview--vtv\b/gi).length === 0, 'Press page must use real VTV video frames instead of branded fallback previews.');
+for (const vtvPreviewPath of [
+  '/images/press/previews/vtv-thay-thuoc-tu-tam.webp',
+  '/images/press/previews/vtv-chung-benh-suy-gian-tinh-mach.webp',
+  '/images/press/previews/vtv-dieu-tri-suy-gian-tinh-mach-dong-y.webp'
+]) {
+  check(homePage.includes(vtvPreviewPath), `Homepage television section is missing VTV preview: ${vtvPreviewPath}.`);
+}
+for (const vtvVideoUrl of [
+  'https://vtv.vn/video/co-the-ban-noi-gi-ap-dung-dong-y-trong-dieu-tri-hiem-muon-726665.htm',
+  'https://vtv.vn/video/tuoi-cao-guong-sang-thay-thuoc-tu-tam-678063.htm',
+  'https://vtv.vn/video/song-khoe-moi-ngay-chung-benh-suy-gian-tinh-mach-646279.htm',
+  'https://vtv.vn/video/song-khoe-moi-ngay-dieu-tri-suy-gian-tinh-mach-bang-dong-y-654888.htm',
+  'https://vtv.vn/video/song-khoe-moi-ngay-phong-va-dieu-tri-suy-gian-tinh-mach-695791.htm'
+]) {
+  check(homePage.includes(vtvVideoUrl), `Homepage television section is missing VTV video: ${vtvVideoUrl}.`);
+  check(televisionPage.includes(vtvVideoUrl), `Television page is missing VTV video: ${vtvVideoUrl}.`);
+  check(!pressPage.includes(vtvVideoUrl), `VTV video must be separated from the press page: ${vtvVideoUrl}.`);
+}
+
+const feedbackOverview = readFileSync(join(pageDirectory, 'phan-hoi.html'), 'utf8');
+const feedbackCategorySource = readFileSync(join(projectRoot, 'js', 'feedback-category.js'), 'utf8');
+check(feedbackOverview.includes('youtube-nocookie.com/embed/naRVJMEhY3k'), 'Chú Hoan video is missing from the feedback overview.');
+check(feedbackCategorySource.includes("videoId: 'naRVJMEhY3k'"), 'Chú Hoan video is missing from the varicose-vein feedback category.');
+check(feedbackOverview.includes('youtube-nocookie.com/embed/VrLosx950RU'), 'Cô Thu video is missing from the feedback overview.');
+check(feedbackCategorySource.includes("videoId: 'VrLosx950RU'"), 'Cô Thu video is missing from the varicose-vein feedback category.');
+check(feedbackOverview.includes('youtube-nocookie.com/embed/PBk4HmkHk8Y'), 'Bác Khôi video is missing from the feedback overview.');
+check(feedbackCategorySource.includes("videoId: 'PBk4HmkHk8Y'"), 'Bác Khôi video is missing from the varicose-vein feedback category.');
+check(feedbackOverview.includes('youtube-nocookie.com/embed/vDJ_64R8djI'), 'Cô Hợi video is missing from the feedback overview.');
+check(feedbackCategorySource.includes("videoId: 'vDJ_64R8djI'"), 'Cô Hợi video is missing from the varicose-vein feedback category.');
+check(feedbackCategorySource.includes("videoId: 'c_HhJYVMUfY'"), 'Cô Thúy video is missing from the varicose-vein feedback category.');
+check(feedbackOverview.includes('youtube-nocookie.com/embed/c_HhJYVMUfY'), 'Cô Thúy video is missing from the feedback overview.');
+check(feedbackOverview.includes('youtube-nocookie.com/embed/Nw2WBJ7wLgw'), 'Chị Yến video is missing from the feedback overview.');
+check(feedbackCategorySource.includes("videoId: 'Nw2WBJ7wLgw'"), 'Chị Yến video is missing from the infertility feedback category.');
+check(feedbackOverview.includes('youtube-nocookie.com/embed/xk1sB-nDe2I'), 'Thanh Hóa infertility video is missing from the feedback overview.');
+check(feedbackCategorySource.includes("videoId: 'xk1sB-nDe2I'"), 'Thanh Hóa video is missing from the infertility feedback category.');
+check(
+  feedbackCategorySource.indexOf("videoId: 'xk1sB-nDe2I'") < feedbackCategorySource.indexOf("videoId: 'Nw2WBJ7wLgw'"),
+  'The Thanh Hóa infertility feedback video must appear first in its category.'
+);
+check(
+  feedbackCategorySource.indexOf("videoId: 'Nw2WBJ7wLgw'") < feedbackCategorySource.indexOf("videoId: 'a-jSbPSmweQ'"),
+  'The newest infertility feedback video must appear first in its category.'
+);
+check(
+  feedbackOverview.indexOf('youtube-nocookie.com/embed/naRVJMEhY3k') < feedbackOverview.indexOf('youtube-nocookie.com/embed/c_HhJYVMUfY'),
+  'Chú Hoan video must appear before older varicose-vein feedback on the feedback overview.'
+);
+check(
+  feedbackCategorySource.indexOf("videoId: 'naRVJMEhY3k'") < feedbackCategorySource.indexOf("videoId: 'c_HhJYVMUfY'"),
+  'Chú Hoan video must appear first in the varicose-vein category.'
+);
+check(
+  feedbackOverview.indexOf('youtube-nocookie.com/embed/c_HhJYVMUfY') < feedbackOverview.indexOf('youtube-nocookie.com/embed/vDJ_64R8djI'),
+  'Cô Thúy video must appear before older varicose-vein feedback on the feedback overview.'
+);
+check(
+  feedbackCategorySource.indexOf("videoId: 'c_HhJYVMUfY'") < feedbackCategorySource.indexOf("videoId: 'vDJ_64R8djI'"),
+  'Cô Thúy video must appear first in the varicose-vein category.'
+);
+check(
+  feedbackOverview.indexOf('youtube-nocookie.com/embed/vDJ_64R8djI') < feedbackOverview.indexOf('youtube-nocookie.com/embed/VrLosx950RU'),
+  'The newest feedback video must appear first on the feedback overview.'
+);
+check(
+  feedbackCategorySource.indexOf("videoId: 'vDJ_64R8djI'") < feedbackCategorySource.indexOf("videoId: 'VrLosx950RU'"),
+  'The newest feedback video must appear first in the varicose-vein category.'
+);
+check(matches(feedbackOverview, /class=["']patient-story-detail-link["']/gi).length === 18, 'Every feedback overview card must link to its own detail page.');
+check(feedbackCategorySource.includes('patient-story-detail-link'), 'Feedback category cards must link to their detail pages.');
+const feedbackDetailLinks = matches(feedbackOverview, /class=["']patient-story-detail-link["'][^>]*href=["']\/phan-hoi\/([^/]+)\/([^/]+)\/["']/gi);
+check(feedbackDetailLinks.length === 18, 'Every feedback card URL must use /phan-hoi/<nhom-benh>/<slug>/.');
+for (const [, category, slug] of feedbackDetailLinks) {
+  check(['suy-gian-tinh-mach', 'hiem-muon', 'ho-tro-nguoi-benh-u', 'phuc-hoi-van-dong'].includes(category), `Unknown feedback URL category: ${category}.`);
+  check(existsSync(join(pageDirectory, `bai-viet-${slug}.html`)), `Feedback detail page is missing for slug: ${slug}.`);
+}
+check(!/patient-story-detail-link[^>]*href=["']\/bai-viet\//i.test(feedbackOverview), 'Feedback overview still links to /bai-viet/.');
+check(!/detailUrl:\s*["']\/bai-viet\//i.test(feedbackCategorySource), 'Feedback category data still links to /bai-viet/.');
 
 const generator = readFileSync(join(projectRoot, 'scripts', 'generate-article-pages.mjs'), 'utf8');
 const [mainVersion] = mainVersions;
@@ -138,7 +261,7 @@ for (const name of specialtyPages) {
   check(types.has('FAQPage'), `${path}: missing FAQPage schema.`);
   check(/id=["']dat-lich["']/i.test(html), `${path}: missing booking anchor.`);
   check(/href=["']tel:0865666261["']/i.test(html), `${path}: missing telephone CTA.`);
-  check(/href=["']https:\/\/zalo\.me\/0865666261["']/i.test(html), `${path}: missing Zalo CTA.`);
+  check(/href=["']https:\/\/zalo\.me\/2624033253142377454["']/i.test(html), `${path}: missing Zalo Official Account CTA.`);
 }
 
 const tumorPage = readFileSync(join(pageDirectory, 'chuyen-khoa-ho-tro-benh-u.html'), 'utf8');
@@ -146,7 +269,25 @@ const tumorImage = 'chuyen-khoa-ho-tro-u-nen-thay-thao-duoc-v4.png';
 check(existsSync(join(projectRoot, 'images', tumorImage)), `Missing tumor-specialty image: images/${tumorImage}.`);
 check(tumorPage.includes(`/images/${tumorImage}`), 'Tumor-specialty page does not reference the approved herb/tumor image.');
 
-const mainSource = readFileSync(join(projectRoot, 'js', 'main.js'), 'utf8');
+const eveningLegArticleSlug = 'chan-nang-moi-ve-chieu-suy-gian-tinh-mach-yhct';
+check(
+  mainSource.includes(`slug: '${eveningLegArticleSlug}'`)
+    && mainSource.includes("categorySlug: 'suy-gian-tinh-mach'")
+    && mainSource.includes("contentType: 'news'"),
+  'The evening leg-heaviness article is missing from the varicose-vein news data.'
+);
+check(
+  existsSync(join(pageDirectory, `bai-viet-${eveningLegArticleSlug}.html`)),
+  'The generated evening leg-heaviness article page is missing.'
+);
+check(
+  mainSource.indexOf("youtubeUrl: 'https://youtu.be/vDJ_64R8djI'") < mainSource.indexOf("youtubeUrl: 'https://youtu.be/VrLosx950RU'"),
+  'The newest feedback article must appear first in the shared article data.'
+);
+const styleSource = readFileSync(join(projectRoot, 'css', 'style.css'), 'utf8');
+const messengerPattern = /messenger|m\.me|facebook-messenger|float-messenger/i;
+check(!messengerPattern.test(mainSource), 'Messenger code remains in main.js.');
+check(!messengerPattern.test(styleSource), 'Messenger styles remain in style.css.');
 check(mainSource.includes('resetScrollOnReload'), 'Reload-to-top behavior is missing from main.js.');
 check(mainSource.includes('595/HY-GPHN'), 'Operating license number is missing from main.js.');
 check(mainSource.includes('turnstileToken'), 'Turnstile token handling is missing from main.js.');
@@ -176,7 +317,7 @@ check(
   'Initial denied state does not clean up prior article-view markers.'
 );
 check(
-  mainSource.includes("const FORM_PRIVACY_POLICY_VERSION = '2026-08-21';"),
+  mainSource.includes("const FORM_PRIVACY_POLICY_VERSION = '2026-08-28';"),
   'Frontend form consent policy version must match the backend contract.'
 );
 check(
@@ -234,7 +375,7 @@ check(
   'Dynamic feedback videos still load YouTube before consent.'
 );
 
-for (const videoId of ['Nep0B4HqH8o', 'zEXE40EyIUQ', 'JCM9sD2S6gk', 'EFlUTz0b1y0', 'YW_2BND4bAQ', 'oMpv6Oz0GbM']) {
+for (const videoId of ['Nep0B4HqH8o', 'zEXE40EyIUQ', 'JCM9sD2S6gk', 'EFlUTz0b1y0', 'YW_2BND4bAQ', 'oMpv6Oz0GbM', 'VrLosx950RU', 'PBk4HmkHk8Y', 'vDJ_64R8djI', 'ZAiXaWDun9Q', 'a-jSbPSmweQ', 'Nw2WBJ7wLgw', 'xk1sB-nDe2I']) {
   check(
     existsSync(join(projectRoot, 'images', 'video-thumbnails', `${videoId}.jpg`)),
     `Missing local video thumbnail: images/video-thumbnails/${videoId}.jpg.`
@@ -246,10 +387,13 @@ for (const consentType of ['ad_storage', 'analytics_storage', 'ad_user_data', 'a
   check(consentSource.includes(`${consentType}: choice === 'all' ? 'granted' : 'denied'`), `Consent Mode does not gate ${consentType}.`);
 }
 check(consentSource.includes("gtag('consent', 'default'"), 'Consent Mode default command is missing.');
+check(consentSource.includes('loadTagManager'), 'Consent controller does not expose the GTM consent gate.');
+check(consentSource.includes("currentChoice !== 'all'"), 'GTM can load before measurement consent is granted.');
 
 const appointmentSource = readFileSync(join(projectRoot, 'functions', 'api', 'appointments.js'), 'utf8');
 check(appointmentSource.includes('env.LEADS_DB'), 'Appointments API does not use the LEADS_DB binding.');
 check(appointmentSource.includes('verifyTurnstile'), 'Appointments API does not verify Turnstile.');
+check(!appointmentSource.includes('Turnstile disabled or bypassed'), 'Appointments API still bypasses Turnstile.');
 check(existsSync(join(projectRoot, 'migrations-leads', '0001_leads.sql')), 'Lead D1 migration is missing.');
 
 const wrangler = readFileSync(join(projectRoot, 'wrangler.toml'), 'utf8');

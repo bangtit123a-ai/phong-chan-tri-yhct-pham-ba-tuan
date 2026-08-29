@@ -26,7 +26,7 @@ const firstHashes = await __test.makeRequestHashes(
   {
     at: '2026-08-21T10:00:00.000Z',
     clientAt: '2026-08-21T09:59:58.000Z',
-    policyVersion: '2026-08-21'
+    policyVersion: '2026-08-28'
   },
   '428bc27b-fb29-40f2-8a61-651dedf8f10b'
 );
@@ -36,7 +36,7 @@ const replayHashes = await __test.makeRequestHashes(
   {
     at: '2026-08-21T10:01:00.000Z',
     clientAt: '2026-08-21T10:00:58.000Z',
-    policyVersion: '2026-08-21'
+    policyVersion: '2026-08-28'
   },
   '428bc27b-fb29-40f2-8a61-651dedf8f10b'
 );
@@ -65,7 +65,7 @@ const basePayload = {
   experience: 'Ba năm kinh nghiệm khám và chăm sóc người bệnh.',
   privacyConsent: true,
   privacyConsentAt: new Date().toISOString(),
-  privacyPolicyVersion: '2026-08-21',
+  privacyPolicyVersion: '2026-08-28',
   idempotencyKey: uuidFor(1),
   turnstileToken: 'test-turnstile-token',
   website: ''
@@ -460,7 +460,7 @@ const storedSubmission = sqlite.prepare(`
   FROM recruitment_submissions
   WHERE application_id = ?
 `).get(validResult.applicationId);
-assert.equal(storedSubmission.consent_policy_version, '2026-08-21');
+assert.equal(storedSubmission.consent_policy_version, '2026-08-28');
 assert.equal(storedSubmission.notification_status, 'delivered');
 assert.equal(storedSubmission.telegram_message_id, '301');
 assert.equal(storedSubmission.idempotency_key_hash.length, 64);
