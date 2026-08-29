@@ -65,6 +65,10 @@
 /chia-se-nguoi-benh/hiem-muon /pages/phan-hoi-hiem-muon 200
 /chia-se-nguoi-benh/co-xuong-khop /pages/phan-hoi-xuong-khop 200
 /chia-se-nguoi-benh/ho-tro-nguoi-benh-u /pages/phan-hoi-benh-u 200
+/chia-se-nguoi-benh/:category/:slug /chia-se-nguoi-benh/:category/:slug/ 301
+/chia-se-nguoi-benh/:category/:slug/ /pages/bai-viet-:slug 200
+/phan-hoi/:category/:slug /chia-se-nguoi-benh/:category/:slug/ 301
+/phan-hoi/:category/:slug/ /chia-se-nguoi-benh/:category/:slug/ 301
 /gioi-thieu/ /gioi-thieu 301
 /gioi-thieu/lich-su-ton-chi/ /gioi-thieu/lich-su-ton-chi 301
 /gioi-thieu/co-so-vat-chat/ /gioi-thieu/co-so-vat-chat 301
